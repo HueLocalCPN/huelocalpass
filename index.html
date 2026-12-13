@@ -118,7 +118,15 @@ header nav button:active,
   background: rgba(163, 230, 53, 0.18);
   box-shadow: 0 0 16px rgba(163, 230, 53, 0.4);
 }
-</style>
+
+        /* ===== Gói HueLocal Pass (Free / Plus / Premium) ===== */
+        .plan-card { transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s ease; }
+        .plan-card:hover { transform: translateY(-8px); box-shadow: 0 24px 44px rgba(13,51,34,.25); }
+        .plan-shine { position: relative; overflow: hidden; }
+        .plan-shine::after { content:""; position:absolute; inset:0; pointer-events:none; background: linear-gradient(115deg, transparent 30%, rgba(243,198,143,.22) 50%, transparent 70%); transform: translateX(-120%); animation: planShine 5s infinite; }
+        @keyframes planShine { 60%,100% { transform: translateX(120%); } }
+        @media (prefers-reduced-motion: reduce) { .plan-card, .plan-shine::after { transition:none; animation:none; } }
+        </style>
 
 </head>
 <body class="bg-cream text-black font-sans antialiased selection:bg-terracotta selection:text-white relative">
@@ -156,7 +164,7 @@ header nav button:active,
                 </div>
             </a>
 
-            <nav class="hidden lg:flex items-center space-x-4 xl:space-x-5 text-sm font-medium">
+            <nav class="hidden lg:flex items-center space-x-2 xl:space-x-2.5 2xl:space-x-5 text-[12px] xl:text-[13px] 2xl:text-sm font-medium [&>a]:whitespace-nowrap">
                 <a href="#green-tourism" class="hover:text-[#0D3322] font-bold text-emerald-800 transition flex items-center gap-1"><i class="fa-solid fa-leaf text-xs"></i> <span data-i18n="navGreen">Du lịch xanh</span></a>
                 <a href="#passport" class="hover:text-[#0D3322] font-bold text-[#0D3322] transition" data-i18n="navPassport">Hộ chiếu số</a>
                 <a href="#explore" class="hover:text-[#0D3322] font-semibold text-black transition" data-i18n="navExplore">QR Quest & Điểm đến</a>
@@ -164,6 +172,7 @@ header nav button:active,
                 <a href="#ai-companion" class="hover:text-[#0D3322] font-semibold text-black transition" data-i18n="navAi">AI Đồng hành</a>
                 <a href="#stories" class="hover:text-[#0D3322] font-semibold text-black transition" data-i18n="navStories">Nhật ký</a>
                 <a href="#partners" class="hover:text-[#0D3322] font-semibold text-black transition" data-i18n="navPartners">Đối tác</a>
+                <a href="#plans" class="hover:text-[#0D3322] font-bold text-[#0D3322] transition flex items-center gap-1"><i class="fa-solid fa-crown text-xs text-amber-600"></i> <span data-i18n="navPlans">Gói Pass</span></a>
                 <a href="#contact" class="hover:text-[#0D3322] font-semibold text-black transition" data-i18n="navContact">Đặt trải nghiệm</a>
                 <a href="#about-us" class="hover:text-[#0D3322] font-semibold text-black transition" data-i18n="navAbout">Về chúng tôi</a>
             </nav>
@@ -186,6 +195,7 @@ header nav button:active,
             <a href="#ai-companion" onclick="toggleMobileMenu()" class="block text-black" data-i18n="mobileAiBtn">AI Đồng hành & Dịch văn hóa</a>
             <a href="#stories" onclick="toggleMobileMenu()" class="block text-black" data-i18n="mobileStoriesBtn">Nhật ký bản địa</a>
             <a href="#partners" onclick="toggleMobileMenu()" class="block text-black" data-i18n="mobilePartnersBtn">Đối tác & Ưu đãi</a>
+            <a href="#plans" onclick="toggleMobileMenu()" class="block text-[#0D3322] font-bold" data-i18n="navPlans">Gói Pass</a>
             <a href="#contact" onclick="toggleMobileMenu()" class="block text-black" data-i18n="mobileContactBtn">Liên hệ & Đặt trải nghiệm</a>
             <a href="#about-us" onclick="toggleMobileMenu()" class="block text-black" data-i18n="mobileAboutBtn">Về chúng tôi (About Us)</a>
             <a id="mobile-lang-switcher-link" href="languages.html" class="block text-[#0D3322] font-bold pt-2 border-t border-[#0D3322]/10">
@@ -413,7 +423,7 @@ header nav button:active,
             <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-[#0D3322]/20 space-y-8">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#0D3322]/10 pb-6">
                     <div>
-                        <span class="text-xs font-extrabold uppercase tracking-widest bg-[#0D3322] text-[#F3C68F] px-3 py-1 rounded-full" data-i18n="passportBadge">Digital Passport MVP</span>
+                        <span class="text-xs font-extrabold uppercase tracking-widest bg-[#0D3322] text-[#F3C68F] px-3 py-1 rounded-full" data-i18n="passportBadge">Digital Passport MVP</span> <span id="passport-plan-chip" class="text-xs font-bold bg-[#F3C68F]/40 text-[#0D3322] px-3 py-1 rounded-full border border-[#0D3322]/20 ml-1"></span>
                         <h2 id="passport-title" class="font-serif text-2xl sm:text-3xl font-bold text-[#0D3322] mt-2" data-i18n="passportTitle">Hộ chiếu Trải nghiệm HueLocal Pass</h2>
                         <p id="passport-subtitle" class="text-xs sm:text-sm text-black/80 mt-1" data-i18n="passportSubtitle">Lưu giữ hành trình, dấu mốc văn hóa và đổi ưu đãi từ đối tác địa phương.</p>
                     </div>
@@ -827,6 +837,22 @@ header nav button:active,
                 <p class="text-xs sm:text-sm text-black/80 leading-relaxed" data-i18n="partnerDesc">Đơn vị đồng hành kết nối các hoạt động trải nghiệm văn hóa, tour làng nghề và giao lưu bản địa tại Huế. Du khách có HueLocal Pass được ưu tiên giữ chỗ và nhận quà lưu niệm bản địa.</p>
             </div>
         </div>
+    </section>
+
+    <!-- 7b. GÓI HUELOCAL PASS -->
+    <section id="plans" class="py-16 px-4 container mx-auto max-w-6xl relative z-10">
+        <div class="text-center space-y-3 mb-10">
+            <span class="text-xs font-extrabold uppercase tracking-widest bg-[#0D3322] text-[#F3C68F] px-3 py-1 rounded-full" data-i18n="plansBadge">Chọn gói HueLocal Pass</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#0D3322]" data-i18n="plansTitle">Chọn gói phù hợp với hành trình của bạn</h2>
+            <p class="text-black/80 font-medium text-sm max-w-2xl mx-auto" data-i18n="plansSubtitle">Bắt đầu miễn phí, nâng cấp khi bạn muốn khám phá Huế sâu hơn.</p>
+            <div class="inline-flex items-center gap-1 bg-white/90 border border-[#0D3322]/15 rounded-full p-1.5 shadow">
+                <button id="bill-monthly" type="button" onclick="setBilling('monthly')" class="px-5 py-1.5 rounded-full text-sm font-bold transition" data-i18n="billMonthly">Hàng tháng</button>
+                <button id="bill-yearly" type="button" onclick="setBilling('yearly')" class="px-5 py-1.5 rounded-full text-sm font-bold transition inline-flex items-center gap-2"><span data-i18n="billYearly">Hàng năm</span><span class="text-[10px] bg-[#F3C68F] text-[#0D3322] rounded-full px-2 py-0.5 font-extrabold" data-i18n="billSave">Tiết kiệm ~2 tháng</span></button>
+            </div>
+        </div>
+        <div id="plans-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch pt-3"></div>
+        <p id="plans-msg" class="text-center text-sm font-bold text-[#0D3322] mt-6 min-h-[1.25rem]"></p>
+        <p class="text-center text-xs text-black/60 mt-1" data-i18n="plansNote">Giá minh họa cho bản thử nghiệm. Thanh toán sẽ được tích hợp khi ra mắt chính thức.</p>
     </section>
 
     <!-- 8. ĐẶT TRẢI NGHIỆM -->
@@ -1608,6 +1634,8 @@ header nav button:active,
                     el.innerText = t[key];
                 }
             });
+
+            if (typeof renderPlans === 'function') renderPlans();
 
             document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
                 const key = el.getAttribute('data-i18n-placeholder');
@@ -2486,6 +2514,7 @@ header nav button:active,
             document.getElementById('passport-holder-name').innerText = p.holderName;
             document.getElementById('passport-id-code').innerText = '#' + p.code;
             document.getElementById('passport-points').innerText = p.points;
+            if (typeof renderPlans === 'function') renderPlans();
             document.getElementById('mobile-pts-badge').innerText = p.points + ' pts';
             document.getElementById('passport-stamps-count').innerText = p.completedSpots.length;
             document.getElementById('passport-total-spots').innerText = spotsData.length;
@@ -2993,5 +3022,65 @@ header nav button:active,
             }
         });
     </script>
+<script>
+/* ===== Gói HueLocal Pass: Free / Plus / Premium (lưu trong db.passport.plan) ===== */
+(function () {
+    const PLAN_DEFS = [
+        { id: 'free', name: 'Free', icon: 'fa-seedling', pm: 0, py: 0, tag: 'planFreeTag', f: ['planFreeF1','planFreeF2','planFreeF3','planFreeF4'] },
+        { id: 'plus', name: 'Plus', icon: 'fa-compass', pm: 4.99, py: 49, pop: true, tag: 'planPlusTag', f: ['planPlusF1','planPlusF2','planPlusF3','planPlusF4','planPlusF5'] },
+        { id: 'premium', name: 'Premium', icon: 'fa-crown', pm: 9.99, py: 99, tag: 'planPremiumTag', f: ['planPremiumF1','planPremiumF2','planPremiumF3','planPremiumF4','planPremiumF5'] }
+    ];
+    let billing = 'monthly';
+    function pt(k) {
+        const all = window.HUELOCAL_I18N || {};
+        const t = (typeof getT === 'function' && getT()) || all.vi || {};
+        if (t[k] !== undefined) return t[k];
+        if (all.en && all.en[k] !== undefined) return all.en[k];
+        return (all.vi && all.vi[k]) || k;
+    }
+    function curPlan() { return (db && db.passport && db.passport.plan) || 'free'; }
+    window.setBilling = function (b) { billing = b; window.renderPlans(); };
+    window.choosePlan = function (id) {
+        db.passport.plan = id; saveDB(); window.renderPlans();
+        const p = PLAN_DEFS.find(x => x.id === id);
+        const msg = document.getElementById('plans-msg');
+        if (msg) msg.textContent = pt('planChosen') + ': ' + p.name + ' ✓';
+    };
+    window.renderPlans = function () {
+        const grid = document.getElementById('plans-grid'); if (!grid) return;
+        const cur = curPlan(), yearly = billing === 'yearly';
+        const on = 'bg-[#0D3322] text-[#F3C68F]', off = 'text-[#0D3322] hover:bg-[#0D3322]/10';
+        const bm = document.getElementById('bill-monthly'), by = document.getElementById('bill-yearly');
+        if (bm) bm.className = 'px-5 py-1.5 rounded-full text-sm font-bold transition ' + (yearly ? off : on);
+        if (by) by.className = 'px-5 py-1.5 rounded-full text-sm font-bold transition inline-flex items-center gap-2 ' + (yearly ? on : off);
+        grid.innerHTML = PLAN_DEFS.map(p => {
+            const prem = p.id === 'premium', isCur = cur === p.id;
+            const price = p.pm === 0 ? '$0' : '$' + (yearly ? p.py : p.pm.toFixed(2));
+            const per = p.pm === 0 ? '' : pt(yearly ? 'perYear' : 'perMonth');
+            const box = prem ? 'plan-shine bg-[#0D3322] text-cream border-[#F3C68F]/50 shadow-2xl'
+                      : p.pop ? 'bg-white border-[#F3C68F] shadow-xl' : 'bg-white/95 border-[#0D3322]/15 shadow-lg';
+            const btn = isCur ? 'bg-[#A3E635] text-[#0D3322] cursor-default'
+                      : prem ? 'bg-[#F3C68F] text-[#0D3322] hover:brightness-105'
+                      : p.pop ? 'bg-[#0D3322] text-cream hover:bg-[#0D3322]/90'
+                      : 'bg-cream text-[#0D3322] border border-[#0D3322]/25 hover:bg-[#0D3322]/10';
+            const label = isCur ? pt('currentPlanBtn') : pt(p.id === 'free' ? 'useFree' : 'choosePlan');
+            return `<div class="plan-card relative flex flex-col rounded-3xl p-7 border-2 ${box} ${isCur ? 'ring-4 ring-[#A3E635]' : ''}">
+                ${p.pop ? `<span class="absolute -top-3 right-6 bg-[#F3C68F] text-[#0D3322] text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow">${pt('mostPopular')}</span>` : ''}
+                <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl ${prem ? 'bg-[#F3C68F] text-[#0D3322]' : 'bg-[#0D3322] text-[#F3C68F]'}"><i class="fa-solid ${p.icon}"></i></div>
+                <h3 class="font-serif text-2xl font-bold mt-4">${p.name}</h3>
+                <p class="text-xs mt-1 ${prem ? 'text-cream/70' : 'text-black/60'}">${pt(p.tag)}</p>
+                <div class="font-serif text-4xl font-black mt-5">${price}<span class="text-sm font-semibold ${prem ? 'text-cream/70' : 'text-black/50'} font-sans"> ${per}</span></div>
+                <ul class="space-y-2.5 mt-6 mb-7 flex-1 text-sm leading-snug">
+                    ${p.f.map(k => `<li class="flex gap-2 items-start"><i class="fa-solid fa-check mt-1 text-xs ${prem ? 'text-[#F3C68F]' : 'text-emerald-700'}"></i><span>${pt(k)}</span></li>`).join('')}
+                </ul>
+                <button type="button" ${isCur ? 'disabled' : ''} onclick="choosePlan('${p.id}')" class="w-full py-3 rounded-xl font-bold text-sm transition shadow ${btn}">${label}</button>
+            </div>`;
+        }).join('');
+        const chip = document.getElementById('passport-plan-chip');
+        if (chip) chip.textContent = pt('currentPlan') + ': ' + PLAN_DEFS.find(x => x.id === cur).name;
+    };
+    window.renderPlans();
+})();
+</script>
 </body>
 </html>
