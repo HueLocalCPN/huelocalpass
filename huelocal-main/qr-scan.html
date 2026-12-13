@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quét Mã QR Tại Điểm Đến — HueLocal Pass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        h1, h2 { font-family: 'Merriweather', serif; }
+    </style>
+</head>
+<body class="bg-[#0D3322] text-[#F5F0E6] min-h-screen flex flex-col justify-between p-4">
+    <header class="max-w-lg w-full mx-auto flex items-center justify-between py-2">
+        <a href="index.html#explore" class="inline-flex items-center gap-2 text-xs font-bold bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full transition">
+            <i class="fa-solid fa-arrow-left text-[#F3C68F]"></i> Về trang chính
+        </a>
+        <span class="text-xs font-extrabold tracking-widest uppercase text-[#F3C68F]">HUELOCAL QR SCANNER</span>
+    </header>
+
+    <main class="max-w-lg w-full mx-auto my-auto space-y-5">
+        <div class="text-center space-y-2">
+            <h1 class="text-2xl sm:text-3xl font-bold text-white">Quét mã QR tại địa điểm</h1>
+            <p class="text-xs sm:text-sm text-[#F5F0E6]/80">
+                Hướng camera vào mã QR đặt tại điểm trải nghiệm để mở câu hỏi và tích điểm HuePoints trên trang chính.
+            </p>
+        </div>
+
+        <div class="relative rounded-3xl overflow-hidden bg-black border-2 border-[#F3C68F]/50 shadow-2xl aspect-square max-h-[380px] mx-auto w-full">
+            <video id="qr-video" playsinline muted class="w-full h-full object-cover"></video>
+            <canvas id="qr-canvas" class="hidden"></canvas>
+
+            <div class="absolute inset-0 pointer-events-none flex items-center justify-center">
+                <div class="w-52 h-52 border-2 border-[#F3C68F] rounded-2xl shadow-[0_0_0_9999px_rgba(0,0,0,0.45)] relative">
+                    <span class="w-6 h-6 border-t-4 border-l-4 border-[#F3C68F] absolute -top-1 -left-1 rounded-tl-lg"></span>
+                    <span class="w-6 h-6 border-t-4 border-r-4 border-[#F3C68F] absolute -top-1 -right-1 rounded-tr-lg"></span>
+                    <span class="w-6 h-6 border-b-4 border-l-4 border-[#F3C68F] absolute -bottom-1 -left-1 rounded-bl-lg"></span>
+                    <span class="w-6 h-6 border-b-4 border-r-4 border-[#F3C68F] absolute -bottom-1 -right-1 rounded-br-lg"></span>
+                </div>
+            </div>
+        </div>
+
+        <div id="scan-status" class="bg-white/10 border border-white/15 rounded-2xl p-4 text-center text-xs sm:text-sm font-semibold text-[#F3C68F]">
+            <i class="fa-solid fa-camera mr-1.5"></i> Đang khởi động camera...
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+            <button type="button" onclick="restartCamera()" class="bg-[#F3C68F] text-[#0D3322] px-5 py-2.5 rounded-xl text-xs font-extrabold hover:opacity-95 transition">
+                <i class="fa-solid fa-rotate mr-1"></i> Bật lại camera
+            </button>
+        </div>
+    </main>
+
+    <footer class="max-w-lg w-full mx-auto text-center text-[11px] text-[#F5F0E6]/60 py-2">
+        Lưu ý: Trình duyệt cần quyền Camera và chạy qua HTTPS hoặc localhost để mở camera.
+    </footer>
+
+    <script>
+        const QR_CODE_TO_SPOT = {
+            'HL-QR-01': 'dainoi',
+            'HL-QR-02': 'nonla',
+            'HL-QR-03': 'huong',
+            'HL-QR-04': 'khaidinh',
+            'HL-QR-05': 'tamgiang',
+            'HL-QR-06': 'vongcanh',
+            'HL-QR-07': 'thienmu',
+            'HL-QR-08': 'minhmang',
+            'HL-QR-09': 'andinh',
+            'HL-QR-10': 'hoagiay',
+            'HL-QR-11': 'colau',
+            'HL-QR-12': 'aodai',
+            'HL-QR-13': 'thuytien'
+        };
+
+        const VALID_SPOTS = new Set(Object.values(QR_CODE_TO_SPOT));
+
+        const video = document.getElementById('qr-video');
+        const canvas = document.getElementById('qr-canvas');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const statusEl = document.getElementById('scan-status');
+
+        let stream = null;
+        let rafId = null;
+        let handledQr = false;
+
+        function resolveSpotFromQrText(rawText) {
+            const text = String(rawText || '').trim();
+            if (!text) return null;
+
+            const upper = text.toUpperCase();
+            if (QR_CODE_TO_SPOT[upper]) return QR_CODE_TO_SPOT[upper];
+
+            const lower = text.toLowerCase();
+            if (VALID_SPOTS.has(lower)) return lower;
+
+            try {
+                const url = new URL(text);
+                const qParam = (url.searchParams.get('qr') || '').trim();
+                if (qParam) {
+                    const qUpper = qParam.toUpperCase();
+                    if (QR_CODE_TO_SPOT[qUpper]) return QR_CODE_TO_SPOT[qUpper];
+                    const qLower = qParam.toLowerCase();
+                    if (VALID_SPOTS.has(qLower)) return qLower;
+                }
+            } catch (_) {}
+
+            return null;
+        }
+
+        function stopCamera() {
+            if (rafId) cancelAnimationFrame(rafId);
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+        }
+
+        function tickScan() {
+            if (handledQr) return;
+            if (video.readyState === video.HAVE_ENOUGH_DATA) {
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                const code = jsQR(imgData.data, imgData.width, imgData.height, {
+                    inversionAttempts: 'dontInvert'
+                });
+
+                if (code && code.data) {
+                    const spotId = resolveSpotFromQrText(code.data);
+                    if (spotId) {
+                        handledQr = true;
+                        stopCamera();
+                        statusEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5 text-emerald-300"></i> Đã quét mã thành công! Đang mở câu hỏi trên trang chính...`;
+                        const targetUrl = new URL('index.html', window.location.href);
+                        targetUrl.searchParams.set('qr', spotId);
+                        targetUrl.hash = 'explore';
+                        setTimeout(() => {
+                            window.location.href = targetUrl.toString();
+                        }, 500);
+                        return;
+                    } else {
+                        statusEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1.5 text-amber-300"></i> Mã QR này chưa khớp với điểm đến nào của HueLocal Pass.`;
+                    }
+                }
+            }
+            rafId = requestAnimationFrame(tickScan);
+        }
+
+        async function startCamera() {
+            handledQr = false;
+            stopCamera();
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                statusEl.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1.5 text-red-300"></i> Trình duyệt không hỗ trợ truy cập camera.`;
+                return;
+            }
+
+            statusEl.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin mr-1.5"></i> Đang xin quyền mở camera...`;
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: 'environment' } },
+                    audio: false
+                });
+                video.srcObject = stream;
+                await video.play();
+                statusEl.innerHTML = `<i class="fa-solid fa-qrcode mr-1.5"></i> Đưa mã QR tại địa điểm vào trong khung ngắm...`;
+                rafId = requestAnimationFrame(tickScan);
+            } catch (_) {
+                statusEl.innerHTML = `<i class="fa-solid fa-lock mr-1.5 text-red-300"></i> Không thể mở camera. Vui lòng cấp quyền Camera cho trình duyệt.`;
+            }
+        }
+
+        function restartCamera() {
+            startCamera();
+        }
+
+        window.addEventListener('DOMContentLoaded', startCamera);
+        window.addEventListener('beforeunload', stopCamera);
+    </script>
+</body>
+</html>
