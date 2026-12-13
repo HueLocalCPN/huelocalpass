@@ -128,6 +128,8 @@ header nav button:active,
         @media (prefers-reduced-motion: reduce) { .plan-card, .plan-shine::after { transition:none; animation:none; } }
         </style>
 
+    <link rel="stylesheet" href="huelocal-fx.css">
+    <script>document.documentElement.classList.add("pg");setTimeout(function(){if(!window.HLPages)document.documentElement.classList.remove("pg")},3500)</script>
 </head>
 <body class="bg-cream text-black font-sans antialiased selection:bg-terracotta selection:text-white relative">
 
@@ -3082,5 +3084,7 @@ header nav button:active,
     window.renderPlans();
 })();
 </script>
+<script src="huelocal-pages.js" defer></script>
+<script src="huelocal-fx.js" defer></script>
 </body>
 </html>

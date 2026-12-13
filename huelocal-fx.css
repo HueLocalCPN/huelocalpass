@@ -1,0 +1,90 @@
+/* HueLocal Pass – lớp hiệu ứng chuyển động (an toàn: chỉ bật khi huelocal-fx.js chạy) */
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:92px}
+
+/* ---------- Thanh tiến trình cuộn ---------- */
+#fx-progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:70;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#F3C68F,#A3E635,#34d399);box-shadow:0 0 12px rgba(163,230,53,.6);pointer-events:none}
+
+/* ---------- Màn chào ---------- */
+#fx-intro{position:fixed;inset:0;z-index:100;background:#0D3322;display:flex;align-items:center;justify-content:center;transition:clip-path .9s cubic-bezier(.77,0,.18,1);clip-path:inset(0 0 0 0)}
+#fx-intro.fx-out{clip-path:inset(0 0 100% 0);pointer-events:none}
+.fx-intro-in{display:flex;flex-direction:column;align-items:center;gap:14px;color:#F5F0E6;font-family:'Merriweather',serif;animation:fxPop .8s cubic-bezier(.22,1,.36,1) both}
+.fx-intro-in img{width:84px;height:84px;object-fit:cover;border-radius:22px;border:2px solid rgba(243,198,143,.6);box-shadow:0 0 0 8px rgba(243,198,143,.12),0 0 40px rgba(163,230,53,.25)}
+.fx-intro-in b{font-size:30px;letter-spacing:.18em;font-weight:900}.fx-intro-in b span{color:#F3C68F}
+.fx-intro-in i{font-style:normal;font-size:11px;letter-spacing:.4em;color:#F3C68F;font-weight:800}
+.fx-bar{width:150px;height:3px;background:rgba(245,240,230,.15);border-radius:9px;overflow:hidden}
+.fx-bar u{display:block;height:100%;width:100%;background:linear-gradient(90deg,#F3C68F,#A3E635);transform:scaleX(0);transform-origin:left;animation:fxLoad 1s ease-out forwards;text-decoration:none}
+@keyframes fxLoad{to{transform:scaleX(1)}}
+@keyframes fxPop{from{opacity:0;transform:translateY(16px) scale(.94)}}
+
+/* ---------- Header ---------- */
+header{transition:box-shadow .35s ease,background-color .35s ease}
+header>div:first-child{transition:padding .3s ease}
+header.fx-scrolled{box-shadow:0 10px 30px rgba(13,51,34,.14)}
+header.fx-scrolled>div:first-child{padding-top:.4rem;padding-bottom:.4rem}
+header nav a{position:relative}
+header nav a::after{content:"";position:absolute;left:4px;right:4px;bottom:-6px;height:2px;border-radius:2px;background:linear-gradient(90deg,#F3C68F,#A3E635);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+header nav a:hover::after,header nav a.fx-active::after{transform:scaleX(1)}
+
+/* ---------- Mở đầu trang (hero) ---------- */
+.fx-ready:not(.fx-go) .fx-rise{opacity:0}
+.fx-ready.fx-go .fx-rise{animation:fxRise .95s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--fx-i,0)*120ms + 80ms)}
+@keyframes fxRise{from{opacity:0;transform:translate3d(0,34px,0)}to{opacity:1;transform:none}}
+.fx-orb{position:absolute;z-index:0;pointer-events:none;width:var(--s);height:var(--s);left:var(--x);top:var(--y);transform:translate3d(calc(var(--mx,0)*var(--k)*1px),calc(var(--my,0)*var(--k)*1px),0);transition:transform .6s ease-out}
+.fx-orb i{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--c),transparent 68%);filter:blur(28px);animation:fxFloat var(--t) ease-in-out infinite alternate}
+@keyframes fxFloat{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(30px,-40px,0) scale(1.15)}}
+.fx-shine-text{background:linear-gradient(100deg,#0D3322 38%,#2f9a62 50%,#0D3322 62%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:fxText 7s ease-in-out infinite}
+@keyframes fxText{0%,25%{background-position:120% 0}60%,100%{background-position:-60% 0}}
+.fx-float{animation:fxBob 7s ease-in-out infinite}
+@keyframes fxBob{50%{transform:translateY(-8px)}}
+.fx-pulse{animation:fxPulse 2.6s ease-out infinite}
+@keyframes fxPulse{0%{box-shadow:0 0 0 0 rgba(243,198,143,.55)}70%,100%{box-shadow:0 0 0 14px rgba(243,198,143,0)}}
+
+/* ---------- Hiện dần khi cuộn ---------- */
+.fx-ready .fx-reveal{opacity:0;transform:translate3d(0,40px,0) scale(.985);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .95s cubic-bezier(.22,1,.36,1);transition-delay:var(--fx-d,0ms);will-change:opacity,transform}
+.fx-ready .fx-reveal.fx-l:not(.fx-in){transform:translate3d(-48px,0,0)}
+.fx-ready .fx-reveal.fx-r:not(.fx-in){transform:translate3d(48px,0,0)}
+.fx-ready .fx-reveal.fx-in{opacity:1;transform:none}
+.fx-h2::after{content:"";display:block;width:0;height:3px;border-radius:3px;margin-top:.7rem;background:linear-gradient(90deg,#F3C68F,#A3E635);transition:width 1s cubic-bezier(.22,1,.36,1) .25s}
+.fx-h2.fx-in::after,.fx-h2:not(.fx-reveal)::after{width:72px}
+.fx-h2.fx-center::after{margin-left:auto;margin-right:auto}
+
+/* ---------- Tương tác thẻ / nút / ảnh ---------- */
+[data-fx-tilt]{will-change:transform;transform-style:preserve-3d}
+.overflow-hidden img,.overflow-hidden video{transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.overflow-hidden:hover>img,.overflow-hidden:hover>a>img{transform:scale(1.06)}
+.fx-rip-on{position:relative;overflow:hidden}
+.fx-ripple{position:absolute;border-radius:50%;pointer-events:none;background:rgba(243,198,143,.55);transform:scale(0);animation:fxRipple .65s ease-out forwards}
+@keyframes fxRipple{to{transform:scale(1);opacity:0}}
+#explore,footer{position:relative}
+#explore::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(520px circle at var(--sx,50%) var(--sy,50%),rgba(243,198,143,.16),transparent 60%);z-index:0}
+#explore:hover::before{opacity:1}
+#passport-progress-bar{transition:width 1s cubic-bezier(.22,1,.36,1)}
+
+/* ---------- Nút lên đầu trang ---------- */
+#fx-top{position:fixed;left:18px;bottom:18px;z-index:45;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;background:#0D3322;color:#F3C68F;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(13,51,34,.35);opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity .35s,transform .35s}
+#fx-top.fx-show{opacity:1;transform:none;pointer-events:auto}
+#fx-top:hover{transform:translateY(-3px)}
+#fx-top svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+#fx-top circle{fill:none;stroke-width:2.5}
+#fx-top .bg{stroke:rgba(243,198,143,.2)}#fx-top .pg{stroke:#A3E635;stroke-linecap:round;stroke-dasharray:119.4;stroke-dashoffset:119.4}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .fx-orb,.fx-shine-text,.fx-float,.fx-pulse,#fx-intro{animation:none!important;display:none}
+  .fx-ready .fx-reveal{opacity:1;transform:none;transition:none}
+}
+
+/* ---------- Chia trang: chỉ hiện trang đang chọn ---------- */
+html.pg:not(.pg-ready) section:not(#home){display:none}
+html.pg-ready .pg-box:not(.pg-on){display:none!important}
+html.pg-ready .pg-enter{animation:pgIn .6s cubic-bezier(.22,1,.36,1) both}
+@keyframes pgIn{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:none}}
+header nav a.fx-active{color:#0D3322;font-weight:800}
+#mobile-menu a.fx-active{color:#0D3322;font-weight:800;border-left:3px solid #F3C68F;padding-left:.6rem}
+.pg-pager{display:flex;justify-content:space-between;gap:14px;max-width:72rem;margin:0 auto;padding:6px 16px 52px;position:relative;z-index:10}
+.pg-pn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;background:#fff;border:1px solid rgba(13,51,34,.18);color:#0D3322;font-weight:800;font-size:14px;box-shadow:0 8px 22px rgba(13,51,34,.10);transition:transform .3s cubic-bezier(.22,1,.36,1),background .3s,color .3s,box-shadow .3s}
+.pg-pn:hover{transform:translateY(-3px);background:#0D3322;color:#F3C68F;box-shadow:0 14px 30px rgba(13,51,34,.25)}
+.pg-pn i{transition:transform .3s}.pg-next:hover i{transform:translateX(5px)}.pg-prev:hover i{transform:translateX(-5px)}
+@media (max-width:520px){.pg-pn{padding:10px 16px;font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){html.pg-ready .pg-enter{animation:none}.pg-pn{transition:none}}
