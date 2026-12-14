@@ -4,27 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HueLocal Pass - Explore Hue. Collect Experiences. Live Local.</title>
-    <!-- HUELOCAL PASS: Social sharing preview (Open Graph) -->
-    <meta name="description" content="HueLocal Pass kết nối du khách với di sản, văn hóa và trải nghiệm bản địa Huế qua một hành trình khám phá thông minh.">
-
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="HueLocal Pass">
-    <meta property="og:title" content="HueLocal Pass | Discover Hue">
-    <meta property="og:description" content="Khám phá di sản, kết nối văn hóa bản địa và lưu giữ những trải nghiệm đáng nhớ tại Huế. Come as a traveler. Leave as a friend.">
-    <meta property="og:url" content="https://huelocalcpn.github.io/huelocalpass/">
-    <meta property="og:image" content="https://huelocalcpn.github.io/huelocalpass/huelocal-cover.jpg">
-    <meta property="og:image:secure_url" content="https://huelocalcpn.github.io/huelocalpass/huelocal-cover.jpg">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1280">
-    <meta property="og:image:height" content="640">
-    <meta property="og:image:alt" content="HueLocal Pass — khám phá Huế và kết nối văn hóa bản địa">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="HueLocal Pass | Discover Hue">
-    <meta name="twitter:description" content="Khám phá di sản, kết nối văn hóa bản địa và lưu giữ những trải nghiệm đáng nhớ tại Huế.">
-    <meta name="twitter:image" content="https://huelocalcpn.github.io/huelocalpass/huelocal-cover.jpg">
     <link rel="icon" type="image/jpeg" href="avthuelocal.jpg">
     <link rel="apple-touch-icon" href="https://cdn.phototourl.com/member/2026-11-11-6304de5e-d1b8-4dc5-bc7a-ccb2e60c5df3.png">
+    <meta property="og:image" content="https://cdn.phototourl.com/member/2026-11-11-6304de5e-d1b8-4dc5-bc7a-ccb2e60c5df3.jpg">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="translations.js"></script>
@@ -861,18 +843,22 @@ header nav button:active,
 
     <!-- 7b. GÓI HUELOCAL PASS -->
     <section id="plans" class="py-16 px-4 container mx-auto max-w-6xl relative z-10">
-        <div class="text-center space-y-3 mb-10">
+        <div class="text-center space-y-3 mb-8">
             <span class="text-xs font-extrabold uppercase tracking-widest bg-[#0D3322] text-[#F3C68F] px-3 py-1 rounded-full" data-i18n="plansBadge">Chọn gói HueLocal Pass</span>
             <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#0D3322]" data-i18n="plansTitle">Chọn gói phù hợp với hành trình của bạn</h2>
             <p class="text-black/80 font-medium text-sm max-w-2xl mx-auto" data-i18n="plansSubtitle">Bắt đầu miễn phí, nâng cấp khi bạn muốn khám phá Huế sâu hơn.</p>
+        </div>
+        <div id="hl-sub-panel" class="mb-8"></div>
+        <div class="text-center">
             <div class="inline-flex items-center gap-1 bg-white/90 border border-[#0D3322]/15 rounded-full p-1.5 shadow">
                 <button id="bill-monthly" type="button" onclick="setBilling('monthly')" class="px-5 py-1.5 rounded-full text-sm font-bold transition" data-i18n="billMonthly">Hàng tháng</button>
                 <button id="bill-yearly" type="button" onclick="setBilling('yearly')" class="px-5 py-1.5 rounded-full text-sm font-bold transition inline-flex items-center gap-2"><span data-i18n="billYearly">Hàng năm</span><span class="text-[10px] bg-[#F3C68F] text-[#0D3322] rounded-full px-2 py-0.5 font-extrabold" data-i18n="billSave">Tiết kiệm ~2 tháng</span></button>
             </div>
         </div>
-        <div id="plans-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch pt-3"></div>
+        <div id="plans-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch pt-6"></div>
         <p id="plans-msg" class="text-center text-sm font-bold text-[#0D3322] mt-6 min-h-[1.25rem]"></p>
-        <p class="text-center text-xs text-black/60 mt-1" data-i18n="plansNote">Giá minh họa cho bản thử nghiệm. Thanh toán sẽ được tích hợp khi ra mắt chính thức.</p>
+        <div id="hl-compare" class="mt-10"></div>
+        <p class="text-center text-xs text-black/60 mt-6" data-i18n="plansNote">Giá minh họa cho bản thử nghiệm. Thanh toán sẽ được tích hợp khi ra mắt chính thức.</p>
     </section>
 
     <!-- 8. ĐẶT TRẢI NGHIỆM -->
@@ -964,9 +950,7 @@ header nav button:active,
     <span class="w-5 h-5 rounded-full bg-[#F3C68F] text-[#0D3322] flex items-center justify-center text-xs shrink-0 mt-0.5">
         <i class="fa-solid fa-check"></i>
     </span>
-    <span class="text-sm text-cream/95 leading-relaxed">
-        <strong class="text-white">Tạo hệ sinh thái du lịch bền vững:</strong> Hỗ trợ các cơ sở lưu trú, làng nghề thủ công và đối tác địa phương tiếp cận du khách trực tiếp, minh bạch và hiệu quả.
-    </span>
+    <span class="text-sm text-cream/95 leading-relaxed" data-i18n="aboutPurpose3">Tạo hệ sinh thái du lịch bền vững: Hỗ trợ các cơ sở lưu trú, làng nghề thủ công và đối tác địa phương tiếp cận du khách trực tiếp, minh bạch và hiệu quả.</span>
 </li>
                         </ul>
                     </div>
@@ -987,7 +971,7 @@ header nav button:active,
                             <span class="absolute bottom-1 right-1 bg-black/70 text-white text-[9px] px-1.5 py-0.5 rounded"></span>
                         </div>
                         <div class="text-center sm:text-left space-y-2">
-                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member1Role">Leader</span>
+                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member1Role">Founder</span>
                             <h3 class="text-xl font-bold text-[#0D3322]">Nguyễn Phan Hoài Bảo</h3>
                             <p id="member-desc-1" class="text-xs text-black leading-relaxed" data-i18n="member1Desc">Định hướng chiến lược, điều phối hoạt động chung và dẫn dắt đội ngũ phát triển dự án HueLocal.</p>
                         </div>
@@ -997,7 +981,7 @@ header nav button:active,
                             <span class="absolute bottom-1 right-1 bg-black/70 text-white text-[9px] px-1.5 py-0.5 rounded"></span>
                         </div>
                         <div class="text-center sm:text-left space-y-2">
-                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member2Role">Profile picture</span>
+                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member2Role">Co-Founder</span>
                             <h3 class="text-xl font-bold text-[#0D3322]">Phạm Gia Hiếu</h3>
                             <p id="member-desc-2" class="text-xs text-black leading-relaxed" data-i18n="member2Desc">Thiết kế giao diện, hình ảnh thương hiệu và định hình phong cách thẩm mỹ mang đậm dấu ấn Cố đô.</p>
                         </div>
@@ -1007,7 +991,7 @@ header nav button:active,
                             <span class="absolute bottom-1 right-1 bg-black/70 text-white text-[9px] px-1.5 py-0.5 rounded"></span>
                         </div>
                         <div class="text-center sm:text-left space-y-2">
-                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member3Role">Manager</span>
+                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member3Role">Co-Founder</span>
                             <h3 class="text-xl font-bold text-[#0D3322]">Hồ Hùng</h3>
                             <p id="member-desc-3" class="text-xs text-black leading-relaxed" data-i18n="member3Desc">Quản lý vận hành, kế hoạch triển khai và kết nối các đối tác dịch vụ trong hệ sinh thái.</p>
                         </div>
@@ -1017,7 +1001,7 @@ header nav button:active,
                             <span class="absolute bottom-1 right-1 bg-black/70 text-white text-[9px] px-1.5 py-0.5 rounded"></span>
                         </div>
                         <div class="text-center sm:text-left space-y-2">
-                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member4Role">Media leader</span>
+                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member4Role">Co-Founder</span>
                             <h3 class="text-xl font-bold text-[#0D3322]">Ngô Hoàng Minh Đạt</h3>
                             <p id="member-desc-4" class="text-xs text-black leading-relaxed" data-i18n="member4Desc">Dẫn dắt chiến lược truyền thông, kỹ thuật hệ thống web, lập trình CMS và tích hợp dữ liệu.</p>
                         </div>
@@ -2449,7 +2433,7 @@ header nav button:active,
             ctx.textAlign = 'left';
             const infoX = rightX + 402;
             const fields = [
-                { label: 'Traveler Name / Tên khách', value: String(p.holderName || 'Guest').slice(0, 22), color: '#0D3322', size: 'bold 24px' },
+                { label: 'Traveler Name / Tên khách', value: String((window.HLPlan ? HLPlan.displayName(p) : p.holderName) || 'Guest').slice(0, 22), color: '#0D3322', size: 'bold 24px' },
                 { label: 'Passport No. / Mã hộ chiếu', value: '#' + p.code, color: '#2B251D', size: 'bold 22px' },
                 { label: 'HuePoints / Điểm tích lũy', value: pointsText, color: '#0D3322', size: '800 25px' },
                 { label: 'Milestones / Cột mốc', value: stampsText, color: '#2B251D', size: 'bold 22px' },
@@ -2486,6 +2470,8 @@ header nav button:active,
             ctx.fillText('Not an official government passport.', rightX + pageW - 56, pad + 1016);
             ctx.restore();
 
+            try { if (window.HLPlan) HLPlan.decorateCanvas(ctx, canvas); } catch (_) {}
+
             try {
                 const dataUrl = canvas.toDataURL('image/png');
                 const previewImg = document.getElementById('passport-preview-img');
@@ -2510,7 +2496,7 @@ header nav button:active,
                         await navigator.share({
                             files: [file],
                             title: 'HueLocal Pass',
-                            text: `HueLocal Pass — ${p.holderName} (${pointsText})`
+                            text: `HueLocal Pass — ${(window.HLPlan ? HLPlan.displayName(p) : p.holderName)} (${pointsText})`
                         });
                         return;
                     } catch (_) {}
@@ -2531,10 +2517,9 @@ header nav button:active,
         function renderPassport() {
             const p = db.passport;
             const t = getT();
-            document.getElementById('passport-holder-name').innerText = p.holderName;
+            document.getElementById('passport-holder-name').innerText = (window.HLPlan ? HLPlan.displayName(p) : p.holderName);
             document.getElementById('passport-id-code').innerText = '#' + p.code;
             document.getElementById('passport-points').innerText = p.points;
-            if (typeof renderPlans === 'function') renderPlans();
             document.getElementById('mobile-pts-badge').innerText = p.points + ' pts';
             document.getElementById('passport-stamps-count').innerText = p.completedSpots.length;
             document.getElementById('passport-total-spots').innerText = spotsData.length;
@@ -3042,66 +3027,9 @@ header nav button:active,
             }
         });
     </script>
-<script>
-/* ===== Gói HueLocal Pass: Free / Plus / Premium (lưu trong db.passport.plan) ===== */
-(function () {
-    const PLAN_DEFS = [
-        { id: 'free', name: 'Free', icon: 'fa-seedling', pm: 0, py: 0, tag: 'planFreeTag', f: ['planFreeF1','planFreeF2','planFreeF3','planFreeF4'] },
-        { id: 'plus', name: 'Plus', icon: 'fa-compass', pm: 4.99, py: 49, pop: true, tag: 'planPlusTag', f: ['planPlusF1','planPlusF2','planPlusF3','planPlusF4','planPlusF5'] },
-        { id: 'premium', name: 'Premium', icon: 'fa-crown', pm: 9.99, py: 99, tag: 'planPremiumTag', f: ['planPremiumF1','planPremiumF2','planPremiumF3','planPremiumF4','planPremiumF5'] }
-    ];
-    let billing = 'monthly';
-    function pt(k) {
-        const all = window.HUELOCAL_I18N || {};
-        const t = (typeof getT === 'function' && getT()) || all.vi || {};
-        if (t[k] !== undefined) return t[k];
-        if (all.en && all.en[k] !== undefined) return all.en[k];
-        return (all.vi && all.vi[k]) || k;
-    }
-    function curPlan() { return (db && db.passport && db.passport.plan) || 'free'; }
-    window.setBilling = function (b) { billing = b; window.renderPlans(); };
-    window.choosePlan = function (id) {
-        db.passport.plan = id; saveDB(); window.renderPlans();
-        const p = PLAN_DEFS.find(x => x.id === id);
-        const msg = document.getElementById('plans-msg');
-        if (msg) msg.textContent = pt('planChosen') + ': ' + p.name + ' ✓';
-    };
-    window.renderPlans = function () {
-        const grid = document.getElementById('plans-grid'); if (!grid) return;
-        const cur = curPlan(), yearly = billing === 'yearly';
-        const on = 'bg-[#0D3322] text-[#F3C68F]', off = 'text-[#0D3322] hover:bg-[#0D3322]/10';
-        const bm = document.getElementById('bill-monthly'), by = document.getElementById('bill-yearly');
-        if (bm) bm.className = 'px-5 py-1.5 rounded-full text-sm font-bold transition ' + (yearly ? off : on);
-        if (by) by.className = 'px-5 py-1.5 rounded-full text-sm font-bold transition inline-flex items-center gap-2 ' + (yearly ? on : off);
-        grid.innerHTML = PLAN_DEFS.map(p => {
-            const prem = p.id === 'premium', isCur = cur === p.id;
-            const price = p.pm === 0 ? '$0' : '$' + (yearly ? p.py : p.pm.toFixed(2));
-            const per = p.pm === 0 ? '' : pt(yearly ? 'perYear' : 'perMonth');
-            const box = prem ? 'plan-shine bg-[#0D3322] text-cream border-[#F3C68F]/50 shadow-2xl'
-                      : p.pop ? 'bg-white border-[#F3C68F] shadow-xl' : 'bg-white/95 border-[#0D3322]/15 shadow-lg';
-            const btn = isCur ? 'bg-[#A3E635] text-[#0D3322] cursor-default'
-                      : prem ? 'bg-[#F3C68F] text-[#0D3322] hover:brightness-105'
-                      : p.pop ? 'bg-[#0D3322] text-cream hover:bg-[#0D3322]/90'
-                      : 'bg-cream text-[#0D3322] border border-[#0D3322]/25 hover:bg-[#0D3322]/10';
-            const label = isCur ? pt('currentPlanBtn') : pt(p.id === 'free' ? 'useFree' : 'choosePlan');
-            return `<div class="plan-card relative flex flex-col rounded-3xl p-7 border-2 ${box} ${isCur ? 'ring-4 ring-[#A3E635]' : ''}">
-                ${p.pop ? `<span class="absolute -top-3 right-6 bg-[#F3C68F] text-[#0D3322] text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow">${pt('mostPopular')}</span>` : ''}
-                <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl ${prem ? 'bg-[#F3C68F] text-[#0D3322]' : 'bg-[#0D3322] text-[#F3C68F]'}"><i class="fa-solid ${p.icon}"></i></div>
-                <h3 class="font-serif text-2xl font-bold mt-4">${p.name}</h3>
-                <p class="text-xs mt-1 ${prem ? 'text-cream/70' : 'text-black/60'}">${pt(p.tag)}</p>
-                <div class="font-serif text-4xl font-black mt-5">${price}<span class="text-sm font-semibold ${prem ? 'text-cream/70' : 'text-black/50'} font-sans"> ${per}</span></div>
-                <ul class="space-y-2.5 mt-6 mb-7 flex-1 text-sm leading-snug">
-                    ${p.f.map(k => `<li class="flex gap-2 items-start"><i class="fa-solid fa-check mt-1 text-xs ${prem ? 'text-[#F3C68F]' : 'text-emerald-700'}"></i><span>${pt(k)}</span></li>`).join('')}
-                </ul>
-                <button type="button" ${isCur ? 'disabled' : ''} onclick="choosePlan('${p.id}')" class="w-full py-3 rounded-xl font-bold text-sm transition shadow ${btn}">${label}</button>
-            </div>`;
-        }).join('');
-        const chip = document.getElementById('passport-plan-chip');
-        if (chip) chip.textContent = pt('currentPlan') + ': ' + PLAN_DEFS.find(x => x.id === cur).name;
-    };
-    window.renderPlans();
-})();
-</script>
+
+<script src="huelocal-config.js"></script>
+<script src="huelocal-plans.js" defer></script>
 <script src="huelocal-pages.js" defer></script>
 <script src="huelocal-fx.js" defer></script>
 </body>

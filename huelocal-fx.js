@@ -116,7 +116,7 @@
 
   /* ---- 6. Cuộn: tiến trình, header thu gọn, hero thị sai, nút lên đầu ---- */
   var bar = D.createElement('div'); bar.id = 'fx-progress'; D.body.appendChild(bar);
-  var top = D.createElement('button'); top.id = 'fx-top'; top.type = 'button'; top.setAttribute('aria-label', 'Lên đầu trang');
+  var top = D.createElement('button'); top.id = 'fx-top'; top.type = 'button'; top.setAttribute('aria-label', (typeof getT === 'function' && getT() && getT().backToTop) || 'Lên đầu trang');
   top.innerHTML = '<svg viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="19"/><circle class="pg" cx="22" cy="22" r="19"/></svg><i class="fa-solid fa-arrow-up"></i>';
   top.onclick = function () { window.scrollTo({ top: 0, behavior: 'smooth' }); }; D.body.appendChild(top);
   var pg = $('.pg', top), header = $('header'), heroText = home && $('.container', home), tick = false;
