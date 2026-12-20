@@ -4,9 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HueLocal Pass - Explore Hue. Collect Experiences. Live Local.</title>
+    <!-- HUELOCAL PASS: Social sharing preview (Open Graph) -->
+    <meta name="description" content="HueLocal Pass kết nối du khách với di sản, văn hóa và trải nghiệm bản địa Huế qua một hành trình khám phá thông minh.">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HueLocal Pass">
+    <meta property="og:title" content="HueLocal Pass | Discover Hue">
+    <meta property="og:description" content="Khám phá di sản, kết nối văn hóa bản địa và lưu giữ những trải nghiệm đáng nhớ tại Huế. Come as a traveler. Leave as a friend.">
+    <meta property="og:url" content="https://huelocalcpn.github.io/huelocalpass/">
+    <meta property="og:image" content="https://huelocalcpn.github.io/huelocalpass/huelocal-cover.jpg">
+    <meta property="og:image:secure_url" content="https://huelocalcpn.github.io/huelocalpass/huelocal-cover.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="HueLocal Pass — khám phá Huế và kết nối văn hóa bản địa">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="HueLocal Pass | Discover Hue">
+    <meta name="twitter:description" content="Khám phá di sản, kết nối văn hóa bản địa và lưu giữ những trải nghiệm đáng nhớ tại Huế.">
+    <meta name="twitter:image" content="https://huelocalcpn.github.io/huelocalpass/huelocal-cover.jpg">
     <link rel="icon" type="image/jpeg" href="avthuelocal.jpg">
     <link rel="apple-touch-icon" href="https://cdn.phototourl.com/member/2026-11-11-6304de5e-d1b8-4dc5-bc7a-ccb2e60c5df3.png">
-    <meta property="og:image" content="https://cdn.phototourl.com/member/2026-11-11-6304de5e-d1b8-4dc5-bc7a-ccb2e60c5df3.jpg">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="translations.js"></script>
@@ -151,6 +169,9 @@ header nav button:active,
                 <span>|</span>
                 <a id="lang-switcher-link" href="languages.html" class="bg-white/10 hover:bg-white/20 text-cream px-2.5 py-0.5 rounded-full font-semibold text-[11px] transition inline-flex items-center gap-1">
                     <i class="fa-solid fa-globe text-[#F3C68F]"></i> <span data-i18n="tenLangBtn">10 Ngôn ngữ</span>
+                </a>
+                <a href="index-night.html" class="bg-[#0D3322] text-[#F3C68F] border border-[#F3C68F]/40 hover:bg-[#164a33] px-2.5 py-0.5 rounded-full font-bold text-[11px] transition inline-flex items-center gap-1" title="Chuyển sang giao diện Huế về đêm">
+                    <i class="fa-solid fa-moon text-[#F3C68F]"></i> <span>Đêm</span>
                 </a>
             </div>
         </div>
@@ -524,10 +545,6 @@ header nav button:active,
                                         Chia sẻ mã Hộ chiếu của bạn: Bạn nhận +25 pts mỗi lượt giới thiệu hợp lệ, bạn bè nhận ngay +15 pts quà chào mừng.
                                     </p>
                                 </div>
-                                <div class="text-left sm:text-right shrink-0">
-                                    <span class="text-[11px] text-cream/70 block" data-i18n="refCountLabel">Đã giới thiệu</span>
-                                    <span class="font-black text-base text-[#F3C68F]"><span id="referral-count">0</span> <span data-i18n="refCountUnit">/ 10 bạn</span></span>
-                                </div>
                             </div>
 
                             <!-- Mã & Link của tôi -->
@@ -843,22 +860,18 @@ header nav button:active,
 
     <!-- 7b. GÓI HUELOCAL PASS -->
     <section id="plans" class="py-16 px-4 container mx-auto max-w-6xl relative z-10">
-        <div class="text-center space-y-3 mb-8">
+        <div class="text-center space-y-3 mb-10">
             <span class="text-xs font-extrabold uppercase tracking-widest bg-[#0D3322] text-[#F3C68F] px-3 py-1 rounded-full" data-i18n="plansBadge">Chọn gói HueLocal Pass</span>
             <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#0D3322]" data-i18n="plansTitle">Chọn gói phù hợp với hành trình của bạn</h2>
             <p class="text-black/80 font-medium text-sm max-w-2xl mx-auto" data-i18n="plansSubtitle">Bắt đầu miễn phí, nâng cấp khi bạn muốn khám phá Huế sâu hơn.</p>
-        </div>
-        <div id="hl-sub-panel" class="mb-8"></div>
-        <div class="text-center">
             <div class="inline-flex items-center gap-1 bg-white/90 border border-[#0D3322]/15 rounded-full p-1.5 shadow">
                 <button id="bill-monthly" type="button" onclick="setBilling('monthly')" class="px-5 py-1.5 rounded-full text-sm font-bold transition" data-i18n="billMonthly">Hàng tháng</button>
                 <button id="bill-yearly" type="button" onclick="setBilling('yearly')" class="px-5 py-1.5 rounded-full text-sm font-bold transition inline-flex items-center gap-2"><span data-i18n="billYearly">Hàng năm</span><span class="text-[10px] bg-[#F3C68F] text-[#0D3322] rounded-full px-2 py-0.5 font-extrabold" data-i18n="billSave">Tiết kiệm ~2 tháng</span></button>
             </div>
         </div>
-        <div id="plans-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch pt-6"></div>
+        <div id="plans-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch pt-3"></div>
         <p id="plans-msg" class="text-center text-sm font-bold text-[#0D3322] mt-6 min-h-[1.25rem]"></p>
-        <div id="hl-compare" class="mt-10"></div>
-        <p class="text-center text-xs text-black/60 mt-6" data-i18n="plansNote">Giá minh họa cho bản thử nghiệm. Thanh toán sẽ được tích hợp khi ra mắt chính thức.</p>
+        <p class="text-center text-xs text-black/60 mt-1" data-i18n="plansNote">Giá minh họa cho bản thử nghiệm. Thanh toán sẽ được tích hợp khi ra mắt chính thức.</p>
     </section>
 
     <!-- 8. ĐẶT TRẢI NGHIỆM -->
@@ -950,7 +963,9 @@ header nav button:active,
     <span class="w-5 h-5 rounded-full bg-[#F3C68F] text-[#0D3322] flex items-center justify-center text-xs shrink-0 mt-0.5">
         <i class="fa-solid fa-check"></i>
     </span>
-    <span class="text-sm text-cream/95 leading-relaxed" data-i18n="aboutPurpose3">Tạo hệ sinh thái du lịch bền vững: Hỗ trợ các cơ sở lưu trú, làng nghề thủ công và đối tác địa phương tiếp cận du khách trực tiếp, minh bạch và hiệu quả.</span>
+    <span id="aboutPurpose3" data-i18n-html="aboutPurpose3" data-i18n="aboutPurpose3" class="text-sm text-cream/95 leading-relaxed">
+  <strong class="text-white">Tạo hệ sinh thái du lịch bền vững:</strong> Hỗ trợ các cơ sở lưu trú, làng nghề thủ công và đối tác địa phương tiếp cận du khách trực tiếp, minh bạch và hiệu quả.
+</span>
 </li>
                         </ul>
                     </div>
@@ -1055,7 +1070,7 @@ header nav button:active,
             </div>
             <div>
                 <h4 class="font-bold text-white text-sm mb-4" data-i18n="footerCol3Title">Đội ngũ & Quản trị</h4>
-                <p class="text-xs text-cream/75 mb-3" data-i18n="footerAdvisor">Nhóm phát triển: Nguyễn Phan Hoài Bảo, Phạm Gia Hiếu, Ngô Hoàng Minh Đạt (Cố vấn: Dương Thị Hồng Phúc).</p>
+                <p class="text-xs text-cream/75 mb-3" data-i18n="footerAdvisor">Nhóm phát triển: Nguyễn Phan Hoài Bảo, Phạm Gia Hiếu, Ngô Hoàng Minh Đạt,Hùng Hồ (Cố vấn: Dương Thị Hồng Phúc).</p>
                 <div class="pt-3 border-t border-white/10">
                     <button onclick="openAdminLogin()" class="text-xs text-cream hover:text-white underline font-bold inline-flex items-center gap-1.5"><i class="fa-solid fa-lock text-[#F3C68F]"></i> <span data-i18n="footerCmsBtn">Quản trị viên (CMS Portal)</span></button>
                 </div>
@@ -1245,6 +1260,7 @@ header nav button:active,
                         </table>
                     </div>
                 </div>
+                <div id="cms-entitlement-bar"></div>
             </div>
         </div>
     </div>
@@ -1404,6 +1420,36 @@ header nav button:active,
                 questVi: 'Hồ Thủy Tiên nằm trong khu vực sinh thái rừng thông nổi tiếng nào của Huế?',
                 optionsVi: ['Đồi Thiên An', 'Núi Ngự Bình', 'Rừng ngập mặn Rú Chá'],
                 answerIdx: 0
+            },
+            {
+                id: 'tuduc', qrCode: 'HL-QR-14', category: 'heritage', catLabelVi: 'Di tích', points: 30, img: 'tuduc.jpg',
+                lat: 16.432800, lon: 107.565600,
+                titleVi: 'Lăng Tự Đức',
+                descVi: 'Kiệt tác kiến trúc lăng tẩm thơ mộng giữa rừng thông Thủy Xuân với hồ Lưu Khiêm và Xung Khiêm Tạ tĩnh lặng.',
+                address: 'Thôn Thượng Ba, phường Thủy Xuân, TP. Huế',
+                questVi: 'Tên chữ ban đầu mà vua Tự Đức đặt cho khu lăng của mình mang ý nghĩa khiêm nhường là gì?',
+                optionsVi: ['Vạn Niên Cơ / Khiêm Lăng', 'Ứng Lăng', 'Hiếu Lăng'],
+                answerIdx: 0
+            },
+            {
+                id: 'annhien', qrCode: 'HL-QR-15', category: 'experience', catLabelVi: 'Trải nghiệm', points: 25, img: 'annhien.jpg',
+                lat: 16.441200, lon: 107.560800,
+                titleVi: 'Nhà vườn An Nhiên',
+                descVi: 'Không gian nhà rường cổ truyền hòa cùng sân vườn xanh mát, nghệ thuật gốm thủ công và trà đạo xứ Huế.',
+                address: '58/105 Lê Ngô Cát, phường Thủy Xuân, TP. Huế',
+                questVi: 'Nét đặc trưng kiến trúc truyền thống tiêu biểu tại Nhà vườn An Nhiên là gì?',
+                optionsVi: ['Nhà rường gỗ kết hợp sân vườn Huế', 'Tháp Chăm gạch nung', 'Nhà sàn bê tông hiện đại'],
+                answerIdx: 0
+            },
+            {
+                id: 'baovinh', qrCode: 'HL-QR-16', category: 'experience', catLabelVi: 'Trải nghiệm', points: 30, img: 'baovinh.jpg',
+                lat: 16.494600, lon: 107.589200,
+                titleVi: 'Phố cổ Bao Vinh',
+                descVi: 'Thương cảng sầm uất bậc nhất Đàng Trong thế kỷ XVII–XIX bên hạ lưu sông Hương, lưu giữ nhà rường cổ và nét hoài niệm.',
+                address: 'Đường Bao Vinh, phường Hương Vinh, TP. Huế',
+                questVi: 'Trong lịch sử xứ Huế, Phố cổ Bao Vinh từng nổi tiếng với vai trò gì?',
+                optionsVi: ['Thương cảng giao thương bên hạ lưu sông Hương', 'Trường thi Hương triều Nguyễn', 'Xưởng đúc súng thần công'],
+                answerIdx: 0
             }
         ];
 
@@ -1420,13 +1466,16 @@ header nav button:active,
             'HL-QR-10': 'hoagiay',
             'HL-QR-11': 'colau',
             'HL-QR-12': 'aodai',
-            'HL-QR-13': 'thuytien'
+            'HL-QR-13': 'thuytien',
+            'HL-QR-14': 'tuduc',
+            'HL-QR-15': 'annhien',
+            'HL-QR-16': 'baovinh'
         };
 
         const badgesConfig = [
-            { id: 'b1', icon: '🏯', nameVi: 'Người yêu Di sản', reqVi: 'Hoàn thành 2 điểm Di tích', check: (done) => done.filter(id => ['dainoi','khaidinh','thienmu','minhmang','andinh'].includes(id)).length >= 2 },
+            { id: 'b1', icon: '🏯', nameVi: 'Người yêu Di sản', reqVi: 'Hoàn thành 2 điểm Di tích', check: (done) => done.filter(id => ['dainoi','khaidinh','thienmu','minhmang','andinh','tuduc'].includes(id)).length >= 2 },
             { id: 'b2', icon: '🎨', nameVi: 'Bạn của Nghệ nhân', reqVi: 'Hoàn thành 2 điểm Làng nghề', check: (done) => done.filter(id => ['nonla','huong','hoagiay'].includes(id)).length >= 2 },
-            { id: 'b3', icon: '🌅', nameVi: 'Thợ săn Hoàng hôn', reqVi: 'Khám phá 1 Hidden Gem', check: (done) => done.filter(id => ['tamgiang','vongcanh','thuytien'].includes(id)).length >= 1 },
+            { id: 'b3', icon: '🌅', nameVi: 'Thợ săn Hoàng hôn', reqVi: 'Khám phá 1 Hidden Gem', check: (done) => done.filter(id => ['tamgiang','vongcanh','thuytien','baovinh'].includes(id)).length >= 1 },
             { id: 'b4', icon: '👑', nameVi: 'Đại sứ HueLocal', reqVi: 'Đạt từ 120 HuePoints', check: (_, pts) => pts >= 120 }
         ];
 
@@ -1709,7 +1758,7 @@ header nav button:active,
 
             myCodeEl.innerText = db.passport.code;
             linkPreviewEl.innerText = `?ref=${db.passport.code}`;
-            countEl.innerText = db.passport.referralCount;
+            if (countEl) countEl.innerText = db.passport.referralCount;
 
             if (db.passport.referredBy) {
                 redeemForm.classList.add('hidden');
@@ -2433,7 +2482,7 @@ header nav button:active,
             ctx.textAlign = 'left';
             const infoX = rightX + 402;
             const fields = [
-                { label: 'Traveler Name / Tên khách', value: String((window.HLPlan ? HLPlan.displayName(p) : p.holderName) || 'Guest').slice(0, 22), color: '#0D3322', size: 'bold 24px' },
+                { label: 'Traveler Name / Tên khách', value: String(p.holderName || 'Guest').slice(0, 22), color: '#0D3322', size: 'bold 24px' },
                 { label: 'Passport No. / Mã hộ chiếu', value: '#' + p.code, color: '#2B251D', size: 'bold 22px' },
                 { label: 'HuePoints / Điểm tích lũy', value: pointsText, color: '#0D3322', size: '800 25px' },
                 { label: 'Milestones / Cột mốc', value: stampsText, color: '#2B251D', size: 'bold 22px' },
@@ -2470,8 +2519,6 @@ header nav button:active,
             ctx.fillText('Not an official government passport.', rightX + pageW - 56, pad + 1016);
             ctx.restore();
 
-            try { if (window.HLPlan) HLPlan.decorateCanvas(ctx, canvas); } catch (_) {}
-
             try {
                 const dataUrl = canvas.toDataURL('image/png');
                 const previewImg = document.getElementById('passport-preview-img');
@@ -2496,7 +2543,7 @@ header nav button:active,
                         await navigator.share({
                             files: [file],
                             title: 'HueLocal Pass',
-                            text: `HueLocal Pass — ${(window.HLPlan ? HLPlan.displayName(p) : p.holderName)} (${pointsText})`
+                            text: `HueLocal Pass — ${p.holderName} (${pointsText})`
                         });
                         return;
                     } catch (_) {}
@@ -2517,9 +2564,10 @@ header nav button:active,
         function renderPassport() {
             const p = db.passport;
             const t = getT();
-            document.getElementById('passport-holder-name').innerText = (window.HLPlan ? HLPlan.displayName(p) : p.holderName);
+            document.getElementById('passport-holder-name').innerText = p.holderName;
             document.getElementById('passport-id-code').innerText = '#' + p.code;
             document.getElementById('passport-points').innerText = p.points;
+            if (typeof renderPlans === 'function') renderPlans();
             document.getElementById('mobile-pts-badge').innerText = p.points + ' pts';
             document.getElementById('passport-stamps-count').innerText = p.completedSpots.length;
             document.getElementById('passport-total-spots').innerText = spotsData.length;
@@ -3027,10 +3075,808 @@ header nav button:active,
             }
         });
     </script>
-
-<script src="huelocal-config.js"></script>
-<script src="huelocal-plans.js" defer></script>
+<script>
+/* ===== Gói HueLocal Pass: Free / Plus / Premium (lưu trong db.passport.plan) ===== */
+(function () {
+    const PLAN_DEFS = [
+        { id: 'free', name: 'Free', icon: 'fa-seedling', pm: 0, py: 0, tag: 'planFreeTag', f: ['planFreeF1','planFreeF2','planFreeF3','planFreeF4'] },
+        { id: 'plus', name: 'Plus', icon: 'fa-compass', pm: 4.99, py: 49, pop: true, tag: 'planPlusTag', f: ['planPlusF1','planPlusF2','planPlusF3','planPlusF4','planPlusF5'] },
+        { id: 'premium', name: 'Premium', icon: 'fa-crown', pm: 9.99, py: 99, tag: 'planPremiumTag', f: ['planPremiumF1','planPremiumF2','planPremiumF3','planPremiumF4','planPremiumF5'] }
+    ];
+    let billing = 'monthly';
+    function pt(k) {
+        const all = window.HUELOCAL_I18N || {};
+        const t = (typeof getT === 'function' && getT()) || all.vi || {};
+        if (t[k] !== undefined) return t[k];
+        if (all.en && all.en[k] !== undefined) return all.en[k];
+        return (all.vi && all.vi[k]) || k;
+    }
+    function curPlan() { return (db && db.passport && db.passport.plan) || 'free'; }
+    window.setBilling = function (b) { billing = b; window.renderPlans(); };
+    window.choosePlan = function (id) {
+        db.passport.plan = id; saveDB(); window.renderPlans();
+        const p = PLAN_DEFS.find(x => x.id === id);
+        const msg = document.getElementById('plans-msg');
+        if (msg) msg.textContent = pt('planChosen') + ': ' + p.name + ' ✓';
+    };
+    window.renderPlans = function () {
+        const grid = document.getElementById('plans-grid'); if (!grid) return;
+        const cur = curPlan(), yearly = billing === 'yearly';
+        const on = 'bg-[#0D3322] text-[#F3C68F]', off = 'text-[#0D3322] hover:bg-[#0D3322]/10';
+        const bm = document.getElementById('bill-monthly'), by = document.getElementById('bill-yearly');
+        if (bm) bm.className = 'px-5 py-1.5 rounded-full text-sm font-bold transition ' + (yearly ? off : on);
+        if (by) by.className = 'px-5 py-1.5 rounded-full text-sm font-bold transition inline-flex items-center gap-2 ' + (yearly ? on : off);
+        grid.innerHTML = PLAN_DEFS.map(p => {
+            const prem = p.id === 'premium', isCur = cur === p.id;
+            const price = p.pm === 0 ? '$0' : '$' + (yearly ? p.py : p.pm.toFixed(2));
+            const per = p.pm === 0 ? '' : pt(yearly ? 'perYear' : 'perMonth');
+            const box = prem ? 'plan-shine bg-[#0D3322] text-cream border-[#F3C68F]/50 shadow-2xl'
+                      : p.pop ? 'bg-white border-[#F3C68F] shadow-xl' : 'bg-white/95 border-[#0D3322]/15 shadow-lg';
+            const btn = isCur ? 'bg-[#A3E635] text-[#0D3322] cursor-default'
+                      : prem ? 'bg-[#F3C68F] text-[#0D3322] hover:brightness-105'
+                      : p.pop ? 'bg-[#0D3322] text-cream hover:bg-[#0D3322]/90'
+                      : 'bg-cream text-[#0D3322] border border-[#0D3322]/25 hover:bg-[#0D3322]/10';
+            const label = isCur ? pt('currentPlanBtn') : pt(p.id === 'free' ? 'useFree' : 'choosePlan');
+            return `<div class="plan-card relative flex flex-col rounded-3xl p-7 border-2 ${box} ${isCur ? 'ring-4 ring-[#A3E635]' : ''}">
+                ${p.pop ? `<span class="absolute -top-3 right-6 bg-[#F3C68F] text-[#0D3322] text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow">${pt('mostPopular')}</span>` : ''}
+                <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl ${prem ? 'bg-[#F3C68F] text-[#0D3322]' : 'bg-[#0D3322] text-[#F3C68F]'}"><i class="fa-solid ${p.icon}"></i></div>
+                <h3 class="font-serif text-2xl font-bold mt-4">${p.name}</h3>
+                <p class="text-xs mt-1 ${prem ? 'text-cream/70' : 'text-black/60'}">${pt(p.tag)}</p>
+                <div class="font-serif text-4xl font-black mt-5">${price}<span class="text-sm font-semibold ${prem ? 'text-cream/70' : 'text-black/50'} font-sans"> ${per}</span></div>
+                <ul class="space-y-2.5 mt-6 mb-7 flex-1 text-sm leading-snug">
+                    ${p.f.map(k => `<li class="flex gap-2 items-start"><i class="fa-solid fa-check mt-1 text-xs ${prem ? 'text-[#F3C68F]' : 'text-emerald-700'}"></i><span>${pt(k)}</span></li>`).join('')}
+                </ul>
+                <button type="button" ${isCur ? 'disabled' : ''} onclick="choosePlan('${p.id}')" class="w-full py-3 rounded-xl font-bold text-sm transition shadow ${btn}">${label}</button>
+            </div>`;
+        }).join('');
+        const chip = document.getElementById('passport-plan-chip');
+        if (chip) chip.textContent = pt('currentPlan') + ': ' + PLAN_DEFS.find(x => x.id === cur).name;
+    };
+    window.renderPlans();
+})();
+</script>
 <script src="huelocal-pages.js" defer></script>
 <script src="huelocal-fx.js" defer></script>
+<script src="huelocal-entitlements.js" defer></script>
+    <style>
+  .hl-light-letter {
+    position: fixed;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    z-index: 9998;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 12.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    user-select: none;
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity 0.2s ease;
+  }
+  .hl-light-letter.p-gold {
+    color: #FFD57E;
+    text-shadow: 0 0 10px rgba(255, 213, 126, 0.9), 0 0 3px rgba(13, 51, 34, 0.85);
+  }
+  .hl-light-letter.p-mint {
+    color: #34D399;
+    text-shadow: 0 0 10px rgba(52, 211, 153, 0.85), 0 0 3px rgba(13, 51, 34, 0.85);
+  }
+  .hl-light-letter.p-coral {
+    color: #FB7185;
+    text-shadow: 0 0 10px rgba(251, 113, 133, 0.85), 0 0 3px rgba(13, 51, 34, 0.85);
+  }
+  .hl-light-letter.p-sky {
+    color: #38BDF8;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.85), 0 0 3px rgba(13, 51, 34, 0.85);
+  }
+</style>
+
+<script>
+(function () {
+  if (window.matchMedia('(hover: none), (pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
+  if (window.__hlLightWordTrailV2) return;
+  window.__hlLightWordTrailV2 = true;
+
+  const WORD = 'HUELOCAL';
+  const chars = WORD.split('');
+  const palette = ['p-gold', 'p-mint', 'p-coral', 'p-sky'];
+  const spacing = 13;
+  const nodes = [];
+
+  chars.forEach((ch, i) => {
+    const span = document.createElement('span');
+    span.className = 'hl-light-letter ' + palette[i % palette.length];
+    span.textContent = ch;
+    document.body.appendChild(span);
+    nodes.push({
+      el: span,
+      x: window.innerWidth * 0.5 + i * spacing,
+      y: window.innerHeight * 0.5,
+      alpha: Math.max(0.35, 1 - i * 0.08),
+      scale: Math.max(0.8, 1 - i * 0.025)
+    });
+  });
+
+  let mouseX = window.innerWidth * 0.5;
+  let mouseY = window.innerHeight * 0.5;
+  let moving = false;
+  let idleTimer = null;
+
+  function setVisible(show) {
+    nodes.forEach((n) => {
+      n.el.style.opacity = show ? String(n.alpha) : '0';
+    });
+  }
+
+  window.addEventListener('pointermove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    if (!moving) {
+      nodes.forEach((n, idx) => {
+        n.x = mouseX + 12 + idx * spacing;
+        n.y = mouseY + 14;
+      });
+    }
+
+    moving = true;
+    setVisible(true);
+
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      moving = false;
+      setVisible(false);
+    }, 150);
+  }, { passive: true });
+
+  document.addEventListener('mouseleave', () => {
+    moving = false;
+    clearTimeout(idleTimer);
+    setVisible(false);
+  });
+
+  function step() {
+    let targetX = mouseX + 12;
+    let targetY = mouseY + 14;
+
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      const ease = i === 0 ? 0.28 : 0.42;
+      n.x += (targetX - n.x) * ease;
+      n.y += (targetY - n.y) * ease;
+
+      n.el.style.transform =
+        `translate3d(${n.x.toFixed(1)}px, ${n.y.toFixed(1)}px, 0) scale(${n.scale.toFixed(3)})`;
+
+      targetX = n.x + spacing;
+      targetY = n.y;
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  requestAnimationFrame(step);
+})();
+</script>
+<style>
+  @media (hover: none), (pointer: coarse) {
+    .hl-touch-spark {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: var(--sz, 7px);
+      height: var(--sz, 7px);
+      margin-left: calc(var(--sz, 7px) * -0.5);
+      margin-top: calc(var(--sz, 7px) * -0.5);
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 9997;
+      background: var(--c, #FFD57E);
+      box-shadow: 0 0 10px var(--c, #FFD57E), 0 0 3px rgba(13, 51, 34, 0.75);
+      will-change: transform, opacity;
+      animation: hlTouchSparkOut 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hl-touch-ripple {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 14px;
+      height: 14px;
+      margin-left: -7px;
+      margin-top: -7px;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 9996;
+      border: 2px solid #F3C68F;
+      background: rgba(243, 198, 143, 0.14);
+      box-shadow: 0 0 14px rgba(243, 198, 143, 0.65);
+      will-change: transform, opacity;
+      animation: hlTouchRippleOut 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes hlTouchSparkOut {
+      0% {
+        opacity: 0.95;
+        transform: translate3d(var(--x, 0px), var(--y, 0px), 0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(var(--x, 0px) + var(--dx, 0px)), calc(var(--y, 0px) + var(--dy, 0px)), 0) scale(0.15);
+      }
+    }
+
+    @keyframes hlTouchRippleOut {
+      0% {
+        opacity: 0.9;
+        transform: translate3d(var(--x, 0px), var(--y, 0px), 0) scale(0.4);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--x, 0px), var(--y, 0px), 0) scale(3.4);
+      }
+    }
+  }
+</style>
+
+<script>
+(function () {
+  const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!isTouchDevice || reducedMotion) return;
+  if (window.__hlMobileTouchFxV1) return;
+  window.__hlMobileTouchFxV1 = true;
+
+  const COLORS = ['#FFD57E', '#34D399', '#FB7185', '#38BDF8', '#F3C68F'];
+  let lastSpawnTime = 0;
+  let longPressTimer = null;
+  let activeTouchId = null;
+  let startX = 0;
+  let startY = 0;
+
+  function spawnSpark(x, y, idx) {
+    const el = document.createElement('span');
+    el.className = 'hl-touch-spark';
+    const angle = (Math.PI * 2 * idx) / 4 + (Math.random() - 0.5) * 0.7;
+    const dist = 14 + Math.random() * 18;
+    const dx = Math.cos(angle) * dist;
+    const dy = Math.sin(angle) * dist - 6;
+    const sz = (5.5 + Math.random() * 3.5).toFixed(1) + 'px';
+    const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+
+    el.style.setProperty('--x', x.toFixed(1) + 'px');
+    el.style.setProperty('--y', y.toFixed(1) + 'px');
+    el.style.setProperty('--dx', dx.toFixed(1) + 'px');
+    el.style.setProperty('--dy', dy.toFixed(1) + 'px');
+    el.style.setProperty('--sz', sz);
+    el.style.setProperty('--c', color);
+
+    document.body.appendChild(el);
+    el.addEventListener('animationend', () => el.remove(), { once: true });
+  }
+
+  function spawnBurst(x, y, count) {
+    for (let i = 0; i < count; i++) {
+      spawnSpark(x, y, i);
+    }
+  }
+
+  function spawnRipple(x, y) {
+    const ring = document.createElement('span');
+    ring.className = 'hl-touch-ripple';
+    ring.style.setProperty('--x', x.toFixed(1) + 'px');
+    ring.style.setProperty('--y', y.toFixed(1) + 'px');
+    document.body.appendChild(ring);
+    ring.addEventListener('animationend', () => ring.remove(), { once: true });
+  }
+
+  function clearLongPress() {
+    if (longPressTimer) {
+      clearTimeout(longPressTimer);
+      longPressTimer = null;
+    }
+  }
+
+  window.addEventListener('touchstart', (e) => {
+    const touch = e.changedTouches && e.changedTouches[0];
+    if (!touch) return;
+    activeTouchId = touch.identifier;
+    startX = touch.clientX;
+    startY = touch.clientY;
+    lastSpawnTime = performance.now();
+
+    spawnBurst(startX, startY, 3);
+
+    clearLongPress();
+    longPressTimer = setTimeout(() => {
+      spawnRipple(startX, startY);
+      spawnBurst(startX, startY, 5);
+    }, 260);
+  }, { passive: true });
+
+  window.addEventListener('touchmove', (e) => {
+    const touch = Array.from(e.changedTouches || []).find(t => t.identifier === activeTouchId) || (e.touches && e.touches[0]);
+    if (!touch) return;
+
+    const dx = touch.clientX - startX;
+    const dy = touch.clientY - startY;
+    if (Math.hypot(dx, dy) > 10) {
+      clearLongPress();
+    }
+
+    const now = performance.now();
+    if (now - lastSpawnTime < 36) return;
+    lastSpawnTime = now;
+
+    spawnBurst(touch.clientX, touch.clientY, 2);
+  }, { passive: true });
+
+  window.addEventListener('touchend', () => {
+    clearLongPress();
+    activeTouchId = null;
+  }, { passive: true });
+
+  window.addEventListener('touchcancel', () => {
+    clearLongPress();
+    activeTouchId = null;
+  }, { passive: true });
+})();
+</script>
+<style>
+  /* 1. Thanh tiến độ cuộn trang */
+  #hl-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    z-index: 9999;
+    pointer-events: none;
+    background: linear-gradient(90deg, #F3C68F, #FFD57E, #34D399);
+    box-shadow: 0 0 10px rgba(243, 198, 143, 0.7);
+    transition: width 0.08s linear;
+  }
+
+  /* 2. Cánh hoa giấy Thanh Tiên ở Hero */
+  .hl-petal-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .hl-petal {
+    position: absolute;
+    top: -18px;
+    border-radius: 75% 15% 75% 20%;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+    animation: hlPetalFall var(--dur, 9s) linear infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  @keyframes hlPetalFall {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, -16px, 0) rotate(0deg);
+    }
+    12% {
+      opacity: var(--op, 0.65);
+    }
+    85% {
+      opacity: var(--op, 0.65);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--drift, -70px), var(--fallH, 520px), 0) rotate(290deg);
+    }
+  }
+
+  /* 3. Thẻ Hộ chiếu số 3D + vệt ánh kim */
+  .hl-tilt-active {
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 0.16s ease-out, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .hl-tilt-sheen {
+    position: absolute;
+    inset: -40%;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 38%,
+      rgba(243, 198, 143, 0.28) 50%,
+      transparent 62%
+    );
+    transform: translate3d(-45%, -10%, 0);
+    transition: opacity 0.2s ease, transform 0.22s ease-out;
+  }
+  .hl-tilt-active:hover .hl-tilt-sheen {
+    opacity: 1;
+  }
+
+  /* 4. Con dấu mộc Check-in */
+  .hl-royal-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 2px dashed #C83E37;
+    color: #C83E37;
+    background: rgba(255, 250, 240, 0.92);
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px rgba(200, 62, 55, 0.18);
+    animation: hlStampSlam 0.44s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+  }
+  @keyframes hlStampSlam {
+    0% {
+      opacity: 0;
+      transform: scale(1.9) rotate(-18deg);
+    }
+    65% {
+      opacity: 1;
+      transform: scale(0.94) rotate(-5deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(-7deg);
+    }
+  }
+
+  /* 5. Pháo tia sáng khi nhận điểm / đổi ưu đãi */
+  .hl-reward-spark {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    margin-top: -4px;
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 9999;
+    background: var(--rc, #F3C68F);
+    box-shadow: 0 0 10px var(--rc, #F3C68F);
+    animation: hlRewardBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes hlRewardBurst {
+    0% {
+      opacity: 1;
+      transform: translate3d(var(--rx, 0px), var(--ry, 0px), 0) scale(1.1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(calc(var(--rx, 0px) + var(--rdx, 0px)), calc(var(--ry, 0px) + var(--rdy, 0px)), 0) scale(0.1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #hl-scroll-progress, .hl-petal, .hl-royal-stamp, .hl-reward-spark {
+      display: none !important;
+    }
+  }
+</style>
+
+<div id="hl-scroll-progress" aria-hidden="true"></div>
+
+<script>
+(function () {
+  if (window.__hlFullEffectsSuiteV1) return;
+  window.__hlFullEffectsSuiteV1 = true;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+  /* 1. Thanh tiến độ cuộn trang */
+  const progressBar = document.getElementById('hl-scroll-progress');
+  function updateScrollProgress() {
+    if (!progressBar || reducedMotion) return;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+    const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+    progressBar.style.width = pct.toFixed(1) + '%';
+  }
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  window.addEventListener('resize', updateScrollProgress, { passive: true });
+  updateScrollProgress();
+
+  /* 2. Cánh hoa giấy Thanh Tiên ở Hero */
+  function initHeroPetals() {
+    if (reducedMotion) return;
+    const hero = document.querySelector('#home');
+    if (!hero || hero.querySelector('.hl-petal-layer')) return;
+
+    const computedPos = getComputedStyle(hero).position;
+    if (computedPos === 'static') hero.style.position = 'relative';
+
+    const layer = document.createElement('div');
+    layer.className = 'hl-petal-layer';
+    layer.setAttribute('aria-hidden', 'true');
+
+    const petalColors = ['#F3C68F', '#FFD57E', '#FDA4AF', '#F5F0E6'];
+    const count = isTouch ? 5 : 8;
+    const fallDist = Math.max(360, Math.min(680, hero.clientHeight || 520));
+
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('span');
+      p.className = 'hl-petal';
+      const w = 9 + (i % 4) * 2.5;
+      const h = Math.round(w * 0.72);
+      p.style.width = w + 'px';
+      p.style.height = h + 'px';
+      p.style.left = (8 + ((i * 12) % 84)) + '%';
+      p.style.background = petalColors[i % petalColors.length];
+      p.style.setProperty('--dur', (8.5 + (i % 4) * 1.8) + 's');
+      p.style.setProperty('--delay', (-i * 1.4) + 's');
+      p.style.setProperty('--drift', (-45 - (i % 3) * 28) + 'px');
+      p.style.setProperty('--fallH', fallDist + 'px');
+      p.style.setProperty('--op', String(0.45 + (i % 3) * 0.12));
+      layer.appendChild(p);
+    }
+    hero.prepend(layer);
+  }
+
+  /* 3. Thẻ Hộ chiếu số nghiêng 3D + vệt ánh kim */
+  function findPassportCard() {
+    const passportSec = document.querySelector('#passport');
+    if (!passportSec) return null;
+    const candidates = Array.from(passportSec.querySelectorAll('div, article'));
+    return candidates.find((el) => {
+      const txt = (el.textContent || '');
+      const rect = el.getBoundingClientRect();
+      return rect.width >= 220 && rect.height >= 120 && rect.height < 520 &&
+        /HUE\s*LOCAL|HuePoints|Hộ chiếu/i.test(txt);
+    }) || null;
+  }
+
+  function initPassportTilt() {
+    if (reducedMotion) return;
+    const card = findPassportCard();
+    if (!card || card.dataset.hlTiltBound) return;
+    card.dataset.hlTiltBound = '1';
+    card.classList.add('hl-tilt-active');
+
+    let sheen = card.querySelector('.hl-tilt-sheen');
+    if (!sheen) {
+      sheen = document.createElement('span');
+      sheen.className = 'hl-tilt-sheen';
+      sheen.setAttribute('aria-hidden', 'true');
+      card.appendChild(sheen);
+    }
+
+    function applyTilt(nx, ny) {
+      const rotY = (nx * 9).toFixed(2);
+      const rotX = (-ny * 8).toFixed(2);
+      card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.015, 1.015, 1.015)`;
+      sheen.style.opacity = '1';
+      sheen.style.transform = `translate3d(${(nx * 36).toFixed(1)}%, ${(ny * 24).toFixed(1)}%, 0)`;
+    }
+
+    function resetTilt() {
+      card.style.transform = '';
+      sheen.style.opacity = '0';
+      sheen.style.transform = 'translate3d(-45%, -10%, 0)';
+    }
+
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      applyTilt(nx, ny);
+    }, { passive: true });
+
+    card.addEventListener('pointerleave', resetTilt, { passive: true });
+
+    if (isTouch) {
+      window.addEventListener('deviceorientation', (e) => {
+        if (typeof e.gamma !== 'number' || typeof e.beta !== 'number') return;
+        const nx = Math.max(-1, Math.min(1, e.gamma / 22));
+        const ny = Math.max(-1, Math.min(1, (e.beta - 45) / 25));
+        applyTilt(nx, ny);
+      }, { passive: true });
+    }
+  }
+
+  /* 5. Pháo tia sáng khi nhận điểm / đổi ưu đãi */
+  function spawnRewardBurst(cx, cy) {
+    if (reducedMotion) return;
+    const x = typeof cx === 'number' ? cx : window.innerWidth * 0.5;
+    const y = typeof cy === 'number' ? cy : window.innerHeight * 0.25;
+    const colors = ['#F3C68F', '#FFD57E', '#34D399', '#38BDF8', '#FB7185'];
+    const total = 14;
+
+    for (let i = 0; i < total; i++) {
+      const spark = document.createElement('span');
+      spark.className = 'hl-reward-spark';
+      const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.25;
+      const dist = 36 + Math.random() * 52;
+      spark.style.setProperty('--rx', x.toFixed(1) + 'px');
+      spark.style.setProperty('--ry', y.toFixed(1) + 'px');
+      spark.style.setProperty('--rdx', (Math.cos(angle) * dist).toFixed(1) + 'px');
+      spark.style.setProperty('--rdy', (Math.sin(angle) * dist - 14).toFixed(1) + 'px');
+      spark.style.setProperty('--rc', colors[i % colors.length]);
+      document.body.appendChild(spark);
+      spark.addEventListener('animationend', () => spark.remove(), { once: true });
+    }
+  }
+
+  /* 4. Con dấu mộc khi check-in / trả lời đúng */
+  function ensureRoyalStamp(targetEl) {
+    if (!targetEl || reducedMotion) return;
+    if (targetEl.querySelector('.hl-royal-stamp')) return;
+    const stamp = document.createElement('span');
+    stamp.className = 'hl-royal-stamp mt-2';
+    stamp.innerHTML = '<i class="fa-solid fa-stamp"></i> ĐÃ CHECK-IN • HUELOCAL';
+    targetEl.appendChild(stamp);
+  }
+
+  function hookQuestAndRewardEffects() {
+    const origSubmit = window.submitQuestAnswer;
+    if (typeof origSubmit === 'function' && !origSubmit._hlStampHooked) {
+      window.submitQuestAnswer = function (...args) {
+        const res = origSubmit.apply(this, args);
+        setTimeout(() => {
+          const feedback = document.getElementById('place-quest-feedback') || document.getElementById('place-detail-modal');
+          const txt = (feedback && feedback.textContent) || '';
+          if (/chính xác|đúng|\+\d+\s*pts|huepoints/i.test(txt)) {
+            const rect = feedback ? feedback.getBoundingClientRect() : null;
+            spawnRewardBurst(
+              rect ? rect.left + rect.width * 0.5 : undefined,
+              rect ? rect.top + 18 : undefined
+            );
+            const host = document.getElementById('place-quest-feedback') || document.querySelector('#place-detail-modal .p-6, #place-detail-modal');
+            ensureRoyalStamp(host);
+          }
+        }, 40);
+        return res;
+      };
+      window.submitQuestAnswer._hlStampHooked = true;
+    }
+
+    const origReward = window.applyRewardToBooking;
+    if (typeof origReward === 'function' && !origReward._hlBurstHooked) {
+      window.applyRewardToBooking = function (...args) {
+        const res = origReward.apply(this, args);
+        spawnRewardBurst();
+        return res;
+      };
+      window.applyRewardToBooking._hlBurstHooked = true;
+    }
+
+    const origNotice = window.showNotice;
+    if (typeof origNotice === 'function' && !origNotice._hlBurstHooked) {
+      window.showNotice = function (msg, ...rest) {
+        const res = origNotice.call(this, msg, ...rest);
+        if (typeof msg === 'string' && /\+\d+\s*pts|điểm|ưu đãi|thành công/i.test(msg)) {
+          spawnRewardBurst();
+        }
+        return res;
+      };
+      window.showNotice._hlBurstHooked = true;
+    }
+  }
+
+  function bootAll() {
+    initHeroPetals();
+    initPassportTilt();
+    hookQuestAndRewardEffects();
+    updateScrollProgress();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(bootAll, 120));
+  } else {
+    setTimeout(bootAll, 120);
+  }
+})();
+</script>
+    <style>
+  .hl-petal-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .hl-petal {
+    position: absolute;
+    top: -32px;
+    border-radius: 78% 18% 76% 22%;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+    animation: hlPetalFallBig var(--dur, 8s) linear infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  @keyframes hlPetalFallBig {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, -28px, 0) rotate(0deg) scale(0.95);
+    }
+    12% {
+      opacity: var(--op, 0.78);
+    }
+    85% {
+      opacity: var(--op, 0.78);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--drift, -95px), var(--fallH, 560px), 0) rotate(320deg) scale(1.08);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hl-petal {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+(function () {
+  if (window.__hlBigPetalsV2) return;
+  window.__hlBigPetalsV2 = true;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  function renderBigPetals() {
+    const hero = document.querySelector('#home');
+    if (!hero) return;
+
+    hero.querySelectorAll('.hl-petal-layer').forEach((el) => el.remove());
+
+    if (getComputedStyle(hero).position === 'static') {
+      hero.style.position = 'relative';
+    }
+
+    const layer = document.createElement('div');
+    layer.className = 'hl-petal-layer';
+    layer.setAttribute('aria-hidden', 'true');
+
+    const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    const count = isTouch ? 18 : 27 ;
+    const colors = ['#F3C68F', '#FFD57E', '#FDA4AF', '#F5F0E6', '#FB7185'];
+    const fallDist = Math.max(420, Math.min(760, (hero.clientHeight || 540) + 60));
+
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('span');
+      p.className = 'hl-petal';
+      const w = 16 + (i % 6) * 2.2; // ~16px đến 27px
+      const h = Math.round(w * 0.74);
+      p.style.width = w + 'px';
+      p.style.height = h + 'px';
+      p.style.left = (2 + ((i * 4.2) % 95)) + '%';
+      p.style.background = colors[i % colors.length];
+      p.style.setProperty('--dur', (7.2 + (i % 5) * 1.4) + 's');
+      p.style.setProperty('--delay', (-i * 0.65) + 's');
+      p.style.setProperty('--drift', (-55 - (i % 4) * 24) + 'px');
+      p.style.setProperty('--fallH', fallDist + 'px');
+      p.style.setProperty('--op', String(0.62 + (i % 3) * 0.12));
+      layer.appendChild(p);
+    }
+
+    hero.prepend(layer);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderBigPetals);
+  } else {
+    renderBigPetals();
+  }
+  window.addEventListener('resize', renderBigPetals, { passive: true });
+})();
+</script>
 </body>
 </html>

@@ -30,7 +30,7 @@
         </div>
 
         <div class="relative rounded-3xl overflow-hidden bg-black border-2 border-[#F3C68F]/50 shadow-2xl aspect-square max-h-[380px] mx-auto w-full">
-            <video id="qr-video" playsinline muted class="w-full h-full object-cover"></video>
+            <video id="qr-video" playsinline autoplay muted class="w-full h-full object-cover"></video>
             <canvas id="qr-canvas" class="hidden"></canvas>
 
             <div class="absolute inset-0 pointer-events-none flex items-center justify-center">
@@ -76,6 +76,7 @@
         };
 
         const VALID_SPOTS = new Set(Object.values(QR_CODE_TO_SPOT));
+        const MAX_SCAN_SIZE = 720;
 
         const video = document.getElementById('qr-video');
         const canvas = document.getElementById('qr-canvas');
@@ -86,32 +87,52 @@
         let rafId = null;
         let handledQr = false;
 
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function matchSpotValue(val) {
+            const clean = String(val || '').trim();
+            if (!clean) return null;
+            const upper = clean.toUpperCase();
+            if (QR_CODE_TO_SPOT[upper]) return QR_CODE_TO_SPOT[upper];
+            const lower = clean.toLowerCase();
+            if (VALID_SPOTS.has(lower)) return lower;
+            return null;
+        }
+
         function resolveSpotFromQrText(rawText) {
             const text = String(rawText || '').trim();
             if (!text) return null;
 
-            const upper = text.toUpperCase();
-            if (QR_CODE_TO_SPOT[upper]) return QR_CODE_TO_SPOT[upper];
-
-            const lower = text.toLowerCase();
-            if (VALID_SPOTS.has(lower)) return lower;
+            const direct = matchSpotValue(text);
+            if (direct) return direct;
 
             try {
                 const url = new URL(text);
-                const qParam = (url.searchParams.get('qr') || '').trim();
-                if (qParam) {
-                    const qUpper = qParam.toUpperCase();
-                    if (QR_CODE_TO_SPOT[qUpper]) return QR_CODE_TO_SPOT[qUpper];
-                    const qLower = qParam.toLowerCase();
-                    if (VALID_SPOTS.has(qLower)) return qLower;
-                }
+                const qParam = url.searchParams.get('qr') || url.searchParams.get('spot') || url.searchParams.get('code');
+                const fromParam = matchSpotValue(qParam);
+                if (fromParam) return fromParam;
             } catch (_) {}
+
+            const tokenMatch = text.match(/HL-QR-\d{1,2}/i);
+            if (tokenMatch) {
+                const fromToken = matchSpotValue(tokenMatch[0]);
+                if (fromToken) return fromToken;
+            }
 
             return null;
         }
 
         function stopCamera() {
-            if (rafId) cancelAnimationFrame(rafId);
+            if (rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
             if (stream) {
                 stream.getTracks().forEach(track => track.stop());
                 stream = null;
@@ -120,13 +141,21 @@
 
         function tickScan() {
             if (handledQr) return;
-            if (video.readyState === video.HAVE_ENOUGH_DATA) {
-                canvas.width = video.videoWidth;
-                canvas.height = video.videoHeight;
+
+            if (video.readyState >= video.HAVE_CURRENT_DATA && video.videoWidth > 0 && video.videoHeight > 0) {
+                const scale = Math.min(1, MAX_SCAN_SIZE / Math.max(video.videoWidth, video.videoHeight));
+                const targetW = Math.max(1, Math.round(video.videoWidth * scale));
+                const targetH = Math.max(1, Math.round(video.videoHeight * scale));
+
+                if (canvas.width !== targetW || canvas.height !== targetH) {
+                    canvas.width = targetW;
+                    canvas.height = targetH;
+                }
+
                 ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
                 const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
                 const code = jsQR(imgData.data, imgData.width, imgData.height, {
-                    inversionAttempts: 'dontInvert'
+                    inversionAttempts: 'attemptBoth'
                 });
 
                 if (code && code.data) {
@@ -134,25 +163,31 @@
                     if (spotId) {
                         handledQr = true;
                         stopCamera();
-                        statusEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5 text-emerald-300"></i> Đã quét mã thành công! Đang mở câu hỏi trên trang chính...`;
+                        statusEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5 text-emerald-300"></i> Đã quét mã thành công (${escapeHtml(spotId)})! Đang mở câu hỏi trên trang chính...`;
+
                         const targetUrl = new URL('index.html', window.location.href);
+                        const currentLang = new URLSearchParams(window.location.search).get('lang');
+                        if (currentLang) targetUrl.searchParams.set('lang', currentLang);
                         targetUrl.searchParams.set('qr', spotId);
                         targetUrl.hash = 'explore';
+
                         setTimeout(() => {
                             window.location.href = targetUrl.toString();
-                        }, 500);
+                        }, 450);
                         return;
                     } else {
-                        statusEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1.5 text-amber-300"></i> Mã QR này chưa khớp với điểm đến nào của HueLocal Pass.`;
+                        statusEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1.5 text-amber-300"></i> Đọc được "${escapeHtml(code.data)}" nhưng chưa khớp với điểm đến nào của HueLocal Pass.`;
                     }
                 }
             }
+
             rafId = requestAnimationFrame(tickScan);
         }
 
         async function startCamera() {
             handledQr = false;
             stopCamera();
+
             if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
                 statusEl.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1.5 text-red-300"></i> Trình duyệt không hỗ trợ truy cập camera.`;
                 return;
@@ -161,7 +196,11 @@
             statusEl.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin mr-1.5"></i> Đang xin quyền mở camera...`;
             try {
                 stream = await navigator.mediaDevices.getUserMedia({
-                    video: { facingMode: { ideal: 'environment' } },
+                    video: {
+                        facingMode: { ideal: 'environment' },
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 }
+                    },
                     audio: false
                 });
                 video.srcObject = stream;

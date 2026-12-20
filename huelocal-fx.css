@@ -6,17 +6,148 @@ html{scroll-behavior:smooth}
 #fx-progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:70;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#F3C68F,#A3E635,#34d399);box-shadow:0 0 12px rgba(163,230,53,.6);pointer-events:none}
 
 /* ---------- Màn chào ---------- */
-#fx-intro{position:fixed;inset:0;z-index:100;background:#0D3322;display:flex;align-items:center;justify-content:center;transition:clip-path .9s cubic-bezier(.77,0,.18,1);clip-path:inset(0 0 0 0)}
-#fx-intro.fx-out{clip-path:inset(0 0 100% 0);pointer-events:none}
-.fx-intro-in{display:flex;flex-direction:column;align-items:center;gap:14px;color:#F5F0E6;font-family:'Merriweather',serif;animation:fxPop .8s cubic-bezier(.22,1,.36,1) both}
-.fx-intro-in img{width:84px;height:84px;object-fit:cover;border-radius:22px;border:2px solid rgba(243,198,143,.6);box-shadow:0 0 0 8px rgba(243,198,143,.12),0 0 40px rgba(163,230,53,.25)}
-.fx-intro-in b{font-size:30px;letter-spacing:.18em;font-weight:900}.fx-intro-in b span{color:#F3C68F}
-.fx-intro-in i{font-style:normal;font-size:11px;letter-spacing:.4em;color:#F3C68F;font-weight:800}
-.fx-bar{width:150px;height:3px;background:rgba(245,240,230,.15);border-radius:9px;overflow:hidden}
-.fx-bar u{display:block;height:100%;width:100%;background:linear-gradient(90deg,#F3C68F,#A3E635);transform:scaleX(0);transform-origin:left;animation:fxLoad 1s ease-out forwards;text-decoration:none}
-@keyframes fxLoad{to{transform:scaleX(1)}}
-@keyframes fxPop{from{opacity:0;transform:translateY(16px) scale(.94)}}
+#fx-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: radial-gradient(circle at 50% 42%, #175237 0%, #0D3322 62%, #071D13 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: clip-path 0.65s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.45s ease;
+  clip-path: inset(0 0 0% 0);
+}
+#fx-intro.fx-out {
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+}
+.fx-intro-halo {
+  position: absolute;
+  width: 270px;
+  height: 270px;
+  border-radius: 999px;
+  border: 1.5px dashed rgba(243, 198, 143, 0.35);
+  box-shadow: 0 0 65px rgba(243, 198, 143, 0.18), inset 0 0 36px rgba(243, 198, 143, 0.12);
+  animation: fxHaloSpin 3.2s linear infinite;
+  pointer-events: none;
+}
+.fx-intro-beam {
+  position: absolute;
+  inset: -35%;
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    rgba(243, 198, 143, 0.16) 49%,
+    rgba(255, 213, 126, 0.34) 50%,
+    rgba(243, 198, 143, 0.14) 51%,
+    transparent 60%
+  );
+  transform: translateX(-65%);
+  animation: fxBeamSweep 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+  pointer-events: none;
+}
+.fx-intro-in {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: #F5F0E6;
+  font-family: 'Merriweather', serif;
+}
+.fx-intro-in img {
+  width: 86px;
+  height: 86px;
+  object-fit: cover;
+  border-radius: 24px;
+  border: 2px solid rgba(243, 198, 143, 0.75);
+  box-shadow: 0 0 0 8px rgba(243, 198, 143, 0.12), 0 14px 34px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  animation: fxLogoIn 0.55s cubic-bezier(0.22, 1.25, 0.36, 1) 0.08s forwards;
+}
+.fx-intro-in b {
+  font-size: 30px;
+  letter-spacing: 0.18em;
+  font-weight: 900;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  animation: fxTextUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards;
+}
+.fx-intro-in b span {
+  color: #F3C68F;
+}
+.fx-intro-in i {
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  color: #F3C68F;
+  font-weight: 800;
+  opacity: 0;
+  animation: fxTextUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.38s forwards;
+}
+.fx-bar {
+  width: 170px;
+  height: 3.5px;
+  background: rgba(245, 240, 230, 0.16);
+  border-radius: 9px;
+  overflow: hidden;
+  opacity: 0;
+  animation: fxTextUp 0.4s ease 0.45s forwards;
+}
+.fx-bar u {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #F3C68F, #FFD57E, #A3E635);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: fxLoad 1.95s cubic-bezier(0.25, 0.85, 0.35, 1) 0.15s forwards;
+}
+.fx-skip-btn {
+  margin-top: 4px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #F3C68F;
+  background: rgba(245, 240, 230, 0.08);
+  border: 1px solid rgba(243, 198, 143, 0.38);
+  padding: 5px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0;
+  animation: fxTextUp 0.4s ease 0.55s forwards;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+.fx-skip-btn:hover {
+  background: rgba(243, 198, 143, 0.2);
+  transform: translateY(-1px);
+}
 
+@keyframes fxLoad {
+  to { transform: scaleX(1); }
+}
+@keyframes fxLogoIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.84) rotate(-4deg); }
+  to { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+@keyframes fxTextUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fxHaloSpin {
+  0% { transform: scale(0.92) rotate(0deg); }
+  50% { transform: scale(1.06) rotate(180deg); }
+  100% { transform: scale(0.92) rotate(360deg); }
+}
+@keyframes fxBeamSweep {
+  0% { transform: translateX(-65%); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateX(65%); opacity: 0; }
+}
 /* ---------- Header ---------- */
 header{transition:box-shadow .35s ease,background-color .35s ease}
 header>div:first-child{transition:padding .3s ease}
@@ -88,3 +219,136 @@ header nav a.fx-active{color:#0D3322;font-weight:800}
 .pg-pn i{transition:transform .3s}.pg-next:hover i{transform:translateX(5px)}.pg-prev:hover i{transform:translateX(-5px)}
 @media (max-width:520px){.pg-pn{padding:10px 16px;font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){html.pg-ready .pg-enter{animation:none}.pg-pn{transition:none}}
+/* ===== HUELOCAL CHIBI RUNNER FOLLOWER (SVG) ===== */
+.hl-chibi-runner {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 74px;
+  height: 92px;
+  pointer-events: none;
+  z-index: 10000;
+  opacity: 0;
+  transform: translate3d(-160px, -160px, 0);
+  will-change: transform, opacity;
+  transition: opacity 0.25s ease;
+  filter: drop-shadow(0 8px 14px rgba(13, 51, 34, 0.24));
+}
+
+.hl-chibi-runner svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Chuyển động chạy lon ton khi đang đuổi theo chuột */
+.hl-chibi-runner[data-running="true"] .hl-chibi-rig {
+  animation: hl-chibi-gallop 0.34s ease-in-out infinite;
+  transform-origin: 40px 76px;
+}
+
+.hl-chibi-runner[data-running="true"] .hl-chibi-hat {
+  animation: hl-chibi-hat-tilt 0.34s ease-in-out infinite;
+  transform-origin: 40px 20px;
+}
+
+.hl-chibi-runner[data-running="true"] .hl-chibi-leg-front {
+  animation: hl-chibi-stride-a 0.34s ease-in-out infinite;
+  transform-origin: 36px 64px;
+}
+
+.hl-chibi-runner[data-running="true"] .hl-chibi-leg-back {
+  animation: hl-chibi-stride-b 0.34s ease-in-out infinite;
+  transform-origin: 44px 64px;
+}
+
+/* Tư thế đứng thở nhẹ khi đã tới gần chuột */
+.hl-chibi-runner[data-running="false"] .hl-chibi-rig {
+  animation: hl-chibi-idle 1.4s ease-in-out infinite;
+  transform-origin: 40px 76px;
+}
+
+/* Bong bóng câu thoại nhỏ phía trên */
+.hl-chibi-speech {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0D3322;
+  color: #F3C68F;
+  border: 1.5px solid #F3C68F;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.hl-chibi-speech::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 4px 4px 0;
+  border-style: solid;
+  border-color: #F3C68F transparent transparent;
+}
+
+/* Tia sáng / hoa văn nhỏ rớt nhẹ phía sau */
+.hl-chibi-trail-spark {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  font-size: 11px;
+  line-height: 1;
+  color: #C98A2E;
+  text-shadow: 0 0 6px rgba(243, 198, 143, 0.8);
+  animation: hl-chibi-spark-pop 0.75s ease-out forwards;
+}
+
+@keyframes hl-chibi-gallop {
+  0%, 100% { transform: translateY(0px) rotate(1deg); }
+  50% { transform: translateY(-5px) rotate(-1.5deg); }
+}
+
+@keyframes hl-chibi-hat-tilt {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-3deg); }
+}
+
+@keyframes hl-chibi-stride-a {
+  0%, 100% { transform: rotate(22deg); }
+  50% { transform: rotate(-24deg); }
+}
+
+@keyframes hl-chibi-stride-b {
+  0%, 100% { transform: rotate(-22deg); }
+  50% { transform: rotate(24deg); }
+}
+
+@keyframes hl-chibi-idle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes hl-chibi-spark-pop {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--sx, 0px)), calc(-50% + var(--sy, 14px))) scale(0.35);
+  }
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .hl-chibi-runner,
+  .hl-chibi-trail-spark {
+    display: none !important;
+  }
+}
