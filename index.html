@@ -312,72 +312,9 @@ header nav button:active,
 
     <!-- 0. DU LỊCH XANH (NGAY SAU VIDEO ĐẦU WEB) -->
     <section id="green-tourism" class="py-16 px-4 relative z-10">
-        <div class="container mx-auto max-w-5xl">
-            <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-[#003828]/20 space-y-8">
-                <!-- Header mục Du Lịch Xanh -->
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#003828]/10 pb-6">
-                    <div>
-                        <span class="text-xs font-extrabold uppercase tracking-widest bg-[#003828] text-[#F8B038] px-3 py-1 rounded-full">
-                            <i class="fa-solid fa-leaf mr-1"></i> <span data-i18n="greenBadge">Sustainable & Eco Travel</span>
-                        </span>
-                        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-[#003828] mt-2" data-i18n="greenTitle">Du Lịch Xanh</h2>
-                        <p class="text-xs sm:text-sm text-black/80 mt-1" data-i18n="greenSubtitle">Khám phá Cố đô Huế theo cách chậm rãi, tử tế với môi trường và gắn kết sâu sắc cùng cộng đồng bản địa.</p>
-                    </div>
-                    <a href="#contact" onclick="prefillGreenTourBooking()" class="bg-[#003828] text-[#F8B038] hover:opacity-95 px-5 py-3 rounded-xl text-xs font-extrabold transition shadow inline-flex items-center gap-2 shrink-0">
-                        <i class="fa-solid fa-seedling"></i>
-                        <span data-i18n="greenBookTopBtn">Đặt tour du lịch xanh ngay</span>
-                    </a>
-                </div>
-
-                <!-- 1. Du lịch xanh là gì? & 2. Huế đang làm gì? -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div class="bg-cream/90 rounded-3xl p-6 sm:p-7 border border-[#003828]/15 space-y-4">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-2xl bg-[#003828] text-[#F8B038] flex items-center justify-center font-black text-sm shadow">01</div>
-                            <h3 class="font-serif text-xl font-bold text-[#003828]" data-i18n="greenWhatTitle">Du lịch xanh là gì?</h3>
-                        </div>
-                        <p class="text-xs sm:text-sm text-black/85 leading-relaxed" data-i18n="greenWhatDesc">
-                            Du lịch xanh (Green Tourism) là hình thức du lịch dựa vào thiên nhiên và văn hóa bản địa, chú trọng giảm thiểu rác thải nhựa, tiết kiệm năng lượng, bảo tồn đa dạng sinh học và tôn trọng nếp sống của người dân địa phương.
-                        </p>
-                        <div class="grid grid-cols-3 gap-2.5 pt-2">
-                            <div class="bg-white p-3 rounded-2xl border border-[#003828]/10 text-center space-y-1">
-                                <div class="text-lg">🚲</div>
-                                <div class="text-[11px] font-bold text-[#003828]" data-i18n="greenPillar1">Giảm phát thải</div>
-                            </div>
-                            <div class="bg-white p-3 rounded-2xl border border-[#003828]/10 text-center space-y-1">
-                                <div class="text-lg">🌿</div>
-                                <div class="text-[11px] font-bold text-[#003828]" data-i18n="greenPillar2">Bảo tồn di sản</div>
-                            </div>
-                            <div class="bg-white p-3 rounded-2xl border border-[#003828]/10 text-center space-y-1">
-                                <div class="text-lg">🤝</div>
-                                <div class="text-[11px] font-bold text-[#003828]" data-i18n="greenPillar3">Sinh kế bản địa</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bg-[#003828] text-cream rounded-3xl p-6 sm:p-7 border border-[#F8B038]/30 space-y-4">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-2xl bg-[#F8B038] text-[#003828] flex items-center justify-center font-black text-sm shadow">02</div>
-                            <h3 class="font-serif text-xl font-bold text-white" data-i18n="greenHueTitle">Huế đang làm gì trong hành trình phát triển du lịch xanh?</h3>
-                        </div>
-                        <ul class="space-y-2.5 text-xs sm:text-sm text-cream/90 leading-relaxed">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-bicycle text-[#F8B038] mt-1 shrink-0"></i>
-                                <span data-i18n="greenHue1">Giao thông xanh & Thành phố xe đạp: Phát triển mạng lưới đường dạo ven sông Hương, tuyến xe đạp công cộng, xích lô và thuyền điện tham quan di sản.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-bottle-water text-[#F8B038] mt-1 shrink-0"></i>
-                                <span data-i18n="greenHue2">Giảm nhựa dùng một lần: Nhiều điểm di tích, homestay và quán cà phê tại Huế triển khai trạm tiếp nước (refill), dùng ống hút tre/cỏ bàng và túi vải tái sử dụng.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-tree text-[#F8B038] mt-1 shrink-0"></i>
-                                <span data-i18n="greenHue3">Du lịch cộng đồng & Sinh thái: Gắn bảo tồn hệ đầm phá Tam Giang – Cầu Hai, rừng ngập mặn Rú Chá với phục hưng các làng nghề thủ công 300 năm tuổi.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 4. Chương trình Tour -->
+<div class="hlg">
+<header class="hlg-head"><h2 data-i18n="hgTitle">HueLocal Green</h2><p data-i18n="hgSub">Hệ sinh thái du lịch bền vững: kết nối du khách với di chuyển xanh, trải nghiệm bản địa, điểm đến và đối tác du lịch.</p></header><div class="hlg-move"><h3 data-i18n="hgMoveT">Di chuyển xanh</h3><div><p data-i18n="hgMove1">Đi bộ, đạp xe, đi thuyền hoặc xe điện: chọn cách di chuyển hợp với quãng đường của bạn.</p><p class="hlg-note" data-i18n="hgMove2">Ý tưởng hợp tác xe điện GCOO: HueLocal hướng tới việc giúp du khách tìm và kết nối với phương tiện phù hợp. HueLocal không sở hữu hay vận hành xe GCOO. Vui lòng kiểm tra tình trạng cung cấp dịch vụ trước chuyến đi.</p></div></div><div class="hlg-exp"><figure><img src="hoagiay.jfif" alt="Làm hoa giấy trong không gian nhà gỗ truyền thống" loading="lazy"><figcaption data-i18n="hgC1">Nghề hoa giấy Thanh Tiên</figcaption></figure><div><h3 data-i18n="hgExpT">Trải nghiệm xanh</h3><p data-i18n="hgExp">Đến làng hoa giấy Thanh Tiên và các làng nghề, gặp nghệ nhân, tham gia du lịch cộng đồng và hoạt động văn hóa. Trải nghiệm có thể do đối tác được cấp phép cung cấp.</p></div></div><h3 data-i18n="hgDestT">Điểm đến xanh</h3><div class="hlg-dest"><figure><img src="tamgiang.jfif" alt="Thuyền trên phá lúc hoàng hôn" loading="lazy"><figcaption data-i18n="hgC2">Phá Tam Giang: đi cùng người địa phương, không để lại rác.</figcaption></figure><figure><img src="baovinh.jpg" alt="Dãy nhà cổ ở phố Bao Vinh" loading="lazy"><figcaption data-i18n="hgC3">Phố cổ Bao Vinh: đi bộ, ủng hộ hàng quán địa phương.</figcaption></figure></div><h3 data-i18n="hgParT">Đối tác xanh</h3><p data-i18n="hgParNote">Danh mục dưới đây là các nhóm đối tác HueLocal hướng tới, chưa phải danh sách đối tác đã xác nhận.</p><dl class="hlg-par"><div><dt data-i18n="hgP0">Đơn vị vận chuyển</dt><dd data-i18n="hgProspect">Đang tìm kiếm</dd></div><div><dt data-i18n="hgP1">Cơ sở lưu trú</dt><dd data-i18n="hgProspect">Đang tìm kiếm</dd></div><div><dt data-i18n="hgP2">Đơn vị trải nghiệm địa phương</dt><dd data-i18n="hgProspect">Đang tìm kiếm</dd></div><div><dt data-i18n="hgP3">Tổ chức văn hóa</dt><dd data-i18n="hgProspect">Đang tìm kiếm</dd></div></dl><h3 data-i18n="hgJourT">Hành trình xanh</h3><ol class="hlg-steps"><li data-i18n="hgS0">Khám phá một điểm đến</li><li data-i18n="hgS1">Chọn trải nghiệm</li><li data-i18n="hgS2">Tìm phương tiện phù hợp</li><li data-i18n="hgS3">Ghé thăm cộng đồng địa phương</li><li data-i18n="hgS4">Thu thập điểm check-in HueLocal Pass</li><li data-i18n="hgS5">Nhận HuePoint khi đủ điều kiện</li></ol><p><a class="hlg-link" href="#passport"><span data-i18n="hgPassLink">Mở HueLocal Pass</span></a></p>
+<!-- 4. Chương trình Tour -->
                 <div class="bg-cream/90 rounded-3xl p-6 sm:p-7 border border-[#003828]/15 space-y-5">
                     <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
                         <div>
@@ -423,9 +360,8 @@ header nav button:active,
         </a>
     </div>
 </div>
-            </div>
-        </div>
-    </section>
+</div>
+</section>
 
     <!-- 1. DIGITAL PASSPORT -->
     <section id="passport" class="py-16 px-4 relative z-10">
