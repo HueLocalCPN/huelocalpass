@@ -1,5 +1,9 @@
 window.HUELOCAL_I18N = {
   vi: {
+        cvPass: "Hộ chiếu số",
+        cvQr: "Quét QR",
+        cvMap: "Bản đồ",
+        cvGreen: "Du lịch xanh",
         hgTitle: "HueLocal Green",
         hgSub: "Hệ sinh thái du lịch bền vững: kết nối du khách với di chuyển xanh, trải nghiệm bản địa, điểm đến và đối tác du lịch.",
         hgMoveT: "Di chuyển xanh",
@@ -519,6 +523,10 @@ baovinh: {
   },
 
   en: {
+        cvPass: "Pass",
+        cvQr: "Scan QR",
+        cvMap: "Map",
+        cvGreen: "Green travel",
         hgTitle: "HueLocal Green",
         hgSub: "A sustainable tourism ecosystem connecting travellers with greener mobility, local experiences, destinations and tourism partners.",
         hgMoveT: "Green mobility",
