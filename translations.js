@@ -59,8 +59,8 @@ window.HUELOCAL_I18N = {
     mobileLangLink: "Chuyển đổi 10 ngôn ngữ quốc tế →",
     photoSource: "Nguồn: Internet",
     heroBadge: "Explore Hue. Collect Experiences. Live Local.",
-    heroTitle: "Hộ chiếu số kết nối & khám phá văn hóa bản địa Huế.",
-    heroDesc: "Quét mã QR tại điểm đến, hoàn thành thử thách văn hóa, tích lũy HuePoint, mở khóa huy hiệu và nhận ưu đãi trực tiếp từ các đối tác bản địa tại Cố đô.",
+    heroTitle: "Khám phá Huế, vượt khỏi những điều quen thuộc.",
+    heroDesc: "Khám phá di sản, kết nối với cộng đồng địa phương và trải nghiệm văn hóa sống của Huế.",
     heroPassportBtn: "Mở Hộ chiếu số của bạn",
     heroQrBtn: "Quét mã QR điểm đến",
 
@@ -552,8 +552,8 @@ baovinh: {
     mobileLangLink: "Switch across 10 international languages →",
     photoSource: "Source: Internet",
     heroBadge: "Explore Hue. Collect Experiences. Live Local.",
-    heroTitle: "Digital passport connecting & exploring Hue's local culture.",
-    heroDesc: "Scan QR codes at destinations, complete cultural quests, earn HuePoints, unlock badges, and redeem perks directly with local partners in the Ancient Capital.",
+    heroTitle: "Discover Hue, Beyond the Ordinary.",
+    heroDesc: "Explore heritage, connect with local communities, and experience the living culture of Hue.",
     heroPassportBtn: "Open Your Digital Passport",
     heroQrBtn: "Scan Destination QR",
 

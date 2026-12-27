@@ -72,7 +72,7 @@
     });
   }
   var scan = $('[data-i18n="scanQrBtn"]'); if (scan) { var sb = scan.closest('a,button'); if (sb) sb.classList.add('fx-pulse'); }
-  intro(function () { root.classList.add('fx-go'); });
+  root.classList.add('fx-go');
 
   /* ---- 3. Hiện dần khi cuộn (có so le), cả với nội dung vẽ lại bằng JS ---- */
   var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (en) {
