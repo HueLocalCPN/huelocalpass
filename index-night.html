@@ -38,9 +38,9 @@
             theme: {
                 extend: {
                     colors: {
-                        deepBlue: '#0D3322',
-                        cream: '#F5F0E6',
-                        terracotta: '#0D3322',
+                        deepBlue: '#003828',
+                        cream: '#FFFFFF',
+                        terracotta: '#003828',
                         dark: '#000000',
                     },
                     fontFamily: {
@@ -62,7 +62,7 @@
 .green-cta-banner {
   position: relative;
   overflow: hidden;
-  background-color: #0D3322;
+  background-color: #003828;
   /* Ảnh nhỏ dành cho mobile (mặc định) */
   background-image:
     linear-gradient(180deg, rgba(9, 36, 24, 0.32) 0%, rgba(9, 36, 24, 0.88) 100%),
@@ -132,274 +132,14 @@ header nav button:active,
         .plan-shine::after { content:""; position:absolute; inset:0; pointer-events:none; background: linear-gradient(115deg, transparent 30%, rgba(243,198,143,.22) 50%, transparent 70%); transform: translateX(-120%); animation: planShine 5s infinite; }
         @keyframes planShine { 60%,100% { transform: translateX(120%); } }
         @media (prefers-reduced-motion: reduce) { .plan-card, .plan-shine::after { transition:none; animation:none; } }
-    </style>
+        </style>
 
     <link rel="stylesheet" href="huelocal-fx.css">
-
-    <!-- ===== THEME BUỔI ĐÊM (CHỈ ĐỔI GIAO DIỆN MÀU SẮC, KHÔNG ĐỤNG NỘI DUNG/LOGIC) ===== -->
-    <style id="huelocal-night-theme">
-        :root {
-            color-scheme: dark;
-        }
-
-        body {
-            background-color: #060E1A !important;
-            color: #F3EFE6 !important;
-        }
-
-        /* Lớp phủ làm dịu hình nền ban ngày sang khung cảnh đêm Huế */
-        body > .fixed.inset-0 > div {
-            filter: brightness(0.24) contrast(1.12) saturate(0.85) hue-rotate(195deg) !important;
-        }
-        body > .fixed.inset-0::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(circle at 20% 18%, rgba(243, 198, 143, 0.14), transparent 42%),
-                radial-gradient(circle at 82% 28%, rgba(56, 189, 248, 0.10), transparent 45%),
-                linear-gradient(180deg, rgba(6, 14, 26, 0.72) 0%, rgba(8, 18, 34, 0.86) 60%, rgba(5, 11, 20, 0.94) 100%);
-            pointer-events: none;
-        }
-
-        /* Top bar & Header tối sang trọng */
-        body > div.z-50.bg-\[\#142D46\] {
-            background-color: #040A14 !important;
-            border-bottom: 1px solid rgba(243, 198, 143, 0.22) !important;
-        }
-
-        header {
-            background-color: rgba(8, 18, 34, 0.92) !important;
-            border-bottom-color: rgba(243, 198, 143, 0.18) !important;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
-        }
-        header > div:first-child > a,
-        header > div:first-child > a span.text-\[\#0D3322\] {
-            color: #F5F0E6 !important;
-        }
-        header nav a {
-            color: #E2E8F0 !important;
-        }
-        header nav a:hover,
-        header nav a.fx-active {
-            color: #F3C68F !important;
-        }
-        header button.text-\[\#0D3322\] {
-            color: #F3C68F !important;
-        }
-
-        #mobile-menu {
-            background-color: #091526 !important;
-            border-top-color: rgba(243, 198, 143, 0.2) !important;
-        }
-        #mobile-menu a {
-            color: #E2E8F0 !important;
-        }
-        #mobile-menu a.fx-active {
-            color: #F3C68F !important;
-        }
-
-        /* Marquee Strip */
-/* Hero Section */
-        section#home,
-        section#home h1,
-        section#home #hero-title {
-            color: #F5F0E6 !important;
-        }
-        section#home #hero-desc {
-            color: #CBD5E1 !important;
-        }
-        section#home .fx-shine-text {
-            background: linear-gradient(100deg, #F5F0E6 32%, #F3C68F 50%, #F5F0E6 68%) !important;
-            background-size: 260% 100% !important;
-            -webkit-background-clip: text !important;
-            background-clip: text !important;
-            -webkit-text-fill-color: transparent !important;
-        }
-        section#home a[href="#passport"] {
-            background-color: #F3C68F !important;
-            color: #07111E !important;
-            box-shadow: 0 12px 28px rgba(243, 198, 143, 0.28) !important;
-        }
-        section#home a[href="#passport"] i {
-            color: #07111E !important;
-        }
-        section#home button[onclick="openQrScannerModal()"] {
-            background-color: rgba(13, 29, 49, 0.85) !important;
-            color: #F3C68F !important;
-            border-color: rgba(243, 198, 143, 0.55) !important;
-        }
-        section#home button[onclick="openQrScannerModal()"]:hover {
-            background-color: rgba(243, 198, 143, 0.14) !important;
-        }
-        section#home .bg-white\/40 {
-            background-color: rgba(13, 29, 49, 0.65) !important;
-            border-color: rgba(243, 198, 143, 0.35) !important;
-        }
-
-        /* Khối nền trắng & kem chuyển sang kính tối đêm Huế */
-        .bg-white,
-        .bg-white\/95,
-        .bg-white\/80,
-        .bg-white\/60 {
-            background-color: rgba(11, 24, 42, 0.92) !important;
-            border-color: rgba(243, 198, 143, 0.2) !important;
-            color: #F1F5F9 !important;
-        }
-        .bg-cream,
-        .bg-cream\/95,
-        .bg-cream\/90,
-        .bg-cream\/85,
-        .bg-cream\/80,
-        .bg-cream\/60 {
-            background-color: rgba(17, 36, 61, 0.88) !important;
-            border-color: rgba(243, 198, 143, 0.18) !important;
-            color: #E2E8F0 !important;
-        }
-        .bg-gray-50 {
-            background-color: rgba(15, 31, 53, 0.75) !important;
-            border-color: rgba(255, 255, 255, 0.12) !important;
-        }
-
-        /* Khối xanh đậm #0D3322 chuyển sang xanh đêm #0D2238 ánh vàng */
-        .bg-\[\#0D3322\],
-        .bg-\[\#0D3322\]\/95 {
-            background-color: #0B1E33 !important;
-            border-color: rgba(243, 198, 143, 0.32) !important;
-        }
-        .bg-\[\#0D3322\]\/10 {
-            background-color: rgba(243, 198, 143, 0.14) !important;
-        }
-
-        /* Chữ tối chuyển sang sáng rõ dễ đọc ban đêm */
-        .text-\[\#0D3322\],
-        .text-emerald-800,
-        .text-black,
-        .text-black\/85,
-        .text-black\/80,
-        .text-black\/75,
-        .text-black\/70,
-        .text-black\/65,
-        .text-black\/60,
-        .text-black\/50 {
-            color: #E2E8F0 !important;
-        }
-
-        /* Tiêu đề & điểm nhấn giữ ánh vàng đèn lồng Huế */
-        h2.text-\[\#0D3322\],
-        h3.text-\[\#0D3322\],
-        h4.text-\[\#0D3322\],
-        h5.text-\[\#0D3322\],
-        span.text-\[\#0D3322\],
-        a.text-\[\#0D3322\],
-        button.text-\[\#0D3322\],
-        label.text-\[\#0D3322\] {
-            color: #F3C68F !important;
-        }
-
-        /* Nút nền vàng #F3C68F hoặc xanh chuối #A3E635 vẫn giữ chữ tối đậm để tương phản cao */
-        .bg-\[\#F3C68F\],
-        .bg-\[\#F3C68F\] *,
-        .bg-\[\#A3E635\],
-        .bg-\[\#A3E635\] * {
-            color: #07111E !important;
-        }
-
-        /* Nút hành động chính trong giao diện đêm */
-        button.bg-\[\#0D3322\]:not(.bg-\[\#F3C68F\]),
-        a.bg-\[\#0D3322\]:not(.bg-\[\#F3C68F\]) {
-            background-color: #133352 !important;
-            color: #F3C68F !important;
-            border: 1px solid rgba(243, 198, 143, 0.45) !important;
-        }
-        button.bg-\[\#0D3322\]:hover,
-        a.bg-\[\#0D3322\]:hover {
-            background-color: #1A436B !important;
-        }
-
-        /* Input, Select, Textarea trong giao diện đêm */
-        input,
-        select,
-        textarea {
-            background-color: #091627 !important;
-            color: #F8FAFC !important;
-            border-color: rgba(243, 198, 143, 0.3) !important;
-        }
-        input::placeholder,
-        textarea::placeholder {
-            color: rgba(226, 232, 240, 0.48) !important;
-        }
-        input:focus,
-        select:focus,
-        textarea:focus {
-            border-color: #F3C68F !important;
-        }
-
-        /* Khung chat AI */
-        #ai-chat-messages {
-            background-color: #081322 !important;
-            border-color: rgba(243, 198, 143, 0.35) !important;
-        }
-        #ai-chat-messages .bg-white {
-            background-color: #11243E !important;
-            color: #F1F5F9 !important;
-            border-color: rgba(243, 198, 143, 0.22) !important;
-        }
-        #ai-chat-messages .bg-\[\#0D3322\] {
-            background-color: #F3C68F !important;
-            color: #07111E !important;
-        }
-
-        /* Bản đồ nhúng làm dịu ánh sáng chói ban đêm */
-        #hue-map-iframe {
-            filter: invert(90%) hue-rotate(180deg) brightness(0.92) contrast(0.95);
-        }
-
-        /* Bảng CMS trong Admin Modal */
-        #adminDashboardModal thead {
-            background-color: #132946 !important;
-        }
-        #adminDashboardModal th {
-            color: #F3C68F !important;
-        }
-        #adminDashboardModal td {
-            color: #E2E8F0 !important;
-        }
-
-        /* Footer & Phân trang */
-        footer {
-            background-color: #050C17 !important;
-            border-top-color: rgba(243, 198, 143, 0.2) !important;
-        }
-        .pg-pn {
-            background: #0D1E34 !important;
-            border-color: rgba(243, 198, 143, 0.35) !important;
-            color: #F3C68F !important;
-        }
-        .pg-pn:hover {
-            background: #F3C68F !important;
-            color: #07111E !important;
-        }
-
-        /* Banner Green CTA ban đêm */
-        .green-cta-banner {
-            background-color: #071424 !important;
-            background-image:
-                linear-gradient(180deg, rgba(6, 14, 26, 0.55) 0%, rgba(6, 14, 26, 0.92) 100%),
-                url("green-cta-mobile.jpg") !important;
-        }
-        @media (min-width: 768px) {
-            .green-cta-banner {
-                background-image:
-                    linear-gradient(90deg, rgba(6, 14, 26, 0.65) 0%, rgba(6, 14, 26, 0.78) 55%, rgba(6, 14, 26, 0.9) 100%),
-                    url("green-cta-desktop.jpg") !important;
-            }
-        }
-    </style>
-
+    <link rel="stylesheet" href="huelocal-refine.css">
     <script>document.documentElement.classList.add("pg");setTimeout(function(){if(!window.HLPages)document.documentElement.classList.remove("pg")},3500)</script>
 <style>body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,.font-sans,.font-serif,.font-mono,.leaflet-container{font-family:"Be Vietnam Pro",system-ui,sans-serif!important}</style>
 <link rel="stylesheet" href="huelocal-type.css">
+<link rel="stylesheet" href="huelocal-dark.css">
 </head>
 <body class="bg-cream text-black font-sans antialiased selection:bg-terracotta selection:text-white relative">
 
@@ -408,201 +148,121 @@ header nav button:active,
     </div>
 
     <!-- Top Notification & Language Bar -->
-    <div class="relative z-50 bg-[#142D46] text-cream text-xs py-2 px-4 flex justify-between items-center">
+    <div class="relative z-50 bg-[#003828] text-cream text-xs py-2 px-4 flex justify-between items-center">
         <div class="container mx-auto flex justify-between items-center gap-2">
             <span id="top-banner-text" class="truncate">
-                <i class="fa-solid fa-passport mr-1.5 text-[#F3C68F]"></i> <span data-i18n="topBanner">HueLocal Pass — Khám phá Huế. Tích lũy Trải nghiệm. Sống như người bản địa.</span>
+                <i class="fa-solid fa-passport mr-1.5 text-[#F8B038]"></i> <span data-i18n="topBanner">HueLocal Pass — Khám phá Huế. Tích lũy Trải nghiệm. Sống như người bản địa.</span>
             </span>
             <div class="flex items-center space-x-3 shrink-0">
-                <button onclick="openQrScannerModal()" class="bg-[#F3C68F] text-[#0D3322] px-2.5 py-0.5 rounded-full font-extrabold text-[11px] hover:opacity-90 transition">
+                <button onclick="openQrScannerModal()" class="bg-[#F8B038] text-[#003828] px-2.5 py-0.5 rounded-full font-extrabold text-[11px] hover:opacity-90 transition">
                     <i class="fa-solid fa-qrcode mr-1"></i><span data-i18n="scanQrBtn">Quét QR</span>
                 </button>
-                <span id="active-lang-code" class="font-bold underline text-[#F3C68F]">VI</span>
+                <span id="active-lang-code" class="font-bold underline text-[#F8B038]">VI</span>
                 <span>|</span>
                 <a id="lang-switcher-link" href="languages.html" class="bg-white/10 hover:bg-white/20 text-cream px-2.5 py-0.5 rounded-full font-semibold text-[11px] transition inline-flex items-center gap-1">
-                    <i class="fa-solid fa-globe text-[#F3C68F]"></i> <span data-i18n="tenLangBtn">10 Ngôn ngữ</span>
+                    <i class="fa-solid fa-globe text-[#F8B038]"></i> <span data-i18n="tenLangBtn">10 Ngôn ngữ</span>
                 </a>
-                <a href="index.html" class="bg-[#F3C68F] text-[#0D3322] border border-[#F3C68F]/40 hover:opacity-90 px-2.5 py-0.5 rounded-full font-bold text-[11px] transition inline-flex items-center gap-1" title="Chuyển sang giao diện Huế ban ngày">
-                    <i class="fa-solid fa-sun text-[#0D3322]"></i> <span>Ngày</span>
-                </a>
+                <a href="index.html" class="bg-[#F8B038] text-[#003828] px-2.5 py-0.5 rounded-full font-semibold text-[11px] transition inline-flex items-center gap-1" title="Chuyển sang giao diện ban ngày"><i class="fa-solid fa-sun"></i> <span>Ngày</span></a>
             </div>
         </div>
     </div>
 
     <!-- Main Navigation Header -->
-    <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur border-b border-[#0D3322]/10 shadow-sm">
+    <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur border-b border-[#003828]/10 shadow-sm">
         <div class="w-full px-6 py-3 flex justify-between items-center">
-            <a href="#home" class="text-2xl font-black text-[#0D3322] tracking-wider flex items-center gap-2">
-                <img src="avthuelocal.jpg" alt="HueLocal Logo" class="w-9 h-9 object-cover rounded-xl border border-[#0D3322]/20 shadow-sm">
+            <a href="#home" class="text-2xl font-black text-[#003828] tracking-wider flex items-center gap-2">
+                <img src="avthuelocal.jpg" alt="HueLocal Logo" class="w-9 h-9 object-cover rounded-xl border border-[#003828]/20 shadow-sm">
                 <div>
-                    <span class="text-[#0D3322]">HUE</span>LOCAL <span class="text-xs font-extrabold bg-[#0D3322] text-[#F3C68F] px-2 py-0.5 rounded-md align-middle">PASS</span>
+                    <span class="text-[#003828]">HUE</span>LOCAL <span class="text-xs font-extrabold bg-[#003828] text-[#F8B038] px-2 py-0.5 rounded-md align-middle">PASS</span>
                 </div>
             </a>
 
             <nav class="hidden lg:flex items-center space-x-2 xl:space-x-2.5 2xl:space-x-5 text-[12px] xl:text-[13px] 2xl:text-sm font-medium [&>a]:whitespace-nowrap">
-                <a href="#green-tourism" class="hover:text-[#0D3322] font-bold text-emerald-800 transition flex items-center gap-1"><i class="fa-solid fa-leaf text-xs"></i> <span data-i18n="navGreen">Du lịch xanh</span></a>
-                <a href="#passport" class="hover:text-[#0D3322] font-bold text-[#0D3322] transition" data-i18n="navPassport">Hộ chiếu số</a>
-                <a href="#explore" class="hover:text-[#0D3322] font-semibold text-black transition" data-i18n="navExplore">QR Quest & Điểm đến</a>
-                <a href="#map-section" class="hover:text-[#0D3322] font-semibold text-black transition" data-i18n="navMap">Bản đồ trải nghiệm</a>
-                <a href="#ai-companion" class="hover:text-[#0D3322] font-semibold text-black transition" data-i18n="navAi">AI Đồng hành</a>
-                <a href="#stories" class="hover:text-[#0D3322] font-semibold text-black transition" data-i18n="navStories">Nhật ký</a>
-                <a href="#partners" class="hover:text-[#0D3322] font-semibold text-black transition" data-i18n="navPartners">Đối tác</a>
-                <a href="#plans" class="hover:text-[#0D3322] font-bold text-[#0D3322] transition flex items-center gap-1"><i class="fa-solid fa-crown text-xs text-amber-600"></i> <span data-i18n="navPlans">Gói Pass</span></a>
-                <a href="#contact" class="hover:text-[#0D3322] font-semibold text-black transition" data-i18n="navContact">Đặt trải nghiệm</a>
-                <a href="#about-us" class="hover:text-[#0D3322] font-semibold text-black transition" data-i18n="navAbout">Về chúng tôi</a>
+                <a href="#green-tourism" class="hover:text-[#003828] font-bold text-emerald-800 transition flex items-center gap-1"><i class="fa-solid fa-leaf text-xs"></i> <span data-i18n="navGreen">Du lịch xanh</span></a>
+                <a href="#passport" class="hover:text-[#003828] font-bold text-[#003828] transition" data-i18n="navPassport">Hộ chiếu số</a>
+                <a href="#explore" class="hover:text-[#003828] font-semibold text-black transition" data-i18n="navExplore">QR Quest & Điểm đến</a>
+                <a href="#map-section" class="hover:text-[#003828] font-semibold text-black transition" data-i18n="navMap">Bản đồ trải nghiệm</a>
+                <a href="#ai-companion" class="hover:text-[#003828] font-semibold text-black transition" data-i18n="navAi">AI Đồng hành</a>
+                <a href="#stories" class="hover:text-[#003828] font-semibold text-black transition" data-i18n="navStories">Nhật ký</a>
+                <a href="#partners" class="hover:text-[#003828] font-semibold text-black transition" data-i18n="navPartners">Đối tác</a>
+                <a href="#plans" class="hover:text-[#003828] font-bold text-[#003828] transition flex items-center gap-1"><i class="fa-solid fa-crown text-xs text-amber-600"></i> <span data-i18n="navPlans">Gói Pass</span></a>
+                <a href="#contact" class="hover:text-[#003828] font-semibold text-black transition" data-i18n="navContact">Đặt trải nghiệm</a>
+                <a href="#about-us" class="hover:text-[#003828] font-semibold text-black transition" data-i18n="navAbout">Về chúng tôi</a>
             </nav>
 
             <div class="flex items-center gap-3 lg:hidden">
-                <a href="#passport" class="bg-[#0D3322] text-[#F3C68F] text-xs font-bold px-3 py-1.5 rounded-full">
+                <a href="#passport" class="bg-[#003828] text-[#F8B038] text-xs font-bold px-3 py-1.5 rounded-full">
                     <i class="fa-solid fa-passport mr-1"></i><span id="mobile-pts-badge">0 pts</span>
                 </a>
-                <button onclick="toggleMobileMenu()" class="text-[#0D3322] text-xl focus:outline-none">
+                <button onclick="toggleMobileMenu()" class="text-[#003828] text-xl focus:outline-none">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
         </div>
 
-        <div id="mobile-menu" class="hidden lg:hidden bg-cream border-t border-[#0D3322]/10 px-6 py-4 space-y-3 text-sm font-semibold">
+        <div id="mobile-menu" class="hidden lg:hidden bg-cream border-t border-[#003828]/10 px-6 py-4 space-y-3 text-sm font-semibold">
             <a href="#green-tourism" onclick="toggleMobileMenu()" class="block text-emerald-800 font-bold" data-i18n="navGreen">Du lịch xanh (Green Tourism)</a>
-            <a href="#passport" onclick="toggleMobileMenu()" class="block text-[#0D3322] font-bold" data-i18n="mobilePassportBtn">Hộ chiếu số (Digital Passport)</a>
+            <a href="#passport" onclick="toggleMobileMenu()" class="block text-[#003828] font-bold" data-i18n="mobilePassportBtn">Hộ chiếu số (Digital Passport)</a>
             <a href="#explore" onclick="toggleMobileMenu()" class="block text-black" data-i18n="mobileExploreBtn">QR Quest & Điểm đến</a>
             <a href="#map-section" onclick="toggleMobileMenu()" class="block text-black" data-i18n="mobileMapBtn">Bản đồ trải nghiệm</a>
             <a href="#ai-companion" onclick="toggleMobileMenu()" class="block text-black" data-i18n="mobileAiBtn">AI Đồng hành & Dịch văn hóa</a>
             <a href="#stories" onclick="toggleMobileMenu()" class="block text-black" data-i18n="mobileStoriesBtn">Nhật ký bản địa</a>
             <a href="#partners" onclick="toggleMobileMenu()" class="block text-black" data-i18n="mobilePartnersBtn">Đối tác & Ưu đãi</a>
-            <a href="#plans" onclick="toggleMobileMenu()" class="block text-[#0D3322] font-bold" data-i18n="navPlans">Gói Pass</a>
+            <a href="#plans" onclick="toggleMobileMenu()" class="block text-[#003828] font-bold" data-i18n="navPlans">Gói Pass</a>
             <a href="#contact" onclick="toggleMobileMenu()" class="block text-black" data-i18n="mobileContactBtn">Liên hệ & Đặt trải nghiệm</a>
             <a href="#about-us" onclick="toggleMobileMenu()" class="block text-black" data-i18n="mobileAboutBtn">Về chúng tôi (About Us)</a>
-            <a id="mobile-lang-switcher-link" href="languages.html" class="block text-[#0D3322] font-bold pt-2 border-t border-[#0D3322]/10">
+            <a id="mobile-lang-switcher-link" href="languages.html" class="block text-[#003828] font-bold pt-2 border-t border-[#003828]/10">
                 <i class="fa-solid fa-globe mr-1.5"></i> <span data-i18n="mobileLangLink">Chuyển đổi 10 ngôn ngữ quốc tế →</span>
             </a>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section id="home" class="hero relative text-[#0D3322] py-12 px-4 overflow-hidden z-10">
-        <div class="container mx-auto relative z-10 max-w-4xl text-center space-y-5 my-2">
-            <div class="inline-block bg-[#0D3322] text-[#F3C68F] text-xs md:text-sm font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full shadow" data-i18n="heroBadge">
-                Explore Hue. Collect Experiences. Live Local.
-            </div>
-
-            <h1 id="hero-title" class="text-3xl md:text-5xl font-black tracking-tight leading-tight text-[#0D3322]" data-i18n="heroTitle">
-                Hộ chiếu số kết nối & khám phá văn hóa bản địa Huế.
-            </h1>
-            <p id="hero-desc" class="text-sm md:text-base text-black leading-relaxed font-medium max-w-2xl mx-auto" data-i18n="heroDesc">
-                Quét mã QR tại điểm đến, hoàn thành thử thách văn hóa, tích lũy HuePoint, mở khóa huy hiệu và nhận ưu đãi trực tiếp từ các đối tác bản địa tại Cố đô.
-            </p>
-            <div class="pt-2 flex justify-center gap-3 flex-wrap">
-                <a href="#passport" class="bg-[#0D3322] text-cream hover:bg-[#0D3322]/90 px-7 py-3.5 rounded-full text-sm font-bold transition shadow-lg flex items-center gap-2">
-                    <i class="fa-solid fa-passport text-[#F3C68F]"></i> <span data-i18n="heroPassportBtn">Mở Hộ chiếu số của bạn</span>
-                </a>
-                <button onclick="openQrScannerModal()" class="bg-white text-[#0D3322] border-2 border-[#0D3322] hover:bg-[#0D3322]/5 px-6 py-3.5 rounded-full text-sm font-bold transition shadow flex items-center gap-2">
-                    <i class="fa-solid fa-qrcode"></i> <span data-i18n="heroQrBtn">Quét mã QR điểm đến</span>
-                </button>
-            </div>
-        </div>
-
-        <div class="container mx-auto max-w-3xl px-4 pt-6 relative z-10">
-            <div class="p-3 bg-white/40 backdrop-blur-md rounded-[2.5rem] border-2 border-[#0D3322]/30 shadow-2xl">
-                <div class="rounded-[2rem] overflow-hidden border border-[#0D3322]/20 shadow-inner h-60 md:h-72 bg-black relative">
-                    <video autoplay muted loop playsinline class="w-full h-full object-cover">
+    <section id="home" class="hero relative z-10">
+<div class="hl-cover">
+ <img src="dainoi.jpg" width="1300" height="866" fetchpriority="high" alt="Ngọ Môn, cổng chính của Hoàng thành Huế, lúc hoàng hôn">
+ <div class="hl-cover-text"><h1 id="hero-title" data-i18n="heroTitle">Hộ chiếu số kết nối & khám phá văn hóa bản địa Huế.</h1><p id="hero-desc" data-i18n="heroDesc">Khám phá di sản, kết nối với cộng đồng địa phương và trải nghiệm văn hóa sống của Huế.</p><div class="hl-actions">
+   <a href="#passport" data-i18n="heroPassportBtn">Mở Hộ chiếu số của bạn</a>
+   <button type="button" onclick="openQrScannerModal()" data-i18n="heroQrBtn">Quét mã QR điểm đến</button>
+  </div></div>
+</div>
+<nav class="hl-quick" aria-label="Lối tắt">
+ <a href="#passport" data-i18n="cvPass">Hộ chiếu số</a>
+ <a href="qr-scan.html" data-i18n="cvQr">Quét QR</a>
+ <a href="#map-section" data-i18n="cvMap">Bản đồ</a>
+ <a href="#green-tourism" data-i18n="cvGreen">Du lịch xanh</a>
+</nav>
+<div class="hl-film"><video autoplay muted loop playsinline controls preload="metadata">
                         <source src="https://www.image2url.com/r2/default/videos/1794571156474-18403b42-fdde-459e-a8f3-1611d01943d7.mp4" type="video/mp4">
-                    </video>
-                    <span class="absolute bottom-2.5 right-3 bg-black/70 text-white text-[10px] font-medium px-2.5 py-0.5 rounded-full" data-i18n="photoSource">Nguồn: Internet</span>
-                </div>
-            </div>
-        </div>
-    </section>
+                    </video><span class="absolute bottom-2.5 right-3 bg-black/70 text-white text-[10px] font-medium px-2.5 py-0.5 rounded-full" data-i18n="photoSource">Nguồn: Internet</span></div>
+</section>
 
     <!-- 0. DU LỊCH XANH (NGAY SAU VIDEO ĐẦU WEB) -->
     <section id="green-tourism" class="py-16 px-4 relative z-10">
-        <div class="container mx-auto max-w-5xl">
-            <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-[#0D3322]/20 space-y-8">
-                <!-- Header mục Du Lịch Xanh -->
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#0D3322]/10 pb-6">
-                    <div>
-                        <span class="text-xs font-extrabold uppercase tracking-widest bg-[#0D3322] text-[#F3C68F] px-3 py-1 rounded-full">
-                            <i class="fa-solid fa-leaf mr-1"></i> <span data-i18n="greenBadge">Sustainable & Eco Travel</span>
-                        </span>
-                        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-[#0D3322] mt-2" data-i18n="greenTitle">Du Lịch Xanh</h2>
-                        <p class="text-xs sm:text-sm text-black/80 mt-1" data-i18n="greenSubtitle">Khám phá Cố đô Huế theo cách chậm rãi, tử tế với môi trường và gắn kết sâu sắc cùng cộng đồng bản địa.</p>
-                    </div>
-                    <a href="#contact" onclick="prefillGreenTourBooking()" class="bg-[#0D3322] text-[#F3C68F] hover:opacity-95 px-5 py-3 rounded-xl text-xs font-extrabold transition shadow inline-flex items-center gap-2 shrink-0">
-                        <i class="fa-solid fa-seedling"></i>
-                        <span data-i18n="greenBookTopBtn">Đặt tour du lịch xanh ngay</span>
-                    </a>
-                </div>
-
-                <!-- 1. Du lịch xanh là gì? & 2. Huế đang làm gì? -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div class="bg-cream/90 rounded-3xl p-6 sm:p-7 border border-[#0D3322]/15 space-y-4">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-2xl bg-[#0D3322] text-[#F3C68F] flex items-center justify-center font-black text-sm shadow">01</div>
-                            <h3 class="font-serif text-xl font-bold text-[#0D3322]" data-i18n="greenWhatTitle">Du lịch xanh là gì?</h3>
-                        </div>
-                        <p class="text-xs sm:text-sm text-black/85 leading-relaxed" data-i18n="greenWhatDesc">
-                            Du lịch xanh (Green Tourism) là hình thức du lịch dựa vào thiên nhiên và văn hóa bản địa, chú trọng giảm thiểu rác thải nhựa, tiết kiệm năng lượng, bảo tồn đa dạng sinh học và tôn trọng nếp sống của người dân địa phương.
-                        </p>
-                        <div class="grid grid-cols-3 gap-2.5 pt-2">
-                            <div class="bg-white p-3 rounded-2xl border border-[#0D3322]/10 text-center space-y-1">
-                                <div class="text-lg">🚲</div>
-                                <div class="text-[11px] font-bold text-[#0D3322]" data-i18n="greenPillar1">Giảm phát thải</div>
-                            </div>
-                            <div class="bg-white p-3 rounded-2xl border border-[#0D3322]/10 text-center space-y-1">
-                                <div class="text-lg">🌿</div>
-                                <div class="text-[11px] font-bold text-[#0D3322]" data-i18n="greenPillar2">Bảo tồn di sản</div>
-                            </div>
-                            <div class="bg-white p-3 rounded-2xl border border-[#0D3322]/10 text-center space-y-1">
-                                <div class="text-lg">🤝</div>
-                                <div class="text-[11px] font-bold text-[#0D3322]" data-i18n="greenPillar3">Sinh kế bản địa</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bg-[#0D3322] text-cream rounded-3xl p-6 sm:p-7 border border-[#F3C68F]/30 space-y-4">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-2xl bg-[#F3C68F] text-[#0D3322] flex items-center justify-center font-black text-sm shadow">02</div>
-                            <h3 class="font-serif text-xl font-bold text-white" data-i18n="greenHueTitle">Huế đang làm gì trong hành trình phát triển du lịch xanh?</h3>
-                        </div>
-                        <ul class="space-y-2.5 text-xs sm:text-sm text-cream/90 leading-relaxed">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-bicycle text-[#F3C68F] mt-1 shrink-0"></i>
-                                <span data-i18n="greenHue1">Giao thông xanh & Thành phố xe đạp: Phát triển mạng lưới đường dạo ven sông Hương, tuyến xe đạp công cộng, xích lô và thuyền điện tham quan di sản.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-bottle-water text-[#F3C68F] mt-1 shrink-0"></i>
-                                <span data-i18n="greenHue2">Giảm nhựa dùng một lần: Nhiều điểm di tích, homestay và quán cà phê tại Huế triển khai trạm tiếp nước (refill), dùng ống hút tre/cỏ bàng và túi vải tái sử dụng.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-tree text-[#F3C68F] mt-1 shrink-0"></i>
-                                <span data-i18n="greenHue3">Du lịch cộng đồng & Sinh thái: Gắn bảo tồn hệ đầm phá Tam Giang – Cầu Hai, rừng ngập mặn Rú Chá với phục hưng các làng nghề thủ công 300 năm tuổi.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 4. Chương trình Tour -->
-                <div class="bg-cream/90 rounded-3xl p-6 sm:p-7 border border-[#0D3322]/15 space-y-5">
+<div class="hlg">
+<header class="hlg-head"><h2 data-i18n="hgTitle">HueLocal Green</h2><p data-i18n="hgSub">Hệ sinh thái du lịch bền vững: kết nối du khách với di chuyển xanh, trải nghiệm bản địa, điểm đến và đối tác du lịch.</p></header><div class="hlg-move"><h3 data-i18n="hgMoveT">Di chuyển xanh</h3><div><p data-i18n="hgMove1">Đi bộ, đạp xe, đi thuyền hoặc xe điện: chọn cách di chuyển hợp với quãng đường của bạn.</p></div></div><div class="hlg-exp"><figure><img src="hoagiay.jfif" alt="Làm hoa giấy trong không gian nhà gỗ truyền thống" loading="lazy"><figcaption data-i18n="hgC1">Nghề hoa giấy Thanh Tiên</figcaption></figure><div><h3 data-i18n="hgExpT">Trải nghiệm xanh</h3><p data-i18n="hgExp">Đến làng hoa giấy Thanh Tiên và các làng nghề, gặp nghệ nhân, tham gia du lịch cộng đồng và hoạt động văn hóa. Trải nghiệm có thể do đối tác được cấp phép cung cấp.</p></div></div><h3 data-i18n="hgDestT">Điểm đến xanh</h3><div class="hlg-dest"><figure><img src="tamgiang.jfif" alt="Thuyền trên phá lúc hoàng hôn" loading="lazy"><figcaption data-i18n="hgC2">Phá Tam Giang: đi cùng người địa phương, không để lại rác.</figcaption></figure><figure><img src="baovinh.jpg" alt="Dãy nhà cổ ở phố Bao Vinh" loading="lazy"><figcaption data-i18n="hgC3">Phố cổ Bao Vinh: đi bộ, ủng hộ hàng quán địa phương.</figcaption></figure></div><h3 data-i18n="hgParT">Đối tác xanh</h3><p data-i18n="hgParNote">Danh mục dưới đây là các nhóm đối tác HueLocal hướng tới, chưa phải danh sách đối tác đã xác nhận.</p><dl class="hlg-par"><div><dt data-i18n="hgP0">Đơn vị vận chuyển</dt><dd data-i18n="hgProspect">Đang tìm kiếm</dd></div><div><dt data-i18n="hgP1">Cơ sở lưu trú</dt><dd data-i18n="hgProspect">Đang tìm kiếm</dd></div><div><dt data-i18n="hgP2">Đơn vị trải nghiệm địa phương</dt><dd data-i18n="hgProspect">Đang tìm kiếm</dd></div><div><dt data-i18n="hgP3">Tổ chức văn hóa</dt><dd data-i18n="hgProspect">Đang tìm kiếm</dd></div></dl><h3 data-i18n="hgJourT">Hành trình xanh</h3><ol class="hlg-steps"><li data-i18n="hgS0">Khám phá một điểm đến</li><li data-i18n="hgS1">Chọn trải nghiệm</li><li data-i18n="hgS2">Tìm phương tiện phù hợp</li><li data-i18n="hgS3">Ghé thăm cộng đồng địa phương</li><li data-i18n="hgS4">Thu thập điểm check-in HueLocal Pass</li><li data-i18n="hgS5">Nhận HuePoint khi đủ điều kiện</li></ol><p><a class="hlg-link" href="#passport"><span data-i18n="hgPassLink">Mở HueLocal Pass</span></a></p>
+<!-- 4. Chương trình Tour -->
+                <div class="bg-cream/90 rounded-3xl p-6 sm:p-7 border border-[#003828]/15 space-y-5">
                     <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
                         <div>
-                            <span class="text-[11px] font-extrabold uppercase tracking-widest bg-[#0D3322]/10 text-[#0D3322] px-3 py-1 rounded-full" data-i18n="greenProgBadge">Green Itinerary • Trạm & Chặng</span>
-                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#0D3322] mt-2" data-i18n="greenProgTitle">Chương trình Tour Du Lịch Xanh Trải Nghiệm</h3>
+                            <span class="text-[11px] font-extrabold uppercase tracking-widest bg-[#003828]/10 text-[#003828] px-3 py-1 rounded-full" data-i18n="greenProgBadge">Green Itinerary • Trạm & Chặng</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#003828] mt-2" data-i18n="greenProgTitle">Chương trình Tour Du Lịch Xanh Trải Nghiệm</h3>
                             <p class="text-xs text-black/75 mt-1" data-i18n="greenProgDesc">Chọn hành trình bên dưới để xem chi tiết từng chặng dừng chân, hoạt động xanh và số HuePoints tích lũy.</p>
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <button type="button" onclick="selectGreenTour('cycle')" id="btn-gtour-cycle" class="gtour-btn bg-[#0D3322] text-cream px-3.5 py-2 rounded-xl text-xs font-bold transition shadow" data-i18n="gtourTabCycle">Chặng 1: Đạp xe Di sản & Làng nghề</button>
-                            <button type="button" onclick="selectGreenTour('lagoon')" id="btn-gtour-lagoon" class="gtour-btn bg-white text-[#0D3322] border border-[#0D3322]/20 px-3.5 py-2 rounded-xl text-xs font-bold transition" data-i18n="gtourTabLagoon">Chặng 2: Sinh thái Đầm phá & Rừng thông</button>
-                            <button type="button" onclick="selectGreenTour('zero_waste')" id="btn-gtour-zero_waste" class="gtour-btn bg-white text-[#0D3322] border border-[#0D3322]/20 px-3.5 py-2 rounded-xl text-xs font-bold transition" data-i18n="gtourTabZero">Chặng 3: Sống chậm & Thủ công Xanh</button>
+                            <button type="button" onclick="selectGreenTour('cycle')" id="btn-gtour-cycle" class="gtour-btn bg-[#003828] text-cream px-3.5 py-2 rounded-xl text-xs font-bold transition shadow" data-i18n="gtourTabCycle">Chặng 1: Đạp xe Di sản & Làng nghề</button>
+                            <button type="button" onclick="selectGreenTour('lagoon')" id="btn-gtour-lagoon" class="gtour-btn bg-white text-[#003828] border border-[#003828]/20 px-3.5 py-2 rounded-xl text-xs font-bold transition" data-i18n="gtourTabLagoon">Chặng 2: Sinh thái Đầm phá & Rừng thông</button>
+                            <button type="button" onclick="selectGreenTour('zero_waste')" id="btn-gtour-zero_waste" class="gtour-btn bg-white text-[#003828] border border-[#003828]/20 px-3.5 py-2 rounded-xl text-xs font-bold transition" data-i18n="gtourTabZero">Chặng 3: Sống chậm & Thủ công Xanh</button>
                         </div>
                     </div>
 
-                    <div class="bg-white rounded-2xl p-5 border border-[#0D3322]/15 space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#0D3322]/10 pb-3">
+                    <div class="bg-white rounded-2xl p-5 border border-[#003828]/15 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#003828]/10 pb-3">
                             <div>
-                                <h4 id="gtour-name" class="font-bold text-[#0D3322] text-base sm:text-lg">Chặng 1: Đạp xe Di sản & Làng nghề Xanh</h4>
+                                <h4 id="gtour-name" class="font-bold text-[#003828] text-base sm:text-lg">Chặng 1: Đạp xe Di sản & Làng nghề Xanh</h4>
                                 <p id="gtour-desc" class="text-xs text-black/75 mt-0.5">Hành trình xe đạp không khói bụi dọc bờ sông Hương, kết nối kinh thành cổ kính với các làng nghề thủ công 300 năm tuổi.</p>
                             </div>
-                            <span id="gtour-meta" class="text-[11px] font-bold bg-[#0D3322]/10 text-[#0D3322] px-3 py-1.5 rounded-full shrink-0 self-start sm:self-center">
+                            <span id="gtour-meta" class="text-[11px] font-bold bg-[#003828]/10 text-[#003828] px-3 py-1.5 rounded-full shrink-0 self-start sm:self-center">
                                 <i class="fa-regular fa-clock mr-1"></i> Nửa ngày (07:30 – 11:30) • Xe đạp xanh
                             </span>
                         </div>
@@ -612,57 +272,56 @@ header nav button:active,
                 </div>
 
                 <!-- 3. Liên hệ đặt tour du lịch xanh trải nghiệm -->
-                <div class="green-cta-banner text-cream rounded-3xl p-6 sm:p-8 border border-[#F3C68F]/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
+                <div class="green-cta-banner text-cream rounded-3xl p-6 sm:p-8 border border-[#F8B038]/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
     <div class="relative z-10 space-y-2 max-w-2xl">
-        <span class="text-[11px] font-extrabold uppercase tracking-widest bg-[#F3C68F] text-[#0D3322] px-3 py-1 rounded-full" data-i18n="greenCtaBadge">Đặt trải nghiệm cùng HueLocal</span>
+        <span class="text-[11px] font-extrabold uppercase tracking-widest bg-[#F8B038] text-[#003828] px-3 py-1 rounded-full" data-i18n="greenCtaBadge">Đặt trải nghiệm cùng HueLocal</span>
         <h3 class="font-serif text-xl sm:text-2xl font-bold text-white" data-i18n="greenCtaTitle">Liên hệ đặt tour du lịch xanh trải nghiệm với chúng tôi</h3>
         <p class="text-xs sm:text-sm text-cream/90 leading-relaxed" data-i18n="greenCtaDesc">
             Bạn muốn thiết kế lịch trình du lịch xanh riêng cho nhóm bạn, gia đình hoặc đoàn sinh viên/khách quốc tế? Hãy gửi yêu cầu để đội ngũ Local Guide HueLocal tư vấn và đồng hành!
         </p>
     </div>
     <div class="relative z-10 flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
-        <a href="#contact" onclick="prefillGreenTourBooking()" class="bg-[#F3C68F] text-[#0D3322] hover:opacity-95 px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold transition shadow-lg text-center flex items-center justify-center gap-2">
+        <a href="#contact" onclick="prefillGreenTourBooking()" class="bg-[#F8B038] text-[#003828] hover:opacity-95 px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold transition shadow-lg text-center flex items-center justify-center gap-2">
             <i class="fa-solid fa-paper-plane"></i>
             <span data-i18n="greenCtaBtn">Đặt tour du lịch xanh</span>
         </a>
     </div>
 </div>
-            </div>
-        </div>
-    </section>
+</div>
+</section>
 
     <!-- 1. DIGITAL PASSPORT -->
     <section id="passport" class="py-16 px-4 relative z-10">
         <div class="container mx-auto max-w-5xl">
-            <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-[#0D3322]/20 space-y-8">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#0D3322]/10 pb-6">
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-[#003828]/20 space-y-8">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#003828]/10 pb-6">
                     <div>
-                        <span class="text-xs font-extrabold uppercase tracking-widest bg-[#0D3322] text-[#F3C68F] px-3 py-1 rounded-full" data-i18n="passportBadge">Digital Passport MVP</span> <span id="passport-plan-chip" class="text-xs font-bold bg-[#F3C68F]/40 text-[#0D3322] px-3 py-1 rounded-full border border-[#0D3322]/20 ml-1"></span>
-                        <h2 id="passport-title" class="font-serif text-2xl sm:text-3xl font-bold text-[#0D3322] mt-2" data-i18n="passportTitle">Hộ chiếu Trải nghiệm HueLocal Pass</h2>
+                        <span class="text-xs font-extrabold uppercase tracking-widest bg-[#003828] text-[#F8B038] px-3 py-1 rounded-full" data-i18n="passportBadge">Digital Passport MVP</span> <span id="passport-plan-chip" class="text-xs font-bold bg-[#F8B038]/40 text-[#003828] px-3 py-1 rounded-full border border-[#003828]/20 ml-1"></span>
+                        <h2 id="passport-title" class="font-serif text-2xl sm:text-3xl font-bold text-[#003828] mt-2" data-i18n="passportTitle">Hộ chiếu Trải nghiệm HueLocal Pass</h2>
                         <p id="passport-subtitle" class="text-xs sm:text-sm text-black/80 mt-1" data-i18n="passportSubtitle">Lưu giữ hành trình, dấu mốc văn hóa và đổi ưu đãi từ đối tác địa phương.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <button type="button" onclick="downloadPassportToPhotos()" class="bg-[#0D3322] text-[#F3C68F] hover:opacity-95 px-4 py-2 rounded-xl text-xs font-bold transition shadow inline-flex items-center gap-1.5">
+                        <button type="button" onclick="downloadPassportToPhotos()" class="bg-[#003828] text-[#F8B038] hover:opacity-95 px-4 py-2 rounded-xl text-xs font-bold transition shadow inline-flex items-center gap-1.5">
                             <i class="fa-solid fa-download"></i>
                             <span data-i18n="downloadPassportBtn">Tải hộ chiếu về kho ảnh</span>
                         </button>
-                        <button type="button" onclick="openPassportSetupModal()" class="bg-cream hover:bg-[#0D3322]/10 text-[#0D3322] border border-[#0D3322]/20 px-4 py-2 rounded-xl text-xs font-bold transition">
+                        <button type="button" onclick="openPassportSetupModal()" class="bg-cream hover:bg-[#003828]/10 text-[#003828] border border-[#003828]/20 px-4 py-2 rounded-xl text-xs font-bold transition">
                             <i class="fa-solid fa-user-pen mr-1"></i> <span data-i18n="updateNameBtn">Cập nhật tên du khách</span>
                         </button>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <div class="bg-[#0D3322] text-cream rounded-3xl p-6 shadow-xl border border-[#F3C68F]/40 flex flex-col justify-between space-y-6">
+                    <div class="bg-[#003828] text-cream rounded-3xl p-6 shadow-xl border border-[#F8B038]/40 flex flex-col justify-between space-y-6">
                         <div class="flex justify-between items-start">
                             <div class="flex items-center gap-3">
-                                <img src="avthuelocal.jpg" alt="HueLocal Pass" class="w-11 h-11 rounded-xl object-cover border border-[#F3C68F]">
+                                <img src="avthuelocal.jpg" alt="HueLocal Pass" class="w-11 h-11 rounded-xl object-cover border border-[#F8B038]">
                                 <div>
-                                    <div class="text-[10px] uppercase tracking-widest text-[#F3C68F] font-bold" data-i18n="cardSubTitle">EXPERIENCE PASSPORT</div>
+                                    <div class="text-[10px] uppercase tracking-widest text-[#F8B038] font-bold" data-i18n="cardSubTitle">EXPERIENCE PASSPORT</div>
                                     <div class="font-black text-base tracking-wide">HUELOCAL PASS</div>
                                 </div>
                             </div>
-                            <span id="passport-id-code" class="text-[11px] font-mono bg-white/10 px-2.5 py-1 rounded-lg text-[#F3C68F]">#HL-GUEST</span>
+                            <span id="passport-id-code" class="text-[11px] font-mono bg-white/10 px-2.5 py-1 rounded-lg text-[#F8B038]">#HL-GUEST</span>
                         </div>
 
                         <div class="space-y-3 bg-white/5 p-4 rounded-2xl border border-white/10">
@@ -673,7 +332,7 @@ header nav button:active,
                             <div class="grid grid-cols-2 gap-3 pt-2 border-t border-white/10">
                                 <div>
                                     <div class="text-[10px] uppercase text-cream/60" data-i18n="cardPointsLabel">Tích lũy</div>
-                                    <div class="font-black text-xl text-[#F3C68F]"><span id="passport-points">0</span> <span class="text-xs font-semibold">HuePoints</span></div>
+                                    <div class="font-black text-xl text-[#F8B038]"><span id="passport-points">0</span> <span class="text-xs font-semibold">HuePoints</span></div>
                                 </div>
                                 <div>
                                     <div class="text-[10px] uppercase text-cream/60" data-i18n="cardStampsLabel">Dấu mốc</div>
@@ -685,10 +344,10 @@ header nav button:active,
                         <div class="space-y-2">
                             <div class="flex justify-between text-xs">
                                 <span class="text-cream/80" data-i18n="cardRankLabel">Danh hiệu hiện tại:</span>
-                                <span id="passport-rank-name" class="font-bold text-[#F3C68F]">Người mới đến Huế</span>
+                                <span id="passport-rank-name" class="font-bold text-[#F8B038]">Người mới đến Huế</span>
                             </div>
                             <div class="w-full bg-white/15 h-2 rounded-full overflow-hidden">
-                                <div id="passport-progress-bar" class="bg-[#F3C68F] h-full transition-all duration-500" style="width: 0%;"></div>
+                                <div id="passport-progress-bar" class="bg-[#F8B038] h-full transition-all duration-500" style="width: 0%;"></div>
                             </div>
                             <p class="text-[10px] text-cream/70 leading-snug pt-1" data-i18n="cardDisclaimer">
 - Hộ chiếu trải nghiệm điện tử, không phải hộ chiếu/giấy tờ xuất nhập cảnh do Nhà nước cấp.
@@ -697,39 +356,39 @@ header nav button:active,
                     </div>
 
                     <div class="lg:col-span-2 space-y-6">
-                        <div class="bg-cream/80 rounded-2xl p-5 border border-[#0D3322]/15">
-                            <h3 class="font-bold text-[#0D3322] text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
-                                <i class="fa-solid fa-award text-[#0D3322]"></i> <span data-i18n="badgesTitle">Huy hiệu văn hóa (Hue Badges)</span>
+                        <div class="bg-cream/80 rounded-2xl p-5 border border-[#003828]/15">
+                            <h3 class="font-bold text-[#003828] text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-award text-[#003828]"></i> <span data-i18n="badgesTitle">Huy hiệu văn hóa (Hue Badges)</span>
                             </h3>
                             <div id="badges-container" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
                         </div>
 
-                        <div class="bg-cream/80 rounded-2xl p-5 border border-[#0D3322]/15">
+                        <div class="bg-cream/80 rounded-2xl p-5 border border-[#003828]/15">
                             <div class="flex justify-between items-center mb-3">
-                                <h3 class="font-bold text-[#0D3322] text-sm uppercase tracking-wider flex items-center gap-2">
-                                    <i class="fa-solid fa-stamp text-[#0D3322]"></i> <span data-i18n="stampsTitle">Dấu mốc đã thu thập</span>
+                                <h3 class="font-bold text-[#003828] text-sm uppercase tracking-wider flex items-center gap-2">
+                                    <i class="fa-solid fa-stamp text-[#003828]"></i> <span data-i18n="stampsTitle">Dấu mốc đã thu thập</span>
                                 </h3>
-                                <button onclick="openQrScannerModal()" class="text-xs font-bold text-[#0D3322] underline hover:opacity-80" data-i18n="addQrLink">+ Quét QR thêm điểm</button>
+                                <button onclick="openQrScannerModal()" class="text-xs font-bold text-[#003828] underline hover:opacity-80" data-i18n="addQrLink">+ Quét QR thêm điểm</button>
                             </div>
                             <div id="stamps-list" class="flex flex-wrap gap-2 text-xs"></div>
                         </div>
 
-                        <div class="bg-white rounded-2xl p-5 border border-[#0D3322]/15">
-                            <h3 class="font-bold text-[#0D3322] text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
-                                <i class="fa-solid fa-gift text-[#0D3322]"></i> <span data-i18n="rewardsTitle">Ưu đãi đối tác mở khóa từ HuePoint</span>
+                        <div class="bg-white rounded-2xl p-5 border border-[#003828]/15">
+                            <h3 class="font-bold text-[#003828] text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-gift text-[#003828]"></i> <span data-i18n="rewardsTitle">Ưu đãi đối tác mở khóa từ HuePoint</span>
                             </h3>
                             <div id="rewards-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
                         </div>
 
                         <!-- Mời bạn bè & Người thân nhận HuePoints (Referral Program) -->
-                        <div class="bg-[#0D3322] text-cream rounded-2xl p-5 border border-[#F3C68F]/40 space-y-4">
+                        <div class="bg-[#003828] text-cream rounded-2xl p-5 border border-[#F8B038]/40 space-y-4">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                 <div>
-                                    <span class="text-[10px] font-extrabold uppercase tracking-widest bg-[#F3C68F] text-[#0D3322] px-2.5 py-0.5 rounded-full" data-i18n="refBadge">
+                                    <span class="text-[10px] font-extrabold uppercase tracking-widest bg-[#F8B038] text-[#003828] px-2.5 py-0.5 rounded-full" data-i18n="refBadge">
                                         Referral Program • Lan tỏa Huế
                                     </span>
                                     <h3 class="font-bold text-white text-sm sm:text-base mt-1.5 flex items-center gap-2">
-                                        <i class="fa-solid fa-user-group text-[#F3C68F]"></i>
+                                        <i class="fa-solid fa-user-group text-[#F8B038]"></i>
                                         <span data-i18n="refTitle">Giới thiệu bạn bè & Người thân (+25 HuePoints)</span>
                                     </h3>
                                     <p class="text-[11px] text-cream/85 mt-0.5" data-i18n="refDesc">
@@ -743,9 +402,9 @@ header nav button:active,
                                 <div class="flex items-center justify-between gap-2">
                                     <div>
                                         <div class="text-[10px] uppercase text-cream/65" data-i18n="refMyCodeLabel">Mã giới thiệu của bạn</div>
-                                        <div id="my-referral-code" class="font-mono font-black text-base text-[#F3C68F]">HL-GUEST</div>
+                                        <div id="my-referral-code" class="font-mono font-black text-base text-[#F8B038]">HL-GUEST</div>
                                     </div>
-                                    <button type="button" onclick="copyReferralCode()" class="bg-[#F3C68F] text-[#0D3322] px-3 py-1.5 rounded-lg text-[11px] font-extrabold hover:opacity-90 transition">
+                                    <button type="button" onclick="copyReferralCode()" class="bg-[#F8B038] text-[#003828] px-3 py-1.5 rounded-lg text-[11px] font-extrabold hover:opacity-90 transition">
                                         <i class="fa-regular fa-copy mr-1"></i> <span data-i18n="refCopyBtn">Sao chép mã</span>
                                     </button>
                                 </div>
@@ -754,7 +413,7 @@ header nav button:active,
                                         <div class="text-[10px] uppercase text-cream/65" data-i18n="refLinkLabel">Link mời nhanh</div>
                                         <div class="text-[11px] text-cream/90 font-mono truncate max-w-[150px]" id="my-referral-link-preview">?ref=HL-GUEST</div>
                                     </div>
-                                    <button type="button" onclick="shareReferralLink()" class="bg-white text-[#0D3322] px-3 py-1.5 rounded-lg text-[11px] font-extrabold hover:bg-cream transition">
+                                    <button type="button" onclick="shareReferralLink()" class="bg-white text-[#003828] px-3 py-1.5 rounded-lg text-[11px] font-extrabold hover:bg-cream transition">
                                         <i class="fa-solid fa-share-nodes mr-1"></i> <span data-i18n="refShareBtn">Chia sẻ link</span>
                                     </button>
                                 </div>
@@ -764,56 +423,56 @@ header nav button:active,
                             <form id="referral-redeem-form" onsubmit="handleRedeemReferral(event)" class="flex flex-col sm:flex-row gap-2">
                                 <input type="text" id="input-referral-code" data-i18n-placeholder="refInputPlaceholder" placeholder="Nhập mã giới thiệu từ bạn bè (VD: HL-4821) để nhận +15 pts..."
                                     class="flex-1 bg-cream text-black placeholder:text-black/50 rounded-xl px-3.5 py-2.5 text-xs font-semibold uppercase focus:outline-none">
-                                <button type="submit" id="btn-redeem-referral" class="bg-[#F3C68F] text-[#0D3322] px-4 py-2.5 rounded-xl text-xs font-extrabold hover:opacity-95 transition shrink-0" data-i18n="refRedeemBtn">
+                                <button type="submit" id="btn-redeem-referral" class="bg-[#F8B038] text-[#003828] px-4 py-2.5 rounded-xl text-xs font-extrabold hover:opacity-95 transition shrink-0" data-i18n="refRedeemBtn">
                                     Nhận +15 HuePoints
                                 </button>
                             </form>
-                            <div id="referral-status-msg" class="text-[11px] font-semibold text-[#F3C68F] hidden"></div>
+                            <div id="referral-status-msg" class="text-[11px] font-semibold text-[#F8B038] hidden"></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Bản xem trước ảnh Hộ chiếu số 2 mặt trên App/Web -->
-                <div id="passport-preview-wrap" class="bg-cream/80 rounded-2xl p-4 sm:p-5 border border-[#0D3322]/15 space-y-3">
+                <div id="passport-preview-wrap" class="bg-cream/80 rounded-2xl p-4 sm:p-5 border border-[#003828]/15 space-y-3">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-[#0D3322]">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-[#003828]">
                             <i class="fa-solid fa-image mr-1.5"></i> <span data-i18n="previewTitle">Bản xem trước ảnh Hộ chiếu số (2 mặt)</span>
                         </span>
-                        <button type="button" onclick="downloadPassportToPhotos()" class="text-xs font-bold text-[#0D3322] underline hover:opacity-80">
+                        <button type="button" onclick="downloadPassportToPhotos()" class="text-xs font-bold text-[#003828] underline hover:opacity-80">
                             <span data-i18n="saveImgNow">Lưu ảnh ngay</span>
                         </button>
                     </div>
-                    <img id="passport-preview-img" alt="Xem trước Hộ chiếu HueLocal Pass" class="w-full max-h-[460px] object-contain rounded-2xl border border-[#0D3322]/20 bg-[#EAE2D3] mx-auto">
+                    <img id="passport-preview-img" alt="Xem trước Hộ chiếu HueLocal Pass" class="w-full max-h-[460px] object-contain rounded-2xl border border-[#003828]/20 bg-[#EAE2D3] mx-auto">
                 </div>
             </div>
         </div>
     </section>
 
     <!-- 2. CƠ CHẾ HOẠT ĐỘNG -->
-    <section id="about" class="py-14 px-4 bg-white/60 backdrop-blur-md relative z-10 border-y border-[#0D3322]/10">
+    <section id="about" class="py-14 px-4 bg-white/60 backdrop-blur-md relative z-10 border-y border-[#003828]/10">
         <div class="container mx-auto max-w-4xl">
-            <div class="bg-white rounded-3xl p-8 shadow-xl border border-[#0D3322]/15 space-y-6">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#0D3322]/10 pb-5">
+            <div class="bg-white rounded-3xl p-8 shadow-xl border border-[#003828]/15 space-y-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#003828]/10 pb-5">
                     <div>
-                        <span class="text-xs text-[#0D3322] font-bold uppercase tracking-widest bg-[#0D3322]/10 px-3 py-1 rounded-full" data-i18n="howBadge">Định vị sản phẩm</span>
-                        <h2 class="font-serif text-2xl md:text-3xl font-bold text-[#0D3322] mt-2" data-i18n="howTitle">HueLocal Pass hoạt động thế nào?</h2>
+                        <span class="text-xs text-[#003828] font-bold uppercase tracking-widest bg-[#003828]/10 px-3 py-1 rounded-full" data-i18n="howBadge">Định vị sản phẩm</span>
+                        <h2 class="font-serif text-2xl md:text-3xl font-bold text-[#003828] mt-2" data-i18n="howTitle">HueLocal Pass hoạt động thế nào?</h2>
                     </div>
-                    <div class="bg-[#0D3322] text-cream px-4 py-2 rounded-2xl text-xs font-bold italic shadow" data-i18n="howQuote">
+                    <div class="bg-[#003828] text-cream px-4 py-2 rounded-2xl text-xs font-bold italic shadow" data-i18n="howQuote">
                         “Come as a traveler. Leave as a friend.”
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs sm:text-sm text-black leading-relaxed">
-                    <div class="bg-cream/80 p-5 rounded-2xl border border-[#0D3322]/10 space-y-2">
-                        <div class="font-black text-[#0D3322] text-base" data-i18n="step1Title">1. Quét QR tại điểm</div>
+                    <div class="bg-cream/80 p-5 rounded-2xl border border-[#003828]/10 space-y-2">
+                        <div class="font-black text-[#003828] text-base" data-i18n="step1Title">1. Quét QR tại điểm</div>
                         <p data-i18n="step1Desc">Tại di tích, làng nghề hoặc quán đối tác, du khách quét mã QR để mở câu chuyện văn hóa bản địa và câu hỏi thử thách ngắn.</p>
                     </div>
-                    <div class="bg-cream/80 p-5 rounded-2xl border border-[#0D3322]/10 space-y-2">
-                        <div class="font-black text-[#0D3322] text-base" data-i18n="step2Title">2. Lưu dấu & Tích điểm</div>
+                    <div class="bg-cream/80 p-5 rounded-2xl border border-[#003828]/10 space-y-2">
+                        <div class="font-black text-[#003828] text-base" data-i18n="step2Title">2. Lưu dấu & Tích điểm</div>
                         <p data-i18n="step2Desc">Hoàn thành nhiệm vụ để đóng dấu vào hộ chiếu số, tích lũy HuePoint và mở khóa bộ huy hiệu khám phá Huế.</p>
                     </div>
-                    <div class="bg-cream/80 p-5 rounded-2xl border border-[#0D3322]/10 space-y-2">
-                        <div class="font-black text-[#0D3322] text-base" data-i18n="step3Title">3. Kết nối trải nghiệm</div>
+                    <div class="bg-cream/80 p-5 rounded-2xl border border-[#003828]/10 space-y-2">
+                        <div class="font-black text-[#003828] text-base" data-i18n="step3Title">3. Kết nối trải nghiệm</div>
                         <p data-i18n="step3Desc">Sử dụng điểm để nhận voucher hoặc đặt trực tiếp các trải nghiệm làng nghề, ẩm thực, áo dài cùng đối tác Huế.</p>
                     </div>
                 </div>
@@ -822,16 +481,16 @@ header nav button:active,
     </section>
 
     <!-- 3. EXPLORE & QR QUEST SECTION -->
-    <section id="explore" class="py-20 px-4 bg-[#0D3322]/95 backdrop-blur-md text-cream relative z-10">
+    <section id="explore" class="py-20 px-4 bg-[#003828]/95 backdrop-blur-md text-cream relative z-10">
         <div class="container mx-auto">
             <div class="flex flex-col md:flex-row justify-between items-end mb-10">
                 <div class="space-y-2">
-                    <span class="text-[#F3C68F] font-bold uppercase text-xs tracking-widest bg-white/10 px-3 py-1 rounded-full" data-i18n="exploreBadge">QR Quest & Checkpoints</span>
+                    <span class="text-[#F8B038] font-bold uppercase text-xs tracking-widest bg-white/10 px-3 py-1 rounded-full" data-i18n="exploreBadge">QR Quest & Checkpoints</span>
                     <h2 id="explore-title" class="font-serif text-3xl sm:text-4xl font-bold text-white" data-i18n="exploreTitle">Điểm đến & Nhiệm vụ QR</h2>
                     <p class="text-cream/90 text-sm font-light" data-i18n="exploreSubtitle">Chọn điểm đến để xem thông tin bản địa hoặc thực hiện thử thách QR nhận HuePoint.</p>
                 </div>
                 <div class="flex gap-2 mt-6 md:mt-0 flex-wrap">
-                    <button onclick="filterExplore('all')" id="filter-all" class="explore-btn px-4 py-2 rounded-full bg-cream text-[#0D3322] text-xs font-bold transition shadow" data-i18n="filterAll">Tất cả</button>
+                    <button onclick="filterExplore('all')" id="filter-all" class="explore-btn px-4 py-2 rounded-full bg-cream text-[#003828] text-xs font-bold transition shadow" data-i18n="filterAll">Tất cả</button>
                     <button onclick="filterExplore('heritage')" id="filter-heritage" class="explore-btn px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold transition text-white" data-i18n="filterHeritage">Di tích</button>
                     <button onclick="filterExplore('craft')" id="filter-craft" class="explore-btn px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold transition text-white" data-i18n="filterCraft">Làng nghề</button>
                     <button onclick="filterExplore('experience')" id="filter-experience" class="explore-btn px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold transition text-white" data-i18n="filterExperience">Trải nghiệm</button>
@@ -845,45 +504,45 @@ header nav button:active,
 
     <!-- 4. LOCAL EXPERIENCE MAP & GPS PLACE FINDER -->
     <section id="map-section" class="py-20 px-4 container mx-auto max-w-5xl relative z-10">
-        <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-2xl border border-[#0D3322]/15 space-y-6">
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-2xl border border-[#003828]/15 space-y-6">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
                 <div>
-                    <span class="text-[#0D3322] font-bold uppercase text-xs tracking-widest bg-[#0D3322]/10 px-3 py-1 rounded-full" data-i18n="mapBadge">Local Experience Map</span>
-                    <h2 id="map-title" class="font-serif text-2xl sm:text-3xl font-bold text-[#0D3322] mt-2" data-i18n="mapTitle">Bản đồ & Tra cứu Địa điểm Huế</h2>
+                    <span class="text-[#003828] font-bold uppercase text-xs tracking-widest bg-[#003828]/10 px-3 py-1 rounded-full" data-i18n="mapBadge">Local Experience Map</span>
+                    <h2 id="map-title" class="font-serif text-2xl sm:text-3xl font-bold text-[#003828] mt-2" data-i18n="mapTitle">Bản đồ & Tra cứu Địa điểm Huế</h2>
                     <p class="text-xs sm:text-sm text-black/80 mt-1" data-i18n="mapSubtitle">Tra cứu bất kỳ địa điểm nào tại Huế, định vị GPS hiện tại của bạn hoặc chọn tuyến trải nghiệm gợi ý.</p>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                    <button onclick="selectRoute('imperial')" id="btn-route-imperial" class="route-btn bg-[#0D3322] text-cream px-3.5 py-2 rounded-xl text-xs font-bold" data-i18n="routeImperialBtn">Tuyến Di sản & Sông Hương</button>
-                    <button onclick="selectRoute('craft')" id="btn-route-craft" class="route-btn bg-cream text-[#0D3322] border border-[#0D3322]/20 px-3.5 py-2 rounded-xl text-xs font-bold" data-i18n="routeCraftBtn">Tuyến Làng nghề thủ công</button>
-                    <button onclick="selectRoute('chill')" id="btn-route-chill" class="route-btn bg-cream text-[#0D3322] border border-[#0D3322]/20 px-3.5 py-2 rounded-xl text-xs font-bold" data-i18n="routeChillBtn">Tuyến Hoàng hôn & Bản địa</button>
+                    <button onclick="selectRoute('imperial')" id="btn-route-imperial" class="route-btn bg-[#003828] text-cream px-3.5 py-2 rounded-xl text-xs font-bold" data-i18n="routeImperialBtn">Tuyến Di sản & Sông Hương</button>
+                    <button onclick="selectRoute('craft')" id="btn-route-craft" class="route-btn bg-cream text-[#003828] border border-[#003828]/20 px-3.5 py-2 rounded-xl text-xs font-bold" data-i18n="routeCraftBtn">Tuyến Làng nghề thủ công</button>
+                    <button onclick="selectRoute('chill')" id="btn-route-chill" class="route-btn bg-cream text-[#003828] border border-[#003828]/20 px-3.5 py-2 rounded-xl text-xs font-bold" data-i18n="routeChillBtn">Tuyến Hoàng hôn & Bản địa</button>
                 </div>
             </div>
 
             <!-- Thanh tra cứu địa điểm & Định vị GPS -->
-            <div class="bg-cream/90 p-4 rounded-2xl border border-[#0D3322]/20 space-y-3">
+            <div class="bg-cream/90 p-4 rounded-2xl border border-[#003828]/20 space-y-3">
                 <form onsubmit="handleMapSearch(event)" class="flex flex-col sm:flex-row gap-2.5">
                     <div class="relative flex-1">
-                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-[#0D3322]/60 text-xs"></i>
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-[#003828]/60 text-xs"></i>
                         <input type="text" id="map-search-input" data-i18n-placeholder="mapSearchPlaceholder"
                             placeholder="Nhập địa điểm cần tra (VD: Bún bò Bà Tuyết, Làng hoa giấy Thanh Tiên, Cầu Trường Tiền...)"
-                            class="w-full bg-white border border-[#0D3322]/25 rounded-xl pl-10 pr-4 py-3 text-xs sm:text-sm text-black focus:outline-none focus:border-[#0D3322]">
+                            class="w-full bg-white border border-[#003828]/25 rounded-xl pl-10 pr-4 py-3 text-xs sm:text-sm text-black focus:outline-none focus:border-[#003828]">
                     </div>
-                    <button type="submit" id="map-search-btn" class="bg-[#0D3322] text-cream hover:bg-[#0D3322]/90 px-5 py-3 rounded-xl text-xs font-bold transition shadow flex items-center justify-center gap-2 shrink-0">
-                        <i class="fa-solid fa-location-crosshairs text-[#F3C68F]"></i> <span data-i18n="mapSearchBtn">Tra cứu & Định vị</span>
+                    <button type="submit" id="map-search-btn" class="bg-[#003828] text-cream hover:bg-[#003828]/90 px-5 py-3 rounded-xl text-xs font-bold transition shadow flex items-center justify-center gap-2 shrink-0">
+                        <i class="fa-solid fa-location-crosshairs text-[#F8B038]"></i> <span data-i18n="mapSearchBtn">Tra cứu & Định vị</span>
                     </button>
-                    <button type="button" onclick="locateUserGPS()" id="map-gps-btn" class="bg-white text-[#0D3322] border-2 border-[#0D3322] hover:bg-[#0D3322] hover:text-cream px-4 py-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 shrink-0">
+                    <button type="button" onclick="locateUserGPS()" id="map-gps-btn" class="bg-white text-[#003828] border-2 border-[#003828] hover:bg-[#003828] hover:text-cream px-4 py-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 shrink-0">
                         <i class="fa-solid fa-compass"></i> <span data-i18n="mapGpsBtn">Vị trí của tôi</span>
                     </button>
                 </form>
 
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs bg-white px-4 py-2.5 rounded-xl border border-[#0D3322]/15">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs bg-white px-4 py-2.5 rounded-xl border border-[#003828]/15">
                     <div class="flex items-start sm:items-center gap-2">
-                        <span class="bg-[#0D3322] text-[#F3C68F] font-extrabold px-2 py-0.5 rounded text-[10px] shrink-0" data-i18n="mapPinBadge">ĐỊNH VỊ</span>
+                        <span class="bg-[#003828] text-[#F8B038] font-extrabold px-2 py-0.5 rounded text-[10px] shrink-0" data-i18n="mapPinBadge">ĐỊNH VỊ</span>
                         <span id="map-active-label" class="font-semibold text-black">Đại Nội Huế — 23 Đoàn Thị Điểm, TP. Huế</span>
                     </div>
                     <div class="flex items-center gap-3 shrink-0">
-                        <span id="map-coords-badge" class="font-mono text-[11px] text-[#0D3322]/80 bg-cream px-2 py-0.5 rounded">16.469800, 107.578400</span>
-                        <a id="map-direct-directions" href="https://www.google.com/maps/dir/?api=1&destination=16.469800,107.578400" target="_blank" rel="noopener noreferrer" class="font-bold text-[#0D3322] underline hover:opacity-80" data-i18n="mapDirectLink">
+                        <span id="map-coords-badge" class="font-mono text-[11px] text-[#003828]/80 bg-cream px-2 py-0.5 rounded">16.469800, 107.578400</span>
+                        <a id="map-direct-directions" href="https://www.google.com/maps/dir/?api=1&destination=16.469800,107.578400" target="_blank" rel="noopener noreferrer" class="font-bold text-[#003828] underline hover:opacity-80" data-i18n="mapDirectLink">
                             Chỉ đường tới đây →
                         </a>
                     </div>
@@ -891,18 +550,18 @@ header nav button:active,
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-                <div class="bg-cream/90 rounded-2xl p-5 border border-[#0D3322]/15 flex flex-col justify-between space-y-4">
+                <div class="bg-cream/90 rounded-2xl p-5 border border-[#003828]/15 flex flex-col justify-between space-y-4">
                     <div>
-                        <h3 id="route-name" class="font-bold text-[#0D3322] text-base mb-1">Tuyến Di sản & Sông Hương</h3>
+                        <h3 id="route-name" class="font-bold text-[#003828] text-base mb-1">Tuyến Di sản & Sông Hương</h3>
                         <p id="route-desc" class="text-xs text-black/75 mb-4">Kết nối các biểu tượng hoàng cung và chùa cổ dọc đôi bờ sông Hương.</p>
                         <div id="route-stops" class="space-y-2.5"></div>
                     </div>
-                    <a id="route-gmaps-link" href="https://www.google.com/maps/dir/Dai+Noi+Hue/Chua+Thien+Mu+Hue" target="_blank" rel="noopener noreferrer" class="w-full bg-[#0D3322] text-cream py-3 rounded-xl text-xs font-bold text-center hover:bg-[#0D3322]/90 transition block">
-                        <i class="fa-solid fa-diamond-turn-right mr-1.5 text-[#F3C68F]"></i> <span data-i18n="mapGmapsRouteBtn">Mở chỉ đường trên Google Maps</span>
+                    <a id="route-gmaps-link" href="https://www.google.com/maps/dir/Dai+Noi+Hue/Chua+Thien+Mu+Hue" target="_blank" rel="noopener noreferrer" class="w-full bg-[#003828] text-cream py-3 rounded-xl text-xs font-bold text-center hover:bg-[#003828]/90 transition block">
+                        <i class="fa-solid fa-diamond-turn-right mr-1.5 text-[#F8B038]"></i> <span data-i18n="mapGmapsRouteBtn">Mở chỉ đường trên Google Maps</span>
                     </a>
                 </div>
 
-                <div class="lg:col-span-2 rounded-2xl overflow-hidden border-2 border-[#0D3322]/20 shadow-inner min-h-[350px] bg-cream relative">
+                <div class="lg:col-span-2 rounded-2xl overflow-hidden border-2 border-[#003828]/20 shadow-inner min-h-[350px] bg-cream relative">
                     <iframe id="hue-map-iframe" class="w-full h-full min-h-[350px] border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
                         src="https://maps.google.com/maps?q=16.469800,107.578400&t=&z=16&ie=UTF8&iwloc=&output=embed">
                     </iframe>
@@ -913,40 +572,40 @@ header nav button:active,
 
     <!-- 5. AUTO AI COMPANION CHAT -->
     <section id="ai-companion" class="py-16 px-4 container mx-auto max-w-5xl relative z-10">
-        <div class="bg-[#0D3322] text-cream rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-[#F3C68F]/35 space-y-5">
+        <div class="bg-[#003828] text-cream rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-[#F8B038]/35 space-y-5">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-white/15 pb-4">
                 <div class="flex items-center gap-3">
-                    <img src="avthuelocal.jpg" alt="HueLocal AI" class="w-11 h-11 rounded-2xl object-cover border border-[#F3C68F]">
+                    <img src="avthuelocal.jpg" alt="HueLocal AI" class="w-11 h-11 rounded-2xl object-cover border border-[#F8B038]">
                     <div>
                         <div class="flex items-center gap-2 flex-wrap">
-                            <span class="text-[10px] font-extrabold uppercase tracking-widest bg-[#F3C68F] text-[#0D3322] px-2.5 py-0.5 rounded-full" data-i18n="aiBadge">Live AI Companion</span>
-                            <span id="ai-status-pill" class="text-[11px] bg-white/10 text-[#F3C68F] font-semibold px-2.5 py-0.5 rounded-full" data-i18n="aiAutoPill">Tự động</span>
+                            <span class="text-[10px] font-extrabold uppercase tracking-widest bg-[#F8B038] text-[#003828] px-2.5 py-0.5 rounded-full" data-i18n="aiBadge">Live AI Companion</span>
+                            <span id="ai-status-pill" class="text-[11px] bg-white/10 text-[#F8B038] font-semibold px-2.5 py-0.5 rounded-full" data-i18n="aiAutoPill">Tự động</span>
                         </div>
                         <h2 id="ai-title" class="font-serif text-xl sm:text-2xl font-bold text-white mt-1" data-i18n="aiTitle">AI Đồng hành & Giải mã Văn hóa Huế</h2>
                     </div>
                 </div>
 
                 <button type="button" onclick="clearAiChat()" class="bg-white/10 hover:bg-white/20 text-cream border border-white/20 px-3.5 py-2 rounded-xl text-xs font-bold transition">
-                    <i class="fa-solid fa-rotate-left mr-1 text-[#F3C68F]"></i> <span data-i18n="aiClearBtn">Chat mới</span>
+                    <i class="fa-solid fa-rotate-left mr-1 text-[#F8B038]"></i> <span data-i18n="aiClearBtn">Chat mới</span>
                 </button>
             </div>
 
             <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="sendQuickPrompt('prompt1')" class="bg-white/10 hover:bg-[#F3C68F] hover:text-[#0D3322] text-cream text-xs font-semibold px-3 py-1.5 rounded-full transition border border-white/15" data-i18n="aiQuick1">
+                <button type="button" onclick="sendQuickPrompt('prompt1')" class="bg-white/10 hover:bg-[#F8B038] hover:text-[#003828] text-cream text-xs font-semibold px-3 py-1.5 rounded-full transition border border-white/15" data-i18n="aiQuick1">
                     Lịch trình 1 ngày chụp ảnh & làng nghề
                 </button>
-                <button type="button" onclick="sendQuickPrompt('prompt2')" class="bg-white/10 hover:bg-[#F3C68F] hover:text-[#0D3322] text-cream text-xs font-semibold px-3 py-1.5 rounded-full transition border border-white/15" data-i18n="aiQuick2">
+                <button type="button" onclick="sendQuickPrompt('prompt2')" class="bg-white/10 hover:bg-[#F8B038] hover:text-[#003828] text-cream text-xs font-semibold px-3 py-1.5 rounded-full transition border border-white/15" data-i18n="aiQuick2">
                     Giải mã “chi mô răng rứa”
                 </button>
-                <button type="button" onclick="sendQuickPrompt('prompt3')" class="bg-white/10 hover:bg-[#F3C68F] hover:text-[#0D3322] text-cream text-xs font-semibold px-3 py-1.5 rounded-full transition border border-white/15" data-i18n="aiQuick3">
+                <button type="button" onclick="sendQuickPrompt('prompt3')" class="bg-white/10 hover:bg-[#F8B038] hover:text-[#003828] text-cream text-xs font-semibold px-3 py-1.5 rounded-full transition border border-white/15" data-i18n="aiQuick3">
                     Lưu ý ứng xử tại di tích & chùa
                 </button>
             </div>
 
-            <div id="ai-chat-messages" class="bg-cream text-black rounded-2xl p-4 sm:p-5 h-80 overflow-y-auto space-y-3 border border-[#F3C68F]/40 shadow-inner">
+            <div id="ai-chat-messages" class="bg-cream text-black rounded-2xl p-4 sm:p-5 h-80 overflow-y-auto space-y-3 border border-[#F8B038]/40 shadow-inner">
                 <div class="flex items-start gap-2.5">
-                    <div class="w-8 h-8 rounded-full bg-[#0D3322] text-[#F3C68F] flex items-center justify-center text-xs font-black shrink-0 mt-0.5">AI</div>
-                    <div id="ai-welcome-bubble" class="bg-white border border-[#0D3322]/15 rounded-2xl rounded-tl-none px-4 py-3 text-xs sm:text-sm leading-relaxed max-w-[85%] shadow-sm">
+                    <div class="w-8 h-8 rounded-full bg-[#003828] text-[#F8B038] flex items-center justify-center text-xs font-black shrink-0 mt-0.5">AI</div>
+                    <div id="ai-welcome-bubble" class="bg-white border border-[#003828]/15 rounded-2xl rounded-tl-none px-4 py-3 text-xs sm:text-sm leading-relaxed max-w-[85%] shadow-sm">
                         Chào bạn, mình là <strong>AI Đồng hành HueLocal Pass</strong>. Bạn muốn lên lịch trình đi Huế theo số ngày/ngân sách/sở thích, hỏi chuyện văn hóa – ẩm thực – phương ngữ Huế, hay cần gợi ý tuyến quét QR để tích HuePoints?
                     </div>
                 </div>
@@ -954,8 +613,8 @@ header nav button:active,
 
             <form id="ai-chat-form" onsubmit="handleAiChatSubmit(event)" class="flex items-center gap-2.5">
                 <input type="text" id="ai-chat-input" required data-i18n-placeholder="aiInputPlaceholder" placeholder="Hỏi AI về lịch trình Huế, văn hóa, quán ngon, cách đi lại..."
-                    class="flex-1 bg-cream text-black placeholder:text-black/50 rounded-2xl px-4 py-3.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F3C68F]">
-                <button type="submit" id="ai-send-btn" class="bg-[#F3C68F] hover:opacity-95 text-[#0D3322] px-5 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold transition shadow-lg flex items-center gap-2 shrink-0">
+                    class="flex-1 bg-cream text-black placeholder:text-black/50 rounded-2xl px-4 py-3.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F8B038]">
+                <button type="submit" id="ai-send-btn" class="bg-[#F8B038] hover:opacity-95 text-[#003828] px-5 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold transition shadow-lg flex items-center gap-2 shrink-0">
                     <span data-i18n="aiSendBtn">Gửi</span> <i class="fa-solid fa-paper-plane"></i>
                 </button>
             </form>
@@ -969,52 +628,52 @@ header nav button:active,
     <!-- 6. NHẬT KÝ HÀNH TRÌNH -->
     <section id="stories" class="py-16 px-4 container mx-auto relative z-10">
         <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
-            <span class="text-[#0D3322] font-bold uppercase text-xs tracking-widest bg-[#0D3322]/10 px-3 py-1 rounded-full" data-i18n="storiesBadge">Nhật ký hành trình</span>
-            <h2 id="stories-title" class="font-serif text-3xl sm:text-4xl font-bold text-[#0D3322]" data-i18n="storiesTitle">Những chuyến đi qua lăng kính bản địa</h2>
+            <span class="text-[#003828] font-bold uppercase text-xs tracking-widest bg-[#003828]/10 px-3 py-1 rounded-full" data-i18n="storiesBadge">Nhật ký hành trình</span>
+            <h2 id="stories-title" class="font-serif text-3xl sm:text-4xl font-bold text-[#003828]" data-i18n="storiesTitle">Những chuyến đi qua lăng kính bản địa</h2>
             <p class="text-black font-medium text-sm" data-i18n="storiesSubtitle">Mỗi bước chân qua những con ngõ nhỏ, mỗi sớm mai bên dòng Hương là một dấu ấn thực tế cùng HueLocal.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-[#0D3322]/15 flex flex-col group">
+            <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-[#003828]/15 flex flex-col group">
                 <div class="h-64 bg-cover bg-center group-hover:scale-105 transition duration-500 relative" style="background-image: url('xemay.jpg');">
                     <span class="absolute bottom-2.5 right-3 bg-black/70 text-white text-[10px] font-medium px-2.5 py-0.5 rounded-full" data-i18n="photoSource">Nguồn: Internet</span>
                 </div>
                 <div class="p-6 space-y-2">
-                    <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider bg-[#0D3322]/10 px-3 py-1 rounded-full" data-i18n="story1Tag">Phượt xứ Huế</span>
-                    <h3 class="text-xl font-bold text-[#0D3322] font-serif pt-1" data-i18n="story1Title">Vi vu trên yên xe máy</h3>
+                    <span class="text-xs text-[#003828] font-bold uppercase tracking-wider bg-[#003828]/10 px-3 py-1 rounded-full" data-i18n="story1Tag">Phượt xứ Huế</span>
+                    <h3 class="text-xl font-bold text-[#003828] font-serif pt-1" data-i18n="story1Title">Vi vu trên yên xe máy</h3>
                     <p class="text-xs text-black/80 leading-relaxed" data-i18n="story1Desc">“Lên xe và đi thôi! Cùng du khách nước ngoài vi vu khám phá những cung đường tuyệt đẹp quanh Cố đô. Come as a traveler, leave as a friend.”</p>
                 </div>
             </div>
 
-            <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-[#0D3322]/15 flex flex-col group">
+            <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-[#003828]/15 flex flex-col group">
                 <div class="h-64 bg-cover bg-center group-hover:scale-105 transition duration-500 relative" style="background-image: url('daden.jpg');">
                     <span class="absolute bottom-2.5 right-3 bg-black/70 text-white text-[10px] font-medium px-2.5 py-0.5 rounded-full" data-i18n="photoSource">Nguồn: Internet</span>
                 </div>
                 <div class="p-6 space-y-2">
-                    <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider bg-[#0D3322]/10 px-3 py-1 rounded-full" data-i18n="story2Tag">Giao lưu văn hóa</span>
-                    <h3 class="text-xl font-bold text-[#0D3322] font-serif pt-1" data-i18n="story2Title">Khoảnh khắc kết nối</h3>
+                    <span class="text-xs text-[#003828] font-bold uppercase tracking-wider bg-[#003828]/10 px-3 py-1 rounded-full" data-i18n="story2Tag">Giao lưu văn hóa</span>
+                    <h3 class="text-xl font-bold text-[#003828] font-serif pt-1" data-i18n="story2Title">Khoảnh khắc kết nối</h3>
                     <p class="text-xs text-black/80 leading-relaxed" data-i18n="story2Desc">“Nụ cười rạng rỡ và những khoảnh khắc kết nối không khoảng cách giữa những người bạn phương xa và Local Guide nhà HueLocal.”</p>
                 </div>
             </div>
 
-            <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-[#0D3322]/15 flex flex-col group">
+            <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-[#003828]/15 flex flex-col group">
                 <div class="h-64 bg-cover bg-center group-hover:scale-105 transition duration-500 relative" style="background-image: url('hunghocuoi.jpg');">
                     <span class="absolute bottom-2.5 right-3 bg-black/70 text-white text-[10px] font-medium px-2.5 py-0.5 rounded-full" data-i18n="photoSource">Nguồn: Internet</span>
                 </div>
                 <div class="p-6 space-y-2">
-                    <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider bg-[#0D3322]/10 px-3 py-1 rounded-full" data-i18n="story3Tag">Tình bạn phương xa</span>
-                    <h3 class="text-xl font-bold text-[#0D3322] font-serif pt-1" data-i18n="story3Title">Những người bạn mới</h3>
+                    <span class="text-xs text-[#003828] font-bold uppercase tracking-wider bg-[#003828]/10 px-3 py-1 rounded-full" data-i18n="story3Tag">Tình bạn phương xa</span>
+                    <h3 class="text-xl font-bold text-[#003828] font-serif pt-1" data-i18n="story3Title">Những người bạn mới</h3>
                     <p class="text-xs text-black/80 leading-relaxed" data-i18n="story3Desc">“Đúng với tinh thần HueLocal: Từ những vị khách du lịch xa lạ, chúng ta gặp nhau và trở thành những người bạn thân thiết.”</p>
                 </div>
             </div>
 
-            <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-[#0D3322]/15 flex flex-col group">
+            <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-[#003828]/15 flex flex-col group">
                 <div class="h-64 bg-cover bg-center group-hover:scale-105 transition duration-500 relative" style="background-image: url('aodaideptrai.jpg');">
                     <span class="absolute bottom-2.5 right-3 bg-black/70 text-white text-[10px] font-medium px-2.5 py-0.5 rounded-full" data-i18n="photoSource">Nguồn: Internet</span>
                 </div>
                 <div class="p-6 space-y-2">
-                    <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider bg-[#0D3322]/10 px-3 py-1 rounded-full" data-i18n="story4Tag">Cố đô hoài niệm</span>
-                    <h3 class="text-xl font-bold text-[#0D3322] font-serif pt-1" data-i18n="story4Title">Dáng vẻ truyền thống</h3>
+                    <span class="text-xs text-[#003828] font-bold uppercase tracking-wider bg-[#003828]/10 px-3 py-1 rounded-full" data-i18n="story4Tag">Cố đô hoài niệm</span>
+                    <h3 class="text-xl font-bold text-[#003828] font-serif pt-1" data-i18n="story4Title">Dáng vẻ truyền thống</h3>
                     <p class="text-xs text-black/80 leading-relaxed" data-i18n="story4Desc">“Khoác lên mình tà áo dài truyền thống, bước qua khung cổng đậm chất Cố đô để cảm nhận trọn vẹn hồn thơ xứ Huế.”</p>
                 </div>
             </div>
@@ -1025,25 +684,25 @@ header nav button:active,
     <section id="partners" class="py-16 px-4 container mx-auto max-w-5xl relative z-10">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-4">
             <div class="space-y-2">
-                <span class="text-[#0D3322] font-bold uppercase text-xs tracking-widest bg-[#0D3322]/10 px-3 py-1 rounded-full" data-i18n="partnersBadge">B2B2C Local Ecosystem</span>
-                <h2 id="partners-title" class="text-3xl sm:text-4xl font-bold text-[#0D3322]" data-i18n="partnersTitle">Đối tác & Điểm chấp nhận Pass</h2>
+                <span class="text-[#003828] font-bold uppercase text-xs tracking-widest bg-[#003828]/10 px-3 py-1 rounded-full" data-i18n="partnersBadge">B2B2C Local Ecosystem</span>
+                <h2 id="partners-title" class="text-3xl sm:text-4xl font-bold text-[#003828]" data-i18n="partnersTitle">Đối tác & Điểm chấp nhận Pass</h2>
                 <p class="text-black font-medium text-sm" data-i18n="partnersSubtitle">Quét QR tại cơ sở đối tác để nhận dấu mốc và sử dụng ưu đãi HueLocal Pass.</p>
             </div>
-            <button onclick="openPartnerModal()" class="bg-[#0D3322] text-cream px-6 py-3 rounded-xl font-bold hover:bg-[#0D3322]/90 transition shadow-lg text-sm">
-                <i class="fa-solid fa-handshake mr-1.5 text-[#F3C68F]"></i> <span data-i18n="partnerRegisterBtn">Đăng ký trở thành đối tác</span>
+            <button onclick="openPartnerModal()" class="bg-[#003828] text-cream px-6 py-3 rounded-xl font-bold hover:bg-[#003828]/90 transition shadow-lg text-sm">
+                <i class="fa-solid fa-handshake mr-1.5 text-[#F8B038]"></i> <span data-i18n="partnerRegisterBtn">Đăng ký trở thành đối tác</span>
             </button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white/95 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-xl border border-[#0D3322]/15">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white/95 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-xl border border-[#003828]/15">
             <div class="space-y-4">
-                <div class="rounded-2xl overflow-hidden border-2 border-[#0D3322]/15 bg-cream p-3">
+                <div class="rounded-2xl overflow-hidden border-2 border-[#003828]/15 bg-cream p-3">
                     <img src="rrlmvuong.jpg" alt="Rồng Rắn Lên Mây" class="w-full h-56 object-cover rounded-xl">
                 </div>
             </div>
 
             <div class="space-y-4">
-                <span class="text-xs text-[#0D3322] font-bold uppercase tracking-widest bg-[#0D3322]/10 px-3 py-1 rounded-full" data-i18n="partnerRoleTag">Đối tác chiến lược</span>
-                <h3 class="text-2xl sm:text-3xl font-black text-[#0D3322]" data-i18n="partnerName">Rồng Rắn Lên Mây</h3>
+                <span class="text-xs text-[#003828] font-bold uppercase tracking-widest bg-[#003828]/10 px-3 py-1 rounded-full" data-i18n="partnerRoleTag">Đối tác chiến lược</span>
+                <h3 class="text-2xl sm:text-3xl font-black text-[#003828]" data-i18n="partnerName">Rồng Rắn Lên Mây</h3>
                 <p class="text-xs sm:text-sm text-black/80 leading-relaxed" data-i18n="partnerDesc">Đơn vị đồng hành kết nối các hoạt động trải nghiệm văn hóa, tour làng nghề và giao lưu bản địa tại Huế. Du khách có HueLocal Pass được ưu tiên giữ chỗ và nhận quà lưu niệm bản địa.</p>
             </div>
         </div>
@@ -1052,82 +711,82 @@ header nav button:active,
     <!-- 7b. GÓI HUELOCAL PASS -->
     <section id="plans" class="py-16 px-4 container mx-auto max-w-6xl relative z-10">
         <div class="text-center space-y-3 mb-10">
-            <span class="text-xs font-extrabold uppercase tracking-widest bg-[#0D3322] text-[#F3C68F] px-3 py-1 rounded-full" data-i18n="plansBadge">Chọn gói HueLocal Pass</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#0D3322]" data-i18n="plansTitle">Chọn gói phù hợp với hành trình của bạn</h2>
+            <span class="text-xs font-extrabold uppercase tracking-widest bg-[#003828] text-[#F8B038] px-3 py-1 rounded-full" data-i18n="plansBadge">Chọn gói HueLocal Pass</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#003828]" data-i18n="plansTitle">Chọn gói phù hợp với hành trình của bạn</h2>
             <p class="text-black/80 font-medium text-sm max-w-2xl mx-auto" data-i18n="plansSubtitle">Bắt đầu miễn phí, nâng cấp khi bạn muốn khám phá Huế sâu hơn.</p>
-            <div class="inline-flex items-center gap-1 bg-white/90 border border-[#0D3322]/15 rounded-full p-1.5 shadow">
+            <div class="inline-flex items-center gap-1 bg-white/90 border border-[#003828]/15 rounded-full p-1.5 shadow">
                 <button id="bill-monthly" type="button" onclick="setBilling('monthly')" class="px-5 py-1.5 rounded-full text-sm font-bold transition" data-i18n="billMonthly">Hàng tháng</button>
-                <button id="bill-yearly" type="button" onclick="setBilling('yearly')" class="px-5 py-1.5 rounded-full text-sm font-bold transition inline-flex items-center gap-2"><span data-i18n="billYearly">Hàng năm</span><span class="text-[10px] bg-[#F3C68F] text-[#0D3322] rounded-full px-2 py-0.5 font-extrabold" data-i18n="billSave">Tiết kiệm ~2 tháng</span></button>
+                <button id="bill-yearly" type="button" onclick="setBilling('yearly')" class="px-5 py-1.5 rounded-full text-sm font-bold transition inline-flex items-center gap-2"><span data-i18n="billYearly">Hàng năm</span><span class="text-[10px] bg-[#F8B038] text-[#003828] rounded-full px-2 py-0.5 font-extrabold" data-i18n="billSave">Tiết kiệm ~2 tháng</span></button>
             </div>
         </div>
         <div id="plans-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch pt-3"></div>
-        <p id="plans-msg" class="text-center text-sm font-bold text-[#0D3322] mt-6 min-h-[1.25rem]"></p>
+        <p id="plans-msg" class="text-center text-sm font-bold text-[#003828] mt-6 min-h-[1.25rem]"></p>
         <p class="text-center text-xs text-black/60 mt-1" data-i18n="plansNote">Giá minh họa cho bản thử nghiệm. Thanh toán sẽ được tích hợp khi ra mắt chính thức.</p>
     </section>
 
     <!-- 8. ĐẶT TRẢI NGHIỆM -->
     <section id="contact" class="py-16 px-4 container mx-auto max-w-3xl relative z-10">
-        <div class="bg-white/95 backdrop-blur-md rounded-3xl p-8 sm:p-10 shadow-2xl border border-[#0D3322]/15">
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl p-8 sm:p-10 shadow-2xl border border-[#003828]/15">
             <div class="text-center mb-8 space-y-2">
-                <span class="text-[#0D3322] font-bold uppercase text-xs tracking-widest bg-[#0D3322]/10 px-3 py-1 rounded-full" data-i18n="contactBadge">Đặt trải nghiệm & Kết nối đối tác</span>
-                <h2 id="contact-title" class="font-serif text-3xl font-bold text-[#0D3322]" data-i18n="contactTitle">Đặt trải nghiệm bản địa</h2>
+                <span class="text-[#003828] font-bold uppercase text-xs tracking-widest bg-[#003828]/10 px-3 py-1 rounded-full" data-i18n="contactBadge">Đặt trải nghiệm & Kết nối đối tác</span>
+                <h2 id="contact-title" class="font-serif text-3xl font-bold text-[#003828]" data-i18n="contactTitle">Đặt trải nghiệm bản địa</h2>
                 <p class="text-black font-medium text-sm" data-i18n="contactSubtitle">Điền thông tin để HueLocal kết nối bạn với trải nghiệm làng nghề, áo dài hoặc tour địa phương phù hợp.</p>
             </div>
 
             <form onsubmit="handleContactSubmit(event)" class="space-y-5">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
-                        <label class="block text-xs font-bold text-[#0D3322] uppercase mb-2" data-i18n="contactNameLabel">Họ và tên</label>
-                        <input type="text" id="contactName" required class="w-full bg-cream border border-[#0D3322]/20 rounded-xl px-4 py-3 text-sm text-black focus:outline-none focus:border-[#0D3322] transition">
+                        <label class="block text-xs font-bold text-[#003828] uppercase mb-2" data-i18n="contactNameLabel">Họ và tên</label>
+                        <input type="text" id="contactName" required class="w-full bg-cream border border-[#003828]/20 rounded-xl px-4 py-3 text-sm text-black focus:outline-none focus:border-[#003828] transition">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-[#0D3322] uppercase mb-2" data-i18n="contactEmailLabel">Email / WhatsApp / Số điện thoại</label>
-                        <input type="text" id="contactEmail" required class="w-full bg-cream border border-[#0D3322]/20 rounded-xl px-4 py-3 text-sm text-black focus:outline-none focus:border-[#0D3322] transition">
+                        <label class="block text-xs font-bold text-[#003828] uppercase mb-2" data-i18n="contactEmailLabel">Email / WhatsApp / Số điện thoại</label>
+                        <input type="text" id="contactEmail" required class="w-full bg-cream border border-[#003828]/20 rounded-xl px-4 py-3 text-sm text-black focus:outline-none focus:border-[#003828] transition">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
-                        <label class="block text-xs font-bold text-[#0D3322] uppercase mb-2" data-i18n="contactDateLabel">Ngày mong muốn đi</label>
-                        <input type="date" id="contactDate" required class="w-full bg-cream border border-[#0D3322]/20 rounded-xl px-4 py-3 text-sm text-black focus:outline-none focus:border-[#0D3322] transition">
+                        <label class="block text-xs font-bold text-[#003828] uppercase mb-2" data-i18n="contactDateLabel">Ngày mong muốn đi</label>
+                        <input type="date" id="contactDate" required class="w-full bg-cream border border-[#003828]/20 rounded-xl px-4 py-3 text-sm text-black focus:outline-none focus:border-[#003828] transition">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-[#0D3322] uppercase mb-2" data-i18n="contactGuestsLabel">Số lượng khách</label>
-                        <input type="number" id="contactGuests" min="1" value="2" required class="w-full bg-cream border border-[#0D3322]/20 rounded-xl px-4 py-3 text-sm text-black focus:outline-none focus:border-[#0D3322] transition">
+                        <label class="block text-xs font-bold text-[#003828] uppercase mb-2" data-i18n="contactGuestsLabel">Số lượng khách</label>
+                        <input type="number" id="contactGuests" min="1" value="2" required class="w-full bg-cream border border-[#003828]/20 rounded-xl px-4 py-3 text-sm text-black focus:outline-none focus:border-[#003828] transition">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-[#0D3322] uppercase mb-2" data-i18n="contactMsgLabel">Trải nghiệm quan tâm / Mã ưu đãi HueLocal Pass</label>
-                    <textarea id="contactMsg" rows="3" data-i18n-placeholder="contactMsgPlaceholder" class="w-full bg-cream border border-[#0D3322]/20 rounded-xl px-4 py-3 text-sm text-black focus:outline-none focus:border-[#0D3322] transition" placeholder="Ví dụ: Tour Du lịch xanh đạp xe làng nghề, làm hoa giấy Thanh Tiên, thuê áo dài Cổ Lầu..."></textarea>
+                    <label class="block text-xs font-bold text-[#003828] uppercase mb-2" data-i18n="contactMsgLabel">Trải nghiệm quan tâm / Mã ưu đãi HueLocal Pass</label>
+                    <textarea id="contactMsg" rows="3" data-i18n-placeholder="contactMsgPlaceholder" class="w-full bg-cream border border-[#003828]/20 rounded-xl px-4 py-3 text-sm text-black focus:outline-none focus:border-[#003828] transition" placeholder="Ví dụ: Tour Du lịch xanh đạp xe làng nghề, làm hoa giấy Thanh Tiên, thuê áo dài Cổ Lầu..."></textarea>
                 </div>
 
                 <div class="flex items-start gap-2 text-xs text-black/80">
-                    <input type="checkbox" id="privacyConsent" required class="mt-0.5 accent-[#0D3322]">
+                    <input type="checkbox" id="privacyConsent" required class="mt-0.5 accent-[#003828]">
                     <label for="privacyConsent" data-i18n="contactConsent">Tôi đồng ý để HueLocal sử dụng thông tin liên hệ này nhằm sắp xếp và xác nhận dịch vụ trải nghiệm theo Chính sách bảo vệ dữ liệu cá nhân.</label>
                 </div>
 
-                <button type="submit" class="w-full bg-[#0D3322] text-cream py-4 rounded-xl font-bold hover:bg-[#0D3322]/95 transition shadow-xl" data-i18n="contactSubmitBtn">Gửi yêu cầu đặt trải nghiệm</button>
+                <button type="submit" class="w-full bg-[#003828] text-cream py-4 rounded-xl font-bold hover:bg-[#003828]/95 transition shadow-xl" data-i18n="contactSubmitBtn">Gửi yêu cầu đặt trải nghiệm</button>
             </form>
         </div>
     </section>
 
     <!-- 9. ABOUT US -->
-    <section id="about-us" class="py-20 px-4 bg-white/80 backdrop-blur-md border-t border-[#0D3322]/10 relative z-10">
+    <section id="about-us" class="py-20 px-4 bg-white/80 backdrop-blur-md border-t border-[#003828]/10 relative z-10">
         <div class="container mx-auto space-y-16">
             <div class="max-w-4xl mx-auto space-y-8">
                 <div class="text-center max-w-2xl mx-auto space-y-3">
-                    <span class="text-[#0D3322] font-bold uppercase text-xs tracking-widest bg-[#0D3322]/10 px-3 py-1 rounded-full" data-i18n="aboutBadge">Về chúng tôi • About Us</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#0D3322]" data-i18n="aboutTitle">Câu chuyện & Sứ mệnh của HueLocal</h2>
+                    <span class="text-[#003828] font-bold uppercase text-xs tracking-widest bg-[#003828]/10 px-3 py-1 rounded-full" data-i18n="aboutBadge">Về chúng tôi • About Us</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#003828]" data-i18n="aboutTitle">Câu chuyện & Sứ mệnh của HueLocal</h2>
                     <p class="text-black font-medium text-sm" data-i18n="aboutSubtitle">Từ tình yêu mảnh đất Cố đô đến khát vọng số hóa trải nghiệm du lịch bản địa chân thực.</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="bg-cream/95 rounded-3xl p-7 border border-[#0D3322]/15 shadow-lg space-y-4">
-                        <div class="w-11 h-11 rounded-2xl bg-[#0D3322] text-[#F3C68F] flex items-center justify-center text-lg shadow">
+                    <div class="bg-cream/95 rounded-3xl p-7 border border-[#003828]/15 shadow-lg space-y-4">
+                        <div class="w-11 h-11 rounded-2xl bg-[#003828] text-[#F8B038] flex items-center justify-center text-lg shadow">
                             <i class="fa-solid fa-compass"></i>
                         </div>
-                        <h3 class="font-serif text-xl font-bold text-[#0D3322]" data-i18n="aboutMeaningTitle">Ý nghĩa tên gọi “HueLocal”</h3>
+                        <h3 class="font-serif text-xl font-bold text-[#003828]" data-i18n="aboutMeaningTitle">Ý nghĩa tên gọi “HueLocal”</h3>
                         <p class="text-xs sm:text-sm text-black/85 leading-relaxed" data-i18n="aboutMeaningP1">
                             “Hue” đại diện cho Cố đô Huế trầm mặc, giàu chiều sâu di sản, nghệ thuật cung đình và nét thơ bên dòng sông Hương. “Local” là nhịp sống đời thường của người Huế — từ đôi tay nghệ nhân làng nghề, quán cà phê góc phố đến những lời chào mộc mạc “chi mô răng rứa”.
                         </p>
@@ -1136,22 +795,22 @@ header nav button:active,
                         </p>
                     </div>
 
-                    <div class="bg-[#0D3322] text-cream rounded-3xl p-7 border border-[#F3C68F]/30 shadow-lg space-y-4">
-                        <div class="w-11 h-11 rounded-2xl bg-[#F3C68F] text-[#0D3322] flex items-center justify-center text-lg shadow">
+                    <div class="bg-[#003828] text-cream rounded-3xl p-7 border border-[#F8B038]/30 shadow-lg space-y-4">
+                        <div class="w-11 h-11 rounded-2xl bg-[#F8B038] text-[#003828] flex items-center justify-center text-lg shadow">
                             <i class="fa-solid fa-seedling"></i>
                         </div>
                         <h3 class="font-serif text-xl font-bold text-white" data-i18n="aboutPurposeTitle">Mục đích thành lập HueLocal</h3>
                         <ul class="space-y-3 text-xs sm:text-sm text-cream/90 leading-relaxed">
                             <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-[#F3C68F] mt-1 shrink-0"></i>
+                                <i class="fa-solid fa-circle-check text-[#F8B038] mt-1 shrink-0"></i>
                                 <span data-i18n="aboutPurpose1">Số hóa hành trình khám phá: Biến mỗi điểm đến di tích, làng nghề và không gian văn hóa thành một trạm tương tác sinh động qua Hộ chiếu số & QR Quest.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-[#F3C68F] mt-1 shrink-0"></i>
+                                <i class="fa-solid fa-circle-check text-[#F8B038] mt-1 shrink-0"></i>
                                 <span data-i18n="aboutPurpose2">Kết nối du khách với giá trị bản địa: Đưa du khách đến gần hơn với nghệ nhân, ẩm thực truyền thống và những góc nhìn chân thật của người trẻ Huế.</span>
                             </li>
                             <li class="lime-highlight-box flex items-start gap-3">
-    <span class="w-5 h-5 rounded-full bg-[#F3C68F] text-[#0D3322] flex items-center justify-center text-xs shrink-0 mt-0.5">
+    <span class="w-5 h-5 rounded-full bg-[#F8B038] text-[#003828] flex items-center justify-center text-xs shrink-0 mt-0.5">
         <i class="fa-solid fa-check"></i>
     </span>
     <span id="aboutPurpose3" data-i18n-html="aboutPurpose3" data-i18n="aboutPurpose3" class="text-sm text-cream/95 leading-relaxed">
@@ -1166,50 +825,30 @@ header nav button:active,
             <!-- Đội ngũ sáng lập -->
             <div id="team">
                 <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
-                    <span id="team-badge" class="text-[#0D3322] font-bold uppercase text-xs tracking-widest bg-[#0D3322]/10 px-3 py-1 rounded-full" data-i18n="teamBadge">Đội ngũ sáng lập</span>
-                    <h2 id="team-title" class="font-serif text-3xl sm:text-4xl font-bold text-[#0D3322]" data-i18n="teamTitle">Thành viên HueLocal</h2>
+                    <span id="team-badge" class="text-[#003828] font-bold uppercase text-xs tracking-widest bg-[#003828]/10 px-3 py-1 rounded-full" data-i18n="teamBadge">Đội ngũ sáng lập</span>
+                    <h2 id="team-title" class="font-serif text-3xl sm:text-4xl font-bold text-[#003828]" data-i18n="teamTitle">Thành viên HueLocal</h2>
                     <p id="team-subtitle" class="text-black font-medium text-sm" data-i18n="teamSubtitle">Những bạn trẻ đam mê công nghệ và khát vọng quảng bá văn hóa Cố đô.</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                    <div class="bg-cream/90 rounded-3xl p-8 border border-[#0D3322]/15 flex flex-col sm:flex-row items-center gap-6 shadow-lg group hover:border-[#0D3322] transition">
-                        <div class="w-32 h-32 rounded-2xl bg-cover bg-center shrink-0 shadow-md border-2 border-[#0D3322] relative overflow-hidden" style="background-image: url('avtbao.jpg');">
+                    <div class="bg-cream/90 rounded-3xl p-8 border border-[#003828]/15 flex flex-col sm:flex-row items-center gap-6 shadow-lg group hover:border-[#003828] transition">
+                        <div class="w-32 h-32 rounded-2xl bg-cover bg-center shrink-0 shadow-md border-2 border-[#003828] relative overflow-hidden" style="background-image: url('avtbao.jpg');">
                             <span class="absolute bottom-1 right-1 bg-black/70 text-white text-[9px] px-1.5 py-0.5 rounded"></span>
                         </div>
                         <div class="text-center sm:text-left space-y-2">
-                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member1Role">Founder</span>
-                            <h3 class="text-xl font-bold text-[#0D3322]">Nguyễn Phan Hoài Bảo</h3>
+                            <span class="text-xs text-[#003828] font-bold uppercase tracking-wider" data-i18n="member1Role">Founder</span>
+                            <h3 class="text-xl font-bold text-[#003828]">Nguyễn Phan Hoài Bảo</h3>
                             <p id="member-desc-1" class="text-xs text-black leading-relaxed" data-i18n="member1Desc">Định hướng chiến lược, điều phối hoạt động chung và dẫn dắt đội ngũ phát triển dự án HueLocal.</p>
                         </div>
                     </div>
-                    <div class="bg-cream/90 rounded-3xl p-8 border border-[#0D3322]/15 flex flex-col sm:flex-row items-center gap-6 shadow-lg group hover:border-[#0D3322] transition">
-                        <div class="w-32 h-32 rounded-2xl bg-cover bg-center shrink-0 shadow-md border-2 border-[#0D3322] relative overflow-hidden" style="background-image: url('avthieu.jpg');">
+                    <div class="bg-cream/90 rounded-3xl p-8 border border-[#003828]/15 flex flex-col sm:flex-row items-center gap-6 shadow-lg group hover:border-[#003828] transition">
+                        <div class="w-32 h-32 rounded-2xl bg-cover bg-center shrink-0 shadow-md border-2 border-[#003828] relative overflow-hidden" style="background-image: url('avthieu.jpg');">
                             <span class="absolute bottom-1 right-1 bg-black/70 text-white text-[9px] px-1.5 py-0.5 rounded"></span>
                         </div>
                         <div class="text-center sm:text-left space-y-2">
-                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member2Role">Co-Founder</span>
-                            <h3 class="text-xl font-bold text-[#0D3322]">Phạm Gia Hiếu</h3>
+                            <span class="text-xs text-[#003828] font-bold uppercase tracking-wider" data-i18n="member2Role">Co-Founder</span>
+                            <h3 class="text-xl font-bold text-[#003828]">Phạm Gia Hiếu</h3>
                             <p id="member-desc-2" class="text-xs text-black leading-relaxed" data-i18n="member2Desc">Thiết kế giao diện, hình ảnh thương hiệu và định hình phong cách thẩm mỹ mang đậm dấu ấn Cố đô.</p>
-                        </div>
-                    </div>
-                    <div class="bg-cream/90 rounded-3xl p-8 border border-[#0D3322]/15 flex flex-col sm:flex-row items-center gap-6 shadow-lg group hover:border-[#0D3322] transition">
-                        <div class="w-32 h-32 rounded-2xl bg-cover bg-center shrink-0 shadow-md border-2 border-[#0D3322] relative overflow-hidden" style="background-image: url('avthungho.jpg');">
-                            <span class="absolute bottom-1 right-1 bg-black/70 text-white text-[9px] px-1.5 py-0.5 rounded"></span>
-                        </div>
-                        <div class="text-center sm:text-left space-y-2">
-                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member3Role">Co-Founder</span>
-                            <h3 class="text-xl font-bold text-[#0D3322]">Hồ Hùng</h3>
-                            <p id="member-desc-3" class="text-xs text-black leading-relaxed" data-i18n="member3Desc">Quản lý vận hành, kế hoạch triển khai và kết nối các đối tác dịch vụ trong hệ sinh thái.</p>
-                        </div>
-                    </div>
-                    <div class="bg-cream/90 rounded-3xl p-8 border border-[#0D3322]/15 flex flex-col sm:flex-row items-center gap-6 shadow-lg group hover:border-[#0D3322] transition">
-                        <div class="w-32 h-32 rounded-2xl bg-cover bg-center shrink-0 shadow-md border-2 border-[#0D3322] relative overflow-hidden" style="background-image: url('avtminhdat.jpg');">
-                            <span class="absolute bottom-1 right-1 bg-black/70 text-white text-[9px] px-1.5 py-0.5 rounded"></span>
-                        </div>
-                        <div class="text-center sm:text-left space-y-2">
-                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider" data-i18n="member4Role">Co-Founder</span>
-                            <h3 class="text-xl font-bold text-[#0D3322]">Ngô Hoàng Minh Đạt</h3>
-                            <p id="member-desc-4" class="text-xs text-black leading-relaxed" data-i18n="member4Desc">Dẫn dắt chiến lược truyền thông, kỹ thuật hệ thống web, lập trình CMS và tích hợp dữ liệu.</p>
                         </div>
                     </div>
                 </div>
@@ -1220,15 +859,15 @@ header nav button:active,
     <!-- Ảnh căn giữa sau phần giới thiệu thành viên (Giữ nguyên không gắn Nguồn: Internet) -->
     <section class="py-12 px-4 flex justify-center items-center relative z-10">
         <div class="w-full max-w-3xl flex justify-center">
-            <img src="anhemhuelocal.jpg" alt="HueLocal Centered Image" class="w-full h-auto object-cover rounded-3xl shadow-2xl border border-[#0D3322]/20">
+            <img src="anhemhuelocal.jpg" alt="HueLocal Centered Image" class="w-full h-auto object-cover rounded-3xl shadow-2xl border border-[#003828]/20">
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-[#0D3322] text-cream/90 border-t border-white/10 py-14 px-4 relative z-10">
+    <footer class="bg-[#003828] text-cream/90 border-t border-white/10 py-14 px-4 relative z-10">
         <div class="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
             <div class="space-y-4">
-                <h3 class="text-2xl font-black text-white tracking-wider">HUE<span class="text-[#F3C68F]">LOCAL</span> PASS</h3>
+                <h3 class="text-2xl font-black text-white tracking-wider">HUE<span class="text-[#F8B038]">LOCAL</span> PASS</h3>
                 <p class="text-xs leading-relaxed text-cream/80" data-i18n="footerDesc">Explore Hue. Collect Experiences. Live Local. Nền tảng hộ chiếu số kết nối và khám phá văn hóa bản địa Huế.</p>
 
                 <div class="flex items-center gap-3 pt-1">
@@ -1263,7 +902,7 @@ header nav button:active,
                 <h4 class="font-bold text-white text-sm mb-4" data-i18n="footerCol3Title">Đội ngũ & Quản trị</h4>
                 <p class="text-xs text-cream/75 mb-3" data-i18n="footerAdvisor">Nhóm phát triển: Nguyễn Phan Hoài Bảo, Phạm Gia Hiếu, Ngô Hoàng Minh Đạt,Hùng Hồ (Cố vấn: Dương Thị Hồng Phúc).</p>
                 <div class="pt-3 border-t border-white/10">
-                    <button onclick="openAdminLogin()" class="text-xs text-cream hover:text-white underline font-bold inline-flex items-center gap-1.5"><i class="fa-solid fa-lock text-[#F3C68F]"></i> <span data-i18n="footerCmsBtn">Quản trị viên (CMS Portal)</span></button>
+                    <button onclick="openAdminLogin()" class="text-xs text-cream hover:text-white underline font-bold inline-flex items-center gap-1.5"><i class="fa-solid fa-lock text-[#F8B038]"></i> <span data-i18n="footerCmsBtn">Quản trị viên (CMS Portal)</span></button>
                 </div>
             </div>
         </div>
@@ -1278,23 +917,23 @@ header nav button:active,
         <div class="bg-white rounded-3xl max-w-lg w-full p-7 text-black relative shadow-2xl space-y-4">
             <button onclick="closeModal('placeModal')" class="absolute top-5 right-5 text-black/40 hover:text-black text-xl"><i class="fa-solid fa-xmark"></i></button>
             <div class="flex items-center gap-2">
-                <span id="placeCategoryBadge" class="text-[11px] font-extrabold uppercase bg-[#0D3322]/10 text-[#0D3322] px-3 py-1 rounded-full">Heritage</span>
-                <span id="placePointsBadge" class="text-[11px] font-extrabold bg-[#F3C68F] text-[#0D3322] px-3 py-1 rounded-full">+30 HuePoints</span>
+                <span id="placeCategoryBadge" class="text-[11px] font-extrabold uppercase bg-[#003828]/10 text-[#003828] px-3 py-1 rounded-full">Heritage</span>
+                <span id="placePointsBadge" class="text-[11px] font-extrabold bg-[#F8B038] text-[#003828] px-3 py-1 rounded-full">+30 HuePoints</span>
             </div>
-            <h3 id="placeTitle" class="font-serif text-2xl font-bold text-[#0D3322]"></h3>
-            <p id="placeAddress" class="text-xs text-[#0D3322] font-bold flex items-center"><i class="fa-solid fa-location-dot mr-2"></i> <span></span></p>
+            <h3 id="placeTitle" class="font-serif text-2xl font-bold text-[#003828]"></h3>
+            <p id="placeAddress" class="text-xs text-[#003828] font-bold flex items-center"><i class="fa-solid fa-location-dot mr-2"></i> <span></span></p>
             <p id="placeDesc" class="text-sm text-black leading-relaxed"></p>
 
-            <div class="bg-cream p-4 rounded-2xl border border-[#0D3322]/20 space-y-3">
+            <div class="bg-cream p-4 rounded-2xl border border-[#003828]/20 space-y-3">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-black uppercase text-[#0D3322]"><i class="fa-solid fa-qrcode mr-1.5"></i> <span data-i18n="modalQrTitle">Nhiệm vụ QR tại điểm</span></span>
-                    <span id="placeQrCodeText" class="text-[11px] font-mono bg-white px-2 py-0.5 rounded border border-[#0D3322]/20">HL-QR-01</span>
+                    <span class="text-xs font-black uppercase text-[#003828]"><i class="fa-solid fa-qrcode mr-1.5"></i> <span data-i18n="modalQrTitle">Nhiệm vụ QR tại điểm</span></span>
+                    <span id="placeQrCodeText" class="text-[11px] font-mono bg-white px-2 py-0.5 rounded border border-[#003828]/20">HL-QR-01</span>
                 </div>
                 <div id="placeInviteBox" class="space-y-2.5">
-                    <p id="placeInviteText" class="text-xs font-semibold text-[#0D3322] leading-relaxed" data-i18n="modalPlaceInvite">
+                    <p id="placeInviteText" class="text-xs font-semibold text-[#003828] leading-relaxed" data-i18n="modalPlaceInvite">
                         Mời bạn trải nghiệm địa điểm và quét mã QR tại địa điểm để tham gia. Sau khi tới địa điểm đó quét mã QR thì sẽ hiện lên câu hỏi, trả lời đúng sẽ được tích điểm.
                     </p>
-                    <button type="button" onclick="goToQrScanner()" class="w-full bg-[#0D3322] text-[#F3C68F] py-3 rounded-xl text-xs font-extrabold hover:opacity-95 transition shadow flex items-center justify-center gap-2">
+                    <button type="button" onclick="goToQrScanner()" class="w-full bg-[#003828] text-[#F8B038] py-3 rounded-xl text-xs font-extrabold hover:opacity-95 transition shadow flex items-center justify-center gap-2">
                         <i class="fa-solid fa-camera"></i> <span data-i18n="modalOpenCamBtn">Mở camera quét mã QR tại địa điểm</span>
                     </button>
                 </div>
@@ -1304,8 +943,8 @@ header nav button:active,
             </div>
 
             <div class="flex items-center justify-between pt-2">
-                <a href="#contact" onclick="prefillBookingFromPlace()" class="text-xs font-bold text-[#0D3322] underline" data-i18n="modalPlaceBookLink">Đặt trải nghiệm tại điểm này →</a>
-                <button onclick="closeModal('placeModal')" class="bg-[#0D3322] text-cream px-5 py-2.5 rounded-xl text-xs font-bold" data-i18n="modalCloseBtn">Đóng</button>
+                <a href="#contact" onclick="prefillBookingFromPlace()" class="text-xs font-bold text-[#003828] underline" data-i18n="modalPlaceBookLink">Đặt trải nghiệm tại điểm này →</a>
+                <button onclick="closeModal('placeModal')" class="bg-[#003828] text-cream px-5 py-2.5 rounded-xl text-xs font-bold" data-i18n="modalCloseBtn">Đóng</button>
             </div>
         </div>
     </div>
@@ -1314,13 +953,13 @@ header nav button:active,
         <div class="bg-white rounded-3xl max-w-md w-full p-7 text-black relative shadow-2xl space-y-5">
             <button onclick="closeModal('qrScannerModal')" class="absolute top-5 right-5 text-black/40 hover:text-black text-xl"><i class="fa-solid fa-xmark"></i></button>
             <div>
-                <span class="text-[11px] font-extrabold uppercase bg-[#0D3322]/10 text-[#0D3322] px-3 py-1 rounded-full">QR Checkpoint</span>
-                <h3 class="font-serif text-2xl font-bold text-[#0D3322] mt-2" data-i18n="modalQrTitle">Quét mã QR tại địa điểm</h3>
+                <span class="text-[11px] font-extrabold uppercase bg-[#003828]/10 text-[#003828] px-3 py-1 rounded-full">QR Checkpoint</span>
+                <h3 class="font-serif text-2xl font-bold text-[#003828] mt-2" data-i18n="modalQrTitle">Quét mã QR tại địa điểm</h3>
                 <p class="text-xs text-black/75 mt-1" data-i18n="modalQrDesc">Mời bạn trải nghiệm địa điểm và quét mã QR tại địa điểm để tham gia. Sau khi quét mã QR tại điểm, câu hỏi thử thách sẽ hiện lên để bạn trả lời và tích điểm.</p>
             </div>
             <div class="space-y-3">
-                <button type="button" onclick="goToQrScanner()" class="w-full bg-[#0D3322] text-cream py-3.5 rounded-xl text-xs font-bold hover:bg-[#0D3322]/90 transition shadow">
-                    <i class="fa-solid fa-camera mr-1.5 text-[#F3C68F]"></i> <span data-i18n="modalOpenCamBtn">Mở camera quét mã QR</span>
+                <button type="button" onclick="goToQrScanner()" class="w-full bg-[#003828] text-cream py-3.5 rounded-xl text-xs font-bold hover:bg-[#003828]/90 transition shadow">
+                    <i class="fa-solid fa-camera mr-1.5 text-[#F8B038]"></i> <span data-i18n="modalOpenCamBtn">Mở camera quét mã QR</span>
                 </button>
             </div>
         </div>
@@ -1329,17 +968,17 @@ header nav button:active,
     <div id="passportSetupModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-7 text-black relative shadow-2xl space-y-4">
             <button onclick="closeModal('passportSetupModal')" class="absolute top-5 right-5 text-black/40 hover:text-black text-xl"><i class="fa-solid fa-xmark"></i></button>
-            <h3 class="font-serif text-xl font-bold text-[#0D3322]" data-i18n="setupTitle">Cá nhân hóa Hộ chiếu số</h3>
+            <h3 class="font-serif text-xl font-bold text-[#003828]" data-i18n="setupTitle">Cá nhân hóa Hộ chiếu số</h3>
             <form onsubmit="savePassportProfile(event)" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-[#0D3322] uppercase mb-1" data-i18n="setupNameLabel">Tên hiển thị trên hộ chiếu</label>
-                    <input type="text" id="inputHolderName" required class="w-full bg-cream border border-[#0D3322]/20 rounded-xl px-4 py-3 text-sm">
+                    <label class="block text-xs font-bold text-[#003828] uppercase mb-1" data-i18n="setupNameLabel">Tên hiển thị trên hộ chiếu</label>
+                    <input type="text" id="inputHolderName" required class="w-full bg-cream border border-[#003828]/20 rounded-xl px-4 py-3 text-sm">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-[#0D3322] uppercase mb-1" data-i18n="setupOriginLabel">Quốc tịch / Thành phố (tùy chọn)</label>
-                    <input type="text" id="inputHolderOrigin" class="w-full bg-cream border border-[#0D3322]/20 rounded-xl px-4 py-3 text-sm">
+                    <label class="block text-xs font-bold text-[#003828] uppercase mb-1" data-i18n="setupOriginLabel">Quốc tịch / Thành phố (tùy chọn)</label>
+                    <input type="text" id="inputHolderOrigin" class="w-full bg-cream border border-[#003828]/20 rounded-xl px-4 py-3 text-sm">
                 </div>
-                <button type="submit" class="w-full bg-[#0D3322] text-cream py-3 rounded-xl text-xs font-bold" data-i18n="setupSaveBtn">Lưu vào Hộ chiếu số</button>
+                <button type="submit" class="w-full bg-[#003828] text-cream py-3 rounded-xl text-xs font-bold" data-i18n="setupSaveBtn">Lưu vào Hộ chiếu số</button>
             </form>
         </div>
     </div>
@@ -1347,16 +986,16 @@ header nav button:active,
     <div id="partnerModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-7 text-black relative shadow-2xl space-y-4">
             <button onclick="closeModal('partnerModal')" class="absolute top-5 right-5 text-black/40 hover:text-black text-xl"><i class="fa-solid fa-xmark"></i></button>
-            <h3 class="font-serif text-2xl font-bold text-[#0D3322]" data-i18n="partnerModalTitle">Đăng ký Đối tác HueLocal Pass</h3>
+            <h3 class="font-serif text-2xl font-bold text-[#003828]" data-i18n="partnerModalTitle">Đăng ký Đối tác HueLocal Pass</h3>
             <p class="text-xs text-black/75" data-i18n="partnerModalDesc">Dành cho khách sạn, homestay, nhà hàng, làng nghề và đơn vị tổ chức trải nghiệm tại Huế.</p>
             <form onsubmit="handlePartnerSubmit(event)" class="space-y-3 text-xs">
                 <div>
-                    <label class="block font-bold text-[#0D3322] uppercase mb-1" data-i18n="partnerBizLabel">Tên cơ sở / Doanh nghiệp</label>
-                    <input type="text" id="partnerBizName" required class="w-full bg-cream border border-[#0D3322]/20 rounded-xl px-3.5 py-2.5">
+                    <label class="block font-bold text-[#003828] uppercase mb-1" data-i18n="partnerBizLabel">Tên cơ sở / Doanh nghiệp</label>
+                    <input type="text" id="partnerBizName" required class="w-full bg-cream border border-[#003828]/20 rounded-xl px-3.5 py-2.5">
                 </div>
                 <div>
-                    <label class="block font-bold text-[#0D3322] uppercase mb-1" data-i18n="partnerTypeLabel">Loại hình</label>
-                    <select id="partnerType" class="w-full bg-cream border border-[#0D3322]/20 rounded-xl px-3.5 py-2.5 font-semibold">
+                    <label class="block font-bold text-[#003828] uppercase mb-1" data-i18n="partnerTypeLabel">Loại hình</label>
+                    <select id="partnerType" class="w-full bg-cream border border-[#003828]/20 rounded-xl px-3.5 py-2.5 font-semibold">
                         <option data-i18n="partnerOpt1">Khách sạn / Homestay</option>
                         <option data-i18n="partnerOpt2">Nhà hàng / Quán cà phê</option>
                         <option data-i18n="partnerOpt3">Làng nghề / Workshop thủ công</option>
@@ -1364,10 +1003,10 @@ header nav button:active,
                     </select>
                 </div>
                 <div>
-                    <label class="block font-bold text-[#0D3322] uppercase mb-1" data-i18n="partnerContactLabel">Người liên hệ & SĐT / Email</label>
-                    <input type="text" id="partnerContact" required class="w-full bg-cream border border-[#0D3322]/20 rounded-xl px-3.5 py-2.5">
+                    <label class="block font-bold text-[#003828] uppercase mb-1" data-i18n="partnerContactLabel">Người liên hệ & SĐT / Email</label>
+                    <input type="text" id="partnerContact" required class="w-full bg-cream border border-[#003828]/20 rounded-xl px-3.5 py-2.5">
                 </div>
-                <button type="submit" class="w-full bg-[#0D3322] text-cream py-3.5 rounded-xl font-bold mt-2" data-i18n="partnerSubmitBtn">Gửi đề xuất hợp tác</button>
+                <button type="submit" class="w-full bg-[#003828] text-cream py-3.5 rounded-xl font-bold mt-2" data-i18n="partnerSubmitBtn">Gửi đề xuất hợp tác</button>
             </form>
         </div>
     </div>
@@ -1375,34 +1014,34 @@ header nav button:active,
     <div id="legalModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-7 text-black relative shadow-2xl space-y-4">
             <button onclick="closeModal('legalModal')" class="absolute top-5 right-5 text-black/40 hover:text-black text-xl"><i class="fa-solid fa-xmark"></i></button>
-            <h3 id="legalModalTitle" class="font-serif text-xl font-bold text-[#0D3322]"></h3>
+            <h3 id="legalModalTitle" class="font-serif text-xl font-bold text-[#003828]"></h3>
             <div id="legalModalBody" class="text-xs text-black leading-relaxed space-y-2"></div>
-            <button onclick="closeModal('legalModal')" class="bg-[#0D3322] text-cream px-5 py-2 rounded-xl text-xs font-bold" data-i18n="legalUnderstood">Đã hiểu</button>
+            <button onclick="closeModal('legalModal')" class="bg-[#003828] text-cream px-5 py-2 rounded-xl text-xs font-bold" data-i18n="legalUnderstood">Đã hiểu</button>
         </div>
     </div>
 
     <div id="adminLoginModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-8 text-black relative shadow-2xl">
             <button onclick="closeModal('adminLoginModal')" class="absolute top-5 right-5 text-black/40 hover:text-black text-xl"><i class="fa-solid fa-xmark"></i></button>
-            <h3 class="font-serif text-2xl font-bold text-[#0D3322] mb-1" data-i18n="adminLoginTitle">CMS Admin Login</h3>
+            <h3 class="font-serif text-2xl font-bold text-[#003828] mb-1" data-i18n="adminLoginTitle">CMS Admin Login</h3>
             <p class="text-xs text-black/70 mb-6" data-i18n="adminLoginSub">HueLocal Pass CMS Control Center</p>
             <form onsubmit="handleAdminLogin(event)" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-[#0D3322] uppercase mb-1">Email Admin</label>
-                    <input type="email" id="adminEmailInput" value="admin@huelocal.vn" required class="w-full bg-cream border border-[#0D3322]/20 rounded-xl px-4 py-3 text-sm text-black focus:outline-none">
+                    <label class="block text-xs font-bold text-[#003828] uppercase mb-1">Email Admin</label>
+                    <input type="email" id="adminEmailInput" value="admin@huelocal.vn" required class="w-full bg-cream border border-[#003828]/20 rounded-xl px-4 py-3 text-sm text-black focus:outline-none">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-[#0D3322] uppercase mb-1">Password</label>
-                    <input type="password" id="adminPassInput" value="123456" required class="w-full bg-cream border border-[#0D3322]/20 rounded-xl px-4 py-3 text-sm text-black focus:outline-none">
+                    <label class="block text-xs font-bold text-[#003828] uppercase mb-1">Password</label>
+                    <input type="password" id="adminPassInput" value="123456" required class="w-full bg-cream border border-[#003828]/20 rounded-xl px-4 py-3 text-sm text-black focus:outline-none">
                 </div>
-                <button type="submit" class="w-full bg-[#0D3322] text-cream py-3.5 rounded-xl font-bold hover:bg-[#0D3322]/90 transition shadow" data-i18n="adminLoginBtn">Login CMS</button>
+                <button type="submit" class="w-full bg-[#003828] text-cream py-3.5 rounded-xl font-bold hover:bg-[#003828]/90 transition shadow" data-i18n="adminLoginBtn">Login CMS</button>
             </form>
         </div>
     </div>
 
     <div id="adminDashboardModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
         <div class="bg-cream rounded-3xl max-w-5xl w-full h-[90vh] flex flex-col text-black relative shadow-2xl overflow-hidden">
-            <div class="bg-[#0D3322] text-white p-6 flex justify-between items-center">
+            <div class="bg-[#003828] text-white p-6 flex justify-between items-center">
                 <div>
                     <h3 class="font-serif text-2xl font-bold">HueLocal Pass CMS Control Center</h3>
                     <p class="text-xs text-cream/80">Quản lý đặt trải nghiệm, đăng ký đối tác & dữ liệu hộ chiếu số</p>
@@ -1414,11 +1053,11 @@ header nav button:active,
             </div>
 
             <div class="flex-1 overflow-y-auto p-6 space-y-6">
-                <div class="bg-white p-6 rounded-3xl shadow-lg border border-[#0D3322]/15">
-                    <h4 class="font-bold text-[#0D3322] text-base mb-4">1. Yêu cầu Đặt trải nghiệm (<span id="countBookings">0</span>)</h4>
+                <div class="bg-white p-6 rounded-3xl shadow-lg border border-[#003828]/15">
+                    <h4 class="font-bold text-[#003828] text-base mb-4">1. Yêu cầu Đặt trải nghiệm (<span id="countBookings">0</span>)</h4>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-xs text-black">
-                            <thead class="bg-cream text-[#0D3322] font-bold uppercase">
+                            <thead class="bg-cream text-[#003828] font-bold uppercase">
                                 <tr>
                                     <th class="p-3">Họ tên</th>
                                     <th class="p-3">Liên hệ</th>
@@ -1434,11 +1073,11 @@ header nav button:active,
                     </div>
                 </div>
 
-                <div class="bg-white p-6 rounded-3xl shadow-lg border border-[#0D3322]/15">
-                    <h4 class="font-bold text-[#0D3322] text-base mb-4">2. Đăng ký Đối tác B2B (<span id="countPartners">0</span>)</h4>
+                <div class="bg-white p-6 rounded-3xl shadow-lg border border-[#003828]/15">
+                    <h4 class="font-bold text-[#003828] text-base mb-4">2. Đăng ký Đối tác B2B (<span id="countPartners">0</span>)</h4>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-xs text-black">
-                            <thead class="bg-cream text-[#0D3322] font-bold uppercase">
+                            <thead class="bg-cream text-[#003828] font-bold uppercase">
                                 <tr>
                                     <th class="p-3">Cơ sở</th>
                                     <th class="p-3">Loại hình</th>
@@ -1457,8 +1096,8 @@ header nav button:active,
     </div>
 
     <!-- Toast / Notice Banner (replaces native alert/confirm) -->
-    <div id="huelocal-notice" class="fixed bottom-5 right-5 z-[60] hidden max-w-sm bg-[#0D3322] text-cream border border-[#F3C68F]/50 rounded-2xl px-4 py-3 shadow-2xl text-xs font-semibold flex items-start gap-2.5">
-        <i class="fa-solid fa-circle-info text-[#F3C68F] mt-0.5 shrink-0"></i>
+    <div id="huelocal-notice" class="fixed bottom-5 right-5 z-[60] hidden max-w-sm bg-[#003828] text-cream border border-[#F8B038]/50 rounded-2xl px-4 py-3 shadow-2xl text-xs font-semibold flex items-start gap-2.5">
+        <i class="fa-solid fa-circle-info text-[#F8B038] mt-0.5 shrink-0"></i>
         <div id="huelocal-notice-text" class="leading-relaxed"></div>
     </div>
 
@@ -2059,11 +1698,11 @@ header nav button:active,
             if (!tour) return;
 
             document.querySelectorAll('.gtour-btn').forEach(btn => {
-                btn.className = 'gtour-btn bg-white text-[#0D3322] border border-[#0D3322]/20 px-3.5 py-2 rounded-xl text-xs font-bold transition';
+                btn.className = 'gtour-btn bg-white text-[#003828] border border-[#003828]/20 px-3.5 py-2 rounded-xl text-xs font-bold transition';
             });
             const activeBtn = document.getElementById('btn-gtour-' + tourKey);
             if (activeBtn) {
-                activeBtn.className = 'gtour-btn bg-[#0D3322] text-cream px-3.5 py-2 rounded-xl text-xs font-bold transition shadow';
+                activeBtn.className = 'gtour-btn bg-[#003828] text-cream px-3.5 py-2 rounded-xl text-xs font-bold transition shadow';
             }
 
             document.getElementById('gtour-name').innerText = tour.name;
@@ -2074,20 +1713,20 @@ header nav button:active,
             const viewStopLabel = tr('gtourViewStop', 'Xem trạm QR →');
             const stopsContainer = document.getElementById('gtour-stops');
             stopsContainer.innerHTML = tour.stops.map((st, idx) => `
-                <div onclick="openPlaceDetail('${st.spotId}', false)" class="bg-cream/85 hover:bg-cream p-4 rounded-2xl border border-[#0D3322]/15 hover:border-[#0D3322] cursor-pointer transition flex flex-col justify-between gap-2.5">
+                <div onclick="openPlaceDetail('${st.spotId}', false)" class="bg-cream/85 hover:bg-cream p-4 rounded-2xl border border-[#003828]/15 hover:border-[#003828] cursor-pointer transition flex flex-col justify-between gap-2.5">
                     <div class="space-y-1.5">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-[11px] font-extrabold uppercase tracking-wider bg-[#0D3322] text-[#F3C68F] px-2.5 py-0.5 rounded-full">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider bg-[#003828] text-[#F8B038] px-2.5 py-0.5 rounded-full">
                                 ${stopPrefix} ${idx + 1} • ${st.time}
                             </span>
-                            <span class="bg-[#0D3322]/10 text-[#0D3322] font-bold px-2 py-0.5 rounded-lg text-[11px]">
+                            <span class="bg-[#003828]/10 text-[#003828] font-bold px-2 py-0.5 rounded-lg text-[11px]">
                                 +${st.points} HuePoints
                             </span>
                         </div>
-                        <h5 class="font-bold text-[#0D3322] text-sm pt-0.5">${st.title}</h5>
+                        <h5 class="font-bold text-[#003828] text-sm pt-0.5">${st.title}</h5>
                         <p class="text-xs text-black/80 leading-relaxed">${st.activity}</p>
                     </div>
-                    <div class="text-[11px] font-bold text-[#0D3322] underline pt-1">${viewStopLabel}</div>
+                    <div class="text-[11px] font-bold text-[#003828] underline pt-1">${viewStopLabel}</div>
                 </div>
             `).join('');
         }
@@ -2103,8 +1742,8 @@ header nav button:active,
             chatHistory = [];
             document.getElementById('ai-chat-messages').innerHTML = `
                 <div class="flex items-start gap-2.5">
-                    <div class="w-8 h-8 rounded-full bg-[#0D3322] text-[#F3C68F] flex items-center justify-center text-xs font-black shrink-0 mt-0.5">AI</div>
-                    <div class="bg-white border border-[#0D3322]/15 rounded-2xl rounded-tl-none px-4 py-3 text-xs sm:text-sm leading-relaxed max-w-[85%] shadow-sm">
+                    <div class="w-8 h-8 rounded-full bg-[#003828] text-[#F8B038] flex items-center justify-center text-xs font-black shrink-0 mt-0.5">AI</div>
+                    <div class="bg-white border border-[#003828]/15 rounded-2xl rounded-tl-none px-4 py-3 text-xs sm:text-sm leading-relaxed max-w-[85%] shadow-sm">
                         ${tr('aiResetMsg', 'Đã làm mới cuộc trò chuyện. Bạn muốn hỏi gì về Huế hoặc HueLocal Pass tiếp nào?')}
                     </div>
                 </div>
@@ -2128,11 +1767,11 @@ header nav button:active,
 
             const html = isUser
                 ? `<div id="${id}" class="flex items-start justify-end gap-2.5">
-                    <div class="bg-[#0D3322] text-cream rounded-2xl rounded-tr-none px-4 py-3 text-xs sm:text-sm leading-relaxed max-w-[85%] shadow">${rendered}</div>
+                    <div class="bg-[#003828] text-cream rounded-2xl rounded-tr-none px-4 py-3 text-xs sm:text-sm leading-relaxed max-w-[85%] shadow">${rendered}</div>
                    </div>`
                 : `<div id="${id}" class="flex items-start gap-2.5">
-                    <div class="w-8 h-8 rounded-full bg-[#0D3322] text-[#F3C68F] flex items-center justify-center text-xs font-black shrink-0 mt-0.5">AI</div>
-                    <div class="bg-white border border-[#0D3322]/15 rounded-2xl rounded-tl-none px-4 py-3 text-xs sm:text-sm leading-relaxed max-w-[85%] shadow-sm">${rendered}</div>
+                    <div class="w-8 h-8 rounded-full bg-[#003828] text-[#F8B038] flex items-center justify-center text-xs font-black shrink-0 mt-0.5">AI</div>
+                    <div class="bg-white border border-[#003828]/15 rounded-2xl rounded-tl-none px-4 py-3 text-xs sm:text-sm leading-relaxed max-w-[85%] shadow-sm">${rendered}</div>
                    </div>`;
 
             box.insertAdjacentHTML('beforeend', html);
@@ -2244,7 +1883,7 @@ header nav button:active,
             appendChatBubble('user', userText);
             chatHistory.push({ role: 'user', content: userText });
 
-            const loadingId = appendChatBubble('assistant', `<i class="fa-solid fa-circle-notch fa-spin mr-1.5 text-[#0D3322]"></i> ${tr('aiThinking', 'Đang suy nghĩ...')}`, true, true);
+            const loadingId = appendChatBubble('assistant', `<i class="fa-solid fa-circle-notch fa-spin mr-1.5 text-[#003828]"></i> ${tr('aiThinking', 'Đang suy nghĩ...')}`, true, true);
 
             try {
                 const reply = await callAutoAppsScriptAi(chatHistory.slice(-10));
@@ -2278,24 +1917,24 @@ header nav button:active,
                 const actionText = isDone ? tr('viewAgainAction', 'Xem lại →') : tr('scanAtSpotAction', 'Quét QR tại điểm →');
 
                 const card = document.createElement('div');
-                card.className = `explore-card ${spot.category} bg-white/10 border ${isDone ? 'border-[#F3C68F]' : 'border-white/20'} rounded-3xl p-5 hover:border-[#F3C68F] transition cursor-pointer group flex flex-col justify-between`;
+                card.className = `explore-card ${spot.category} bg-white/10 border ${isDone ? 'border-[#F8B038]' : 'border-white/20'} rounded-3xl p-5 hover:border-[#F8B038] transition cursor-pointer group flex flex-col justify-between`;
                 card.onclick = () => openPlaceDetail(spot.id, false);
                 card.innerHTML = `
                     <div>
                         <div class="h-44 rounded-2xl bg-cover bg-center mb-4 relative overflow-hidden group-hover:scale-[1.02] transition-transform duration-300" style="background-image: url('${spot.img}');">
-                            <span class="absolute top-2.5 left-2.5 bg-[#0D3322]/90 text-[#F3C68F] text-[10px] font-extrabold px-2.5 py-1 rounded-full border border-[#F3C68F]/40">
+                            <span class="absolute top-2.5 left-2.5 bg-[#003828]/90 text-[#F8B038] text-[10px] font-extrabold px-2.5 py-1 rounded-full border border-[#F8B038]/40">
                                 <i class="fa-solid fa-qrcode mr-1"></i>+${spot.points} pts
                             </span>
                             ${isDone ? `<span class="absolute top-2.5 right-2.5 bg-emerald-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-check mr-1"></i>${stampedLabel}</span>` : ''}
                             <span class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] font-medium px-2 py-0.5 rounded-full">${photoSourceLabel}</span>
                         </div>
-                        <span class="text-[11px] text-[#F3C68F] font-bold uppercase tracking-wider">${loc.catLabel}</span>
-                        <h3 class="text-lg font-bold mt-1 text-white group-hover:text-[#F3C68F] transition">${loc.title}</h3>
+                        <span class="text-[11px] text-[#F8B038] font-bold uppercase tracking-wider">${loc.catLabel}</span>
+                        <h3 class="text-lg font-bold mt-1 text-white group-hover:text-[#F8B038] transition">${loc.title}</h3>
                         <p class="text-xs text-cream/85 mt-1.5 leading-relaxed">${loc.desc}</p>
                     </div>
                     <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px]">
-                        <span class="text-cream/70"><i class="fa-solid fa-location-dot mr-1 text-[#F3C68F]"></i>${loc.address}</span>
-                        <span class="font-bold text-[#F3C68F] shrink-0 ml-2">${actionText}</span>
+                        <span class="text-cream/70"><i class="fa-solid fa-location-dot mr-1 text-[#F8B038]"></i>${loc.address}</span>
+                        <span class="font-bold text-[#F8B038] shrink-0 ml-2">${actionText}</span>
                     </div>
                 `;
                 grid.appendChild(card);
@@ -2308,7 +1947,7 @@ header nav button:active,
             });
             const activeBtn = document.getElementById('filter-' + category);
             if (activeBtn) {
-                activeBtn.className = 'explore-btn px-4 py-2 rounded-full bg-cream text-[#0D3322] text-xs font-bold transition shadow';
+                activeBtn.className = 'explore-btn px-4 py-2 rounded-full bg-cream text-[#003828] text-xs font-bold transition shadow';
             }
             renderExploreGrid(category);
         }
@@ -2434,13 +2073,13 @@ header nav button:active,
 
             const grid = 21;
             const cell = size / grid;
-            ctx.fillStyle = '#0D3322';
+            ctx.fillStyle = '#003828';
 
             const drawFinder = (gx, gy) => {
                 ctx.fillRect(x + gx * cell, y + gy * cell, 7 * cell, 7 * cell);
                 ctx.fillStyle = '#FFFFFF';
                 ctx.fillRect(x + (gx + 1) * cell, y + (gy + 1) * cell, 5 * cell, 5 * cell);
-                ctx.fillStyle = '#0D3322';
+                ctx.fillStyle = '#003828';
                 ctx.fillRect(x + (gx + 2) * cell, y + (gy + 2) * cell, 3 * cell, 3 * cell);
             };
 
@@ -2472,7 +2111,7 @@ header nav button:active,
             ctx.beginPath();
             ctx.arc(x + size / 2, y + size / 2, cell * 2.4, 0, Math.PI * 2);
             ctx.fill();
-            ctx.strokeStyle = '#0D3322';
+            ctx.strokeStyle = '#003828';
             ctx.lineWidth = 3;
             ctx.strokeRect(x + size / 2 - cell * 1.2, y + size / 2 - cell * 1.2, cell * 2.4, cell * 2.4);
             ctx.beginPath();
@@ -2626,7 +2265,7 @@ header nav button:active,
             }
 
             ctx.textAlign = 'left';
-            ctx.fillStyle = '#0D3322';
+            ctx.fillStyle = '#003828';
             ctx.font = 'bold 34px "Be Vietnam Pro", sans-serif';
             ctx.fillText('HUELOCAL PASS', rightX + 235, pad + 115);
 
@@ -2658,7 +2297,7 @@ header nav button:active,
                 drawQrPatternBox(ctx, qrX, qrY, qrSize, p.code + p.holderName);
             }
 
-            ctx.fillStyle = '#0D3322';
+            ctx.fillStyle = '#003828';
             ctx.font = 'bold 21px "Be Vietnam Pro", sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText('@HUE.LOCAL', rightX + 201, pad + 565);
@@ -2673,9 +2312,9 @@ header nav button:active,
             ctx.textAlign = 'left';
             const infoX = rightX + 402;
             const fields = [
-                { label: 'Traveler Name / Tên khách', value: String(p.holderName || 'Guest').slice(0, 22), color: '#0D3322', size: 'bold 24px' },
+                { label: 'Traveler Name / Tên khách', value: String(p.holderName || 'Guest').slice(0, 22), color: '#003828', size: 'bold 24px' },
                 { label: 'Passport No. / Mã hộ chiếu', value: '#' + p.code, color: '#2B251D', size: 'bold 22px' },
-                { label: 'HuePoints / Điểm tích lũy', value: pointsText, color: '#0D3322', size: '800 25px' },
+                { label: 'HuePoints / Điểm tích lũy', value: pointsText, color: '#003828', size: '800 25px' },
                 { label: 'Milestones / Cột mốc', value: stampsText, color: '#2B251D', size: 'bold 22px' },
                 { label: 'Rank / Danh hiệu', value: rank, color: '#8A5A19', size: 'bold 21px' }
             ];
@@ -2696,7 +2335,7 @@ header nav button:active,
             ctx.fill();
 
             ctx.textAlign = 'center';
-            ctx.fillStyle = '#0D3322';
+            ctx.fillStyle = '#003828';
             ctx.font = 'italic bold 24px "Be Vietnam Pro", sans-serif';
             ctx.fillText('Discover Hue,', rightX + pageW / 2, pad + 742);
             ctx.fillText('Connect with Local Culture!', rightX + pageW / 2, pad + 774);
@@ -2777,9 +2416,9 @@ header nav button:active,
                 const bReq = b.check(p.completedSpots, p.points) ? unlockedText : (lBadge?.req || b.reqVi);
                 const unlocked = b.check(p.completedSpots, p.points);
                 return `
-                    <div class="p-3 rounded-xl border ${unlocked ? 'bg-white border-[#0D3322] shadow-sm' : 'bg-white/40 border-black/10 opacity-55'} text-center space-y-1">
+                    <div class="p-3 rounded-xl border ${unlocked ? 'bg-white border-[#003828] shadow-sm' : 'bg-white/40 border-black/10 opacity-55'} text-center space-y-1">
                         <div class="text-2xl">${b.icon}</div>
-                        <div class="font-bold text-[11px] text-[#0D3322]">${bName}</div>
+                        <div class="font-bold text-[11px] text-[#003828]">${bName}</div>
                         <div class="text-[10px] text-black/70">${bReq}</div>
                     </div>
                 `;
@@ -2793,7 +2432,7 @@ header nav button:active,
                     const spot = spotsData.find(s => s.id === id);
                     if (!spot) return '';
                     const loc = getSpotLocale(spot);
-                    return `<span class="bg-[#0D3322] text-[#F3C68F] px-3 py-1.5 rounded-full font-bold inline-flex items-center gap-1.5"><i class="fa-solid fa-stamp"></i> ${loc.title} (+${spot.points})</span>`;
+                    return `<span class="bg-[#003828] text-[#F8B038] px-3 py-1.5 rounded-full font-bold inline-flex items-center gap-1.5"><i class="fa-solid fa-stamp"></i> ${loc.title} (+${spot.points})</span>`;
                 }).join('');
             }
 
@@ -2809,14 +2448,14 @@ header nav button:active,
                 const canRedeem = p.points >= r.pts;
                 const statusText = canRedeem ? `${codePrefix} ${r.code}` : lockedLabel;
                 return `
-                    <div class="p-3.5 rounded-xl border ${canRedeem ? 'border-[#0D3322] bg-cream/60' : 'border-black/10 bg-gray-50'} flex flex-col justify-between gap-2">
+                    <div class="p-3.5 rounded-xl border ${canRedeem ? 'border-[#003828] bg-cream/60' : 'border-black/10 bg-gray-50'} flex flex-col justify-between gap-2">
                         <div>
-                            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-[#0D3322] text-[#F3C68F]">${needPrefix} ${r.pts} HuePoints</span>
-                            <div class="font-bold text-[#0D3322] mt-1.5">${rTitle}</div>
+                            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-[#003828] text-[#F8B038]">${needPrefix} ${r.pts} HuePoints</span>
+                            <div class="font-bold text-[#003828] mt-1.5">${rTitle}</div>
                         </div>
                         <div class="flex items-center justify-between pt-1">
                             <span class="font-mono text-[11px] font-bold">${statusText}</span>
-                            ${canRedeem ? `<button onclick="applyRewardToBooking('${r.code}', '${rTitle.replace(/'/g, "\\'")}')" class="bg-[#0D3322] text-white px-3 py-1 rounded-lg text-[11px] font-bold">${useBtnLabel}</button>` : ''}
+                            ${canRedeem ? `<button onclick="applyRewardToBooking('${r.code}', '${rTitle.replace(/'/g, "\\'")}')" class="bg-[#003828] text-white px-3 py-1 rounded-lg text-[11px] font-bold">${useBtnLabel}</button>` : ''}
                         </div>
                     </div>
                 `;
@@ -2868,7 +2507,7 @@ header nav button:active,
                 qEl.innerText = loc.quest;
                 feedback.className = 'text-xs font-bold hidden';
                 optContainer.innerHTML = loc.options.map((opt, idx) => `
-                    <button onclick="submitQuestAnswer(${idx})" class="w-full text-left bg-white hover:bg-[#0D3322] hover:text-white border border-[#0D3322]/20 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition">
+                    <button onclick="submitQuestAnswer(${idx})" class="w-full text-left bg-white hover:bg-[#003828] hover:text-white border border-[#003828]/20 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition">
                         ${String.fromCharCode(65 + idx)}. ${opt}
                     </button>
                 `).join('');
@@ -3042,10 +2681,10 @@ header nav button:active,
             if (!r) return;
 
             document.querySelectorAll('.route-btn').forEach(b => {
-                b.className = 'route-btn bg-cream text-[#0D3322] border border-[#0D3322]/20 px-3.5 py-2 rounded-xl text-xs font-bold';
+                b.className = 'route-btn bg-cream text-[#003828] border border-[#003828]/20 px-3.5 py-2 rounded-xl text-xs font-bold';
             });
             const activeRouteBtn = document.getElementById('btn-route-' + routeKey);
-            if (activeRouteBtn) activeRouteBtn.className = 'route-btn bg-[#0D3322] text-cream px-3.5 py-2 rounded-xl text-xs font-bold';
+            if (activeRouteBtn) activeRouteBtn.className = 'route-btn bg-[#003828] text-cream px-3.5 py-2 rounded-xl text-xs font-bold';
 
             document.getElementById('route-name').innerText = r.name;
             document.getElementById('route-desc').innerText = r.desc;
@@ -3058,12 +2697,12 @@ header nav button:active,
                 if (!s) return '';
                 const loc = getSpotLocale(s);
                 return `
-                    <div onclick="updateMapDisplay('${loc.title.replace(/'/g, "\\'")} — ${loc.address.replace(/'/g, "\\'")}', ${s.lat}, ${s.lon}, 16)" class="bg-white p-3 rounded-xl border border-[#0D3322]/15 hover:border-[#0D3322] cursor-pointer flex items-center justify-between text-xs transition">
+                    <div onclick="updateMapDisplay('${loc.title.replace(/'/g, "\\'")} — ${loc.address.replace(/'/g, "\\'")}', ${s.lat}, ${s.lon}, 16)" class="bg-white p-3 rounded-xl border border-[#003828]/15 hover:border-[#003828] cursor-pointer flex items-center justify-between text-xs transition">
                         <div>
-                            <span class="font-black text-[#0D3322]">${stopPrefix} ${idx + 1}: ${loc.title}</span>
+                            <span class="font-black text-[#003828]">${stopPrefix} ${idx + 1}: ${loc.title}</span>
                             <div class="text-[11px] text-black/65">${loc.address}</div>
                         </div>
-                        <span class="bg-[#0D3322]/10 text-[#0D3322] font-bold px-2 py-1 rounded-lg">+${s.points}p</span>
+                        <span class="bg-[#003828]/10 text-[#003828] font-bold px-2 py-1 rounded-lg">+${s.points}p</span>
                     </div>
                 `;
             }).join('');
@@ -3214,7 +2853,7 @@ header nav button:active,
                     <td class="p-3">${item["Lien He"]}</td>
                     <td class="p-3">${item["Ngay Di"] || '-'}</td>
                     <td class="p-3">${item["So Khach"] || '-'}</td>
-                    <td class="p-3 text-[#0D3322] font-semibold">${item["Loi Nhan"] || '-'}</td>
+                    <td class="p-3 text-[#003828] font-semibold">${item["Loi Nhan"] || '-'}</td>
                     <td class="p-3">${item["Thoi Gian"]}</td>
                     <td class="p-3 text-center"><button onclick="deleteRecord('booking', ${idx})" class="text-red-600 font-bold">Xóa</button></td>
                 </tr>
@@ -3293,7 +2932,7 @@ header nav button:active,
     window.renderPlans = function () {
         const grid = document.getElementById('plans-grid'); if (!grid) return;
         const cur = curPlan(), yearly = billing === 'yearly';
-        const on = 'bg-[#0D3322] text-[#F3C68F]', off = 'text-[#0D3322] hover:bg-[#0D3322]/10';
+        const on = 'bg-[#003828] text-[#F8B038]', off = 'text-[#003828] hover:bg-[#003828]/10';
         const bm = document.getElementById('bill-monthly'), by = document.getElementById('bill-yearly');
         if (bm) bm.className = 'px-5 py-1.5 rounded-full text-sm font-bold transition ' + (yearly ? off : on);
         if (by) by.className = 'px-5 py-1.5 rounded-full text-sm font-bold transition inline-flex items-center gap-2 ' + (yearly ? on : off);
@@ -3301,21 +2940,21 @@ header nav button:active,
             const prem = p.id === 'premium', isCur = cur === p.id;
             const price = p.pm === 0 ? '$0' : '$' + (yearly ? p.py : p.pm.toFixed(2));
             const per = p.pm === 0 ? '' : pt(yearly ? 'perYear' : 'perMonth');
-            const box = prem ? 'plan-shine bg-[#0D3322] text-cream border-[#F3C68F]/50 shadow-2xl'
-                      : p.pop ? 'bg-white border-[#F3C68F] shadow-xl' : 'bg-white/95 border-[#0D3322]/15 shadow-lg';
-            const btn = isCur ? 'bg-[#A3E635] text-[#0D3322] cursor-default'
-                      : prem ? 'bg-[#F3C68F] text-[#0D3322] hover:brightness-105'
-                      : p.pop ? 'bg-[#0D3322] text-cream hover:bg-[#0D3322]/90'
-                      : 'bg-cream text-[#0D3322] border border-[#0D3322]/25 hover:bg-[#0D3322]/10';
+            const box = prem ? 'plan-shine bg-[#003828] text-cream border-[#F8B038]/50 shadow-2xl'
+                      : p.pop ? 'bg-white border-[#F8B038] shadow-xl' : 'bg-white/95 border-[#003828]/15 shadow-lg';
+            const btn = isCur ? 'bg-[#A3E635] text-[#003828] cursor-default'
+                      : prem ? 'bg-[#F8B038] text-[#003828] hover:brightness-105'
+                      : p.pop ? 'bg-[#003828] text-cream hover:bg-[#003828]/90'
+                      : 'bg-cream text-[#003828] border border-[#003828]/25 hover:bg-[#003828]/10';
             const label = isCur ? pt('currentPlanBtn') : pt(p.id === 'free' ? 'useFree' : 'choosePlan');
             return `<div class="plan-card relative flex flex-col rounded-3xl p-7 border-2 ${box} ${isCur ? 'ring-4 ring-[#A3E635]' : ''}">
-                ${p.pop ? `<span class="absolute -top-3 right-6 bg-[#F3C68F] text-[#0D3322] text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow">${pt('mostPopular')}</span>` : ''}
-                <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl ${prem ? 'bg-[#F3C68F] text-[#0D3322]' : 'bg-[#0D3322] text-[#F3C68F]'}"><i class="fa-solid ${p.icon}"></i></div>
+                ${p.pop ? `<span class="absolute -top-3 right-6 bg-[#F8B038] text-[#003828] text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow">${pt('mostPopular')}</span>` : ''}
+                <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl ${prem ? 'bg-[#F8B038] text-[#003828]' : 'bg-[#003828] text-[#F8B038]'}"><i class="fa-solid ${p.icon}"></i></div>
                 <h3 class="font-serif text-2xl font-bold mt-4">${p.name}</h3>
                 <p class="text-xs mt-1 ${prem ? 'text-cream/70' : 'text-black/60'}">${pt(p.tag)}</p>
                 <div class="font-serif text-4xl font-black mt-5">${price}<span class="text-sm font-semibold ${prem ? 'text-cream/70' : 'text-black/50'} font-sans"> ${per}</span></div>
                 <ul class="space-y-2.5 mt-6 mb-7 flex-1 text-sm leading-snug">
-                    ${p.f.map(k => `<li class="flex gap-2 items-start"><i class="fa-solid fa-check mt-1 text-xs ${prem ? 'text-[#F3C68F]' : 'text-emerald-700'}"></i><span>${pt(k)}</span></li>`).join('')}
+                    ${p.f.map(k => `<li class="flex gap-2 items-start"><i class="fa-solid fa-check mt-1 text-xs ${prem ? 'text-[#F8B038]' : 'text-emerald-700'}"></i><span>${pt(k)}</span></li>`).join('')}
                 </ul>
                 <button type="button" ${isCur ? 'disabled' : ''} onclick="choosePlan('${p.id}')" class="w-full py-3 rounded-xl font-bold text-sm transition shadow ${btn}">${label}</button>
             </div>`;
@@ -3484,7 +3123,7 @@ header nav button:active,
       border-radius: 999px;
       pointer-events: none;
       z-index: 9996;
-      border: 2px solid #F3C68F;
+      border: 2px solid #F8B038;
       background: rgba(243, 198, 143, 0.14);
       box-shadow: 0 0 14px rgba(243, 198, 143, 0.65);
       will-change: transform, opacity;
@@ -3523,7 +3162,7 @@ header nav button:active,
   if (window.__hlMobileTouchFxV1) return;
   window.__hlMobileTouchFxV1 = true;
 
-  const COLORS = ['#FFD57E', '#34D399', '#FB7185', '#38BDF8', '#F3C68F'];
+  const COLORS = ['#FFD57E', '#34D399', '#FB7185', '#38BDF8', '#F8B038'];
   let lastSpawnTime = 0;
   let longPressTimer = null;
   let activeTouchId = null;
@@ -3628,639 +3267,445 @@ header nav button:active,
     width: 0%;
     z-index: 9999;
     pointer-events: none;
-    background: linear-gradient(90deg, #F3C68F, #FFD57E, #34D399);
-    box-shadow: 0 0 10px rgba(243, 198, 143, 0.75);
+    background: linear-gradient(90deg, #F8B038, #FFD57E, #34D399);
+    box-shadow: 0 0 10px rgba(243, 198, 143, 0.7);
     transition: width 0.08s linear;
   }
 
-  /* 2. Ánh sáng lướt qua tiêu đề chính */
-  .fx-shine-text {
-    background: linear-gradient(100deg, #F5F0E6 32%, #F3C68F 50%, #F5F0E6 68%);
-    background-size: 260% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: fxTitleShine 6s ease-in-out infinite;
-  }
-  @keyframes fxTitleShine {
-    0%, 100% { background-position: 100% 50%; }
-    50% { background-position: 0% 50%; }
-  }
-
-  /* 3. Ánh sáng viền + nghiêng 3D nhẹ cho thẻ */
-  .fx-tilt-card {
-    position: relative;
-    transform-style: preserve-3d;
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-    will-change: transform;
-  }
-  .fx-tilt-card::before {
-    content: "";
+  /* 2. Cánh hoa giấy Thanh Tiên ở Hero */
+  .hl-petal-layer {
     position: absolute;
     inset: 0;
-    border-radius: inherit;
+    overflow: hidden;
     pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.25s ease;
-    background: radial-gradient(
-      340px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(243, 198, 143, 0.24),
-      rgba(52, 211, 153, 0.08) 45%,
-      transparent 75%
-    );
     z-index: 2;
   }
-  .fx-tilt-card:hover::before {
-    opacity: 1;
-  }
-
-  /* 4. Gợn sóng khi bấm nút */
-  .fx-ripple-host {
-    position: relative;
-    overflow: hidden;
-  }
-  .fx-btn-ripple {
+  .hl-petal {
     position: absolute;
-    border-radius: 999px;
+    top: -18px;
+    border-radius: 75% 15% 75% 20%;
+    opacity: 0;
     pointer-events: none;
-    transform: scale(0);
-    background: rgba(243, 198, 143, 0.35);
-    animation: fxBtnRipple 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    will-change: transform, opacity;
+    animation: hlPetalFall var(--dur, 9s) linear infinite;
+    animation-delay: var(--delay, 0s);
   }
-  @keyframes fxBtnRipple {
-    to {
-      transform: scale(3.2);
+  @keyframes hlPetalFall {
+    0% {
       opacity: 0;
+      transform: translate3d(0, -16px, 0) rotate(0deg);
+    }
+    12% {
+      opacity: var(--op, 0.65);
+    }
+    85% {
+      opacity: var(--op, 0.65);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--drift, -70px), var(--fallH, 520px), 0) rotate(290deg);
     }
   }
 
-  /* 5. Đánh dấu mục menu đang xem */
-  header nav a.fx-active,
-  #mobile-menu a.fx-active {
-    color: #F3C68F !important;
-    font-weight: 600 !important;
-    text-decoration: underline;
-    text-underline-offset: 6px;
-    text-decoration-thickness: 2px;
+  /* 3. Thẻ Hộ chiếu số 3D + vệt ánh kim */
+  .hl-tilt-active {
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 0.16s ease-out, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
   }
-
-  /* 6. Nút cuộn nhanh lên đầu trang */
-  #hl-back-top {
-    position: fixed;
-    right: 18px;
-    bottom: 22px;
-    z-index: 45;
-    width: 42px;
-    height: 42px;
-    border-radius: 999px;
-    border: 1.5px solid rgba(243, 198, 143, 0.55);
-    background: rgba(11, 30, 51, 0.94);
-    color: #F3C68F;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-    cursor: pointer;
-    opacity: 0;
-    transform: translateY(14px) scale(0.9);
+  .hl-tilt-sheen {
+    position: absolute;
+    inset: -40%;
     pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+    opacity: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 38%,
+      rgba(243, 198, 143, 0.28) 50%,
+      transparent 62%
+    );
+    transform: translate3d(-45%, -10%, 0);
+    transition: opacity 0.2s ease, transform 0.22s ease-out;
   }
-  #hl-back-top.show {
+  .hl-tilt-active:hover .hl-tilt-sheen {
     opacity: 1;
-    transform: translateY(0) scale(1);
-    pointer-events: auto;
-  }
-  #hl-back-top:hover {
-    background: #F3C68F;
-    color: #07111E;
   }
 
-  /* 7. Hiện mượt các khối khi lướt tới */
-  .fx-reveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  /* 4. Con dấu mộc Check-in */
+  .hl-royal-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 2px dashed #C83E37;
+    color: #C83E37;
+    background: rgba(255, 250, 240, 0.92);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: .02em;
+    text-transform: none;
+    box-shadow: 0 4px 12px rgba(200, 62, 55, 0.18);
+    animation: hlStampSlam 0.44s cubic-bezier(0.22, 1.35, 0.36, 1) both;
   }
-  .fx-reveal.in {
-    opacity: 1;
-    transform: translateY(0);
+  @keyframes hlStampSlam {
+    0% {
+      opacity: 0;
+      transform: scale(1.9) rotate(-18deg);
+    }
+    65% {
+      opacity: 1;
+      transform: scale(0.94) rotate(-5deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(-7deg);
+    }
+  }
+
+  /* 5. Pháo tia sáng khi nhận điểm / đổi ưu đãi */
+  .hl-reward-spark {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    margin-top: -4px;
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 9999;
+    background: var(--rc, #F8B038);
+    box-shadow: 0 0 10px var(--rc, #F8B038);
+    animation: hlRewardBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes hlRewardBurst {
+    0% {
+      opacity: 1;
+      transform: translate3d(var(--rx, 0px), var(--ry, 0px), 0) scale(1.1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(calc(var(--rx, 0px) + var(--rdx, 0px)), calc(var(--ry, 0px) + var(--rdy, 0px)), 0) scale(0.1);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .fx-shine-text { animation: none; background: none; -webkit-text-fill-color: currentColor; }
-    .fx-reveal { opacity: 1; transform: none; transition: none; }
-    .fx-tilt-card { transition: none; }
+    #hl-scroll-progress, .hl-petal, .hl-royal-stamp, .hl-reward-spark {
+      display: none !important;
+    }
+  }
+</style>
+
+<div id="hl-scroll-progress" aria-hidden="true"></div>
+
+<script>
+(function () {
+  if (window.__hlFullEffectsSuiteV1) return;
+  window.__hlFullEffectsSuiteV1 = true;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+  /* 1. Thanh tiến độ cuộn trang */
+  const progressBar = document.getElementById('hl-scroll-progress');
+  function updateScrollProgress() {
+    if (!progressBar || reducedMotion) return;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+    const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+    progressBar.style.width = pct.toFixed(1) + '%';
+  }
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  window.addEventListener('resize', updateScrollProgress, { passive: true });
+  updateScrollProgress();
+
+  /* 2. Cánh hoa giấy Thanh Tiên ở Hero */
+  function initHeroPetals() {
+    if (reducedMotion) return;
+    const hero = document.querySelector('#home');
+    if (!hero || hero.querySelector('.hl-petal-layer')) return;
+
+    const computedPos = getComputedStyle(hero).position;
+    if (computedPos === 'static') hero.style.position = 'relative';
+
+    const layer = document.createElement('div');
+    layer.className = 'hl-petal-layer';
+    layer.setAttribute('aria-hidden', 'true');
+
+    const petalColors = ['#F8B038', '#FFD57E', '#FDA4AF', '#F5F0E6'];
+    const count = isTouch ? 5 : 8;
+    const fallDist = Math.max(360, Math.min(680, hero.clientHeight || 520));
+
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('span');
+      p.className = 'hl-petal';
+      const w = 9 + (i % 4) * 2.5;
+      const h = Math.round(w * 0.72);
+      p.style.width = w + 'px';
+      p.style.height = h + 'px';
+      p.style.left = (8 + ((i * 12) % 84)) + '%';
+      p.style.background = petalColors[i % petalColors.length];
+      p.style.setProperty('--dur', (8.5 + (i % 4) * 1.8) + 's');
+      p.style.setProperty('--delay', (-i * 1.4) + 's');
+      p.style.setProperty('--drift', (-45 - (i % 3) * 28) + 'px');
+      p.style.setProperty('--fallH', fallDist + 'px');
+      p.style.setProperty('--op', String(0.45 + (i % 3) * 0.12));
+      layer.appendChild(p);
+    }
+    hero.prepend(layer);
+  }
+
+  /* 3. Thẻ Hộ chiếu số nghiêng 3D + vệt ánh kim */
+  function findPassportCard() {
+    const passportSec = document.querySelector('#passport');
+    if (!passportSec) return null;
+    const candidates = Array.from(passportSec.querySelectorAll('div, article'));
+    return candidates.find((el) => {
+      const txt = (el.textContent || '');
+      const rect = el.getBoundingClientRect();
+      return rect.width >= 220 && rect.height >= 120 && rect.height < 520 &&
+        /HUE\s*LOCAL|HuePoints|Hộ chiếu/i.test(txt);
+    }) || null;
+  }
+
+  function initPassportTilt() {
+    if (reducedMotion) return;
+    const card = findPassportCard();
+    if (!card || card.dataset.hlTiltBound) return;
+    card.dataset.hlTiltBound = '1';
+    card.classList.add('hl-tilt-active');
+
+    let sheen = card.querySelector('.hl-tilt-sheen');
+    if (!sheen) {
+      sheen = document.createElement('span');
+      sheen.className = 'hl-tilt-sheen';
+      sheen.setAttribute('aria-hidden', 'true');
+      card.appendChild(sheen);
+    }
+
+    function applyTilt(nx, ny) {
+      const rotY = (nx * 9).toFixed(2);
+      const rotX = (-ny * 8).toFixed(2);
+      card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.015, 1.015, 1.015)`;
+      sheen.style.opacity = '1';
+      sheen.style.transform = `translate3d(${(nx * 36).toFixed(1)}%, ${(ny * 24).toFixed(1)}%, 0)`;
+    }
+
+    function resetTilt() {
+      card.style.transform = '';
+      sheen.style.opacity = '0';
+      sheen.style.transform = 'translate3d(-45%, -10%, 0)';
+    }
+
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      applyTilt(nx, ny);
+    }, { passive: true });
+
+    card.addEventListener('pointerleave', resetTilt, { passive: true });
+
+    if (isTouch) {
+      window.addEventListener('deviceorientation', (e) => {
+        if (typeof e.gamma !== 'number' || typeof e.beta !== 'number') return;
+        const nx = Math.max(-1, Math.min(1, e.gamma / 22));
+        const ny = Math.max(-1, Math.min(1, (e.beta - 45) / 25));
+        applyTilt(nx, ny);
+      }, { passive: true });
+    }
+  }
+
+  /* 5. Pháo tia sáng khi nhận điểm / đổi ưu đãi */
+  function spawnRewardBurst(cx, cy) {
+    if (reducedMotion) return;
+    const x = typeof cx === 'number' ? cx : window.innerWidth * 0.5;
+    const y = typeof cy === 'number' ? cy : window.innerHeight * 0.25;
+    const colors = ['#F8B038', '#FFD57E', '#34D399', '#38BDF8', '#FB7185'];
+    const total = 14;
+
+    for (let i = 0; i < total; i++) {
+      const spark = document.createElement('span');
+      spark.className = 'hl-reward-spark';
+      const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.25;
+      const dist = 36 + Math.random() * 52;
+      spark.style.setProperty('--rx', x.toFixed(1) + 'px');
+      spark.style.setProperty('--ry', y.toFixed(1) + 'px');
+      spark.style.setProperty('--rdx', (Math.cos(angle) * dist).toFixed(1) + 'px');
+      spark.style.setProperty('--rdy', (Math.sin(angle) * dist - 14).toFixed(1) + 'px');
+      spark.style.setProperty('--rc', colors[i % colors.length]);
+      document.body.appendChild(spark);
+      spark.addEventListener('animationend', () => spark.remove(), { once: true });
+    }
+  }
+
+  /* 4. Con dấu mộc khi check-in / trả lời đúng */
+  function ensureRoyalStamp(targetEl) {
+    if (!targetEl || reducedMotion) return;
+    if (targetEl.querySelector('.hl-royal-stamp')) return;
+    const stamp = document.createElement('span');
+    stamp.className = 'hl-royal-stamp mt-2';
+    stamp.innerHTML = '<i class="fa-solid fa-stamp"></i> ĐÃ CHECK-IN • HUELOCAL';
+    targetEl.appendChild(stamp);
+  }
+
+  function hookQuestAndRewardEffects() {
+    const origSubmit = window.submitQuestAnswer;
+    if (typeof origSubmit === 'function' && !origSubmit._hlStampHooked) {
+      window.submitQuestAnswer = function (...args) {
+        const res = origSubmit.apply(this, args);
+        setTimeout(() => {
+          const feedback = document.getElementById('place-quest-feedback') || document.getElementById('place-detail-modal');
+          const txt = (feedback && feedback.textContent) || '';
+          if (/chính xác|đúng|\+\d+\s*pts|huepoints/i.test(txt)) {
+            const rect = feedback ? feedback.getBoundingClientRect() : null;
+            spawnRewardBurst(
+              rect ? rect.left + rect.width * 0.5 : undefined,
+              rect ? rect.top + 18 : undefined
+            );
+            const host = document.getElementById('place-quest-feedback') || document.querySelector('#place-detail-modal .p-6, #place-detail-modal');
+            ensureRoyalStamp(host);
+          }
+        }, 40);
+        return res;
+      };
+      window.submitQuestAnswer._hlStampHooked = true;
+    }
+
+    const origReward = window.applyRewardToBooking;
+    if (typeof origReward === 'function' && !origReward._hlBurstHooked) {
+      window.applyRewardToBooking = function (...args) {
+        const res = origReward.apply(this, args);
+        spawnRewardBurst();
+        return res;
+      };
+      window.applyRewardToBooking._hlBurstHooked = true;
+    }
+
+    const origNotice = window.showNotice;
+    if (typeof origNotice === 'function' && !origNotice._hlBurstHooked) {
+      window.showNotice = function (msg, ...rest) {
+        const res = origNotice.call(this, msg, ...rest);
+        if (typeof msg === 'string' && /\+\d+\s*pts|điểm|ưu đãi|thành công/i.test(msg)) {
+          spawnRewardBurst();
+        }
+        return res;
+      };
+      window.showNotice._hlBurstHooked = true;
+    }
+  }
+
+  function bootAll() {
+    initHeroPetals();
+    initPassportTilt();
+    hookQuestAndRewardEffects();
+    updateScrollProgress();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(bootAll, 120));
+  } else {
+    setTimeout(bootAll, 120);
+  }
+})();
+</script>
+    <style>
+  .hl-petal-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .hl-petal {
+    position: absolute;
+    top: -32px;
+    border-radius: 78% 18% 76% 22%;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+    animation: hlPetalFallBig var(--dur, 8s) linear infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  @keyframes hlPetalFallBig {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, -28px, 0) rotate(0deg) scale(0.95);
+    }
+    12% {
+      opacity: var(--op, 0.78);
+    }
+    85% {
+      opacity: var(--op, 0.78);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--drift, -95px), var(--fallH, 560px), 0) rotate(320deg) scale(1.08);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hl-petal {
+      display: none !important;
+    }
   }
 </style>
 
 <script>
 (function () {
-  if (window.__hlSmoothMotionPackV1) return;
-  window.__hlSmoothMotionPackV1 = true;
+  if (window.__hlBigPetalsV2) return;
+  window.__hlBigPetalsV2 = true;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function renderBigPetals() {
+    const hero = document.querySelector('#home');
+    if (!hero) return;
 
-  /* 1. Thanh tiến độ cuộn trang + Nút lên đầu trang */
-  const progressBar = document.createElement('div');
-  progressBar.id = 'hl-scroll-progress';
-  document.body.appendChild(progressBar);
+    hero.querySelectorAll('.hl-petal-layer').forEach((el) => el.remove());
 
-  const backTopBtn = document.createElement('button');
-  backTopBtn.id = 'hl-back-top';
-  backTopBtn.type = 'button';
-  backTopBtn.setAttribute('aria-label', 'Lên đầu trang');
-  backTopBtn.innerHTML = '<i class="fa-solid fa-arrow-up text-xs"></i>';
-  backTopBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
-  });
-  document.body.appendChild(backTopBtn);
-
-  function updateScrollUI() {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-    progressBar.style.width = pct.toFixed(1) + '%';
-
-    if (scrollTop > 420) {
-      backTopBtn.classList.add('show');
-    } else {
-      backTopBtn.classList.remove('show');
+    if (getComputedStyle(hero).position === 'static') {
+      hero.style.position = 'relative';
     }
-  }
-  window.addEventListener('scroll', updateScrollUI, { passive: true });
-  updateScrollUI();
 
-  /* 2. Ánh sáng lướt qua tiêu đề Hero */
-  const heroTitle = document.getElementById('hero-title');
-  if (heroTitle && !reducedMotion) {
-    heroTitle.classList.add('fx-shine-text');
-  }
+    const layer = document.createElement('div');
+    layer.className = 'hl-petal-layer';
+    layer.setAttribute('aria-hidden', 'true');
 
-  /* 3. Ánh sáng viền + nghiêng 3D nhẹ cho các thẻ */
-  function attachTiltCards() {
-    const cards = document.querySelectorAll('.explore-card, .plan-card, #stories .group, #team .group');
-    cards.forEach((card) => {
-      if (card.dataset.fxTiltBound) return;
-      card.dataset.fxTiltBound = '1';
-      card.classList.add('fx-tilt-card');
+    const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    const count = isTouch ? 18 : 27 ;
+    const colors = ['#F8B038', '#FFD57E', '#FDA4AF', '#F5F0E6', '#FB7185'];
+    const fallDist = Math.max(420, Math.min(760, (hero.clientHeight || 540) + 60));
 
-      if (!canHover || reducedMotion) return;
-
-      card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mx', x.toFixed(1) + 'px');
-        card.style.setProperty('--my', y.toFixed(1) + 'px');
-
-        const rx = ((y / rect.height) - 0.5) * -4.5;
-        const ry = ((x / rect.width) - 0.5) * 4.5;
-        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
-      });
-
-      card.addEventListener('pointerleave', () => {
-        card.style.transform = '';
-      });
-    });
-  }
-  attachTiltCards();
-
-  const exploreGrid = document.getElementById('explore-grid');
-  if (exploreGrid) {
-    new MutationObserver(attachTiltCards).observe(exploreGrid, { childList: true });
-  }
-
-  /* 4. Gợn sóng khi bấm nút */
-  if (!reducedMotion) {
-    document.addEventListener('pointerdown', (e) => {
-      const btn = e.target.closest('button, a.rounded-full, a.rounded-xl, a.rounded-2xl');
-      if (!btn || btn.id === 'hl-back-top') return;
-      const rect = btn.getBoundingClientRect();
-      if (rect.width < 24 || rect.height < 20) return;
-
-      btn.classList.add('fx-ripple-host');
-      const ripple = document.createElement('span');
-      ripple.className = 'fx-btn-ripple';
-      const size = Math.max(rect.width, rect.height);
-      ripple.style.width = ripple.style.height = size + 'px';
-      ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
-      ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
-      btn.appendChild(ripple);
-      ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
-    }, { passive: true });
-  }
-
-  /* 5. Tự động sáng mục menu theo phần đang đọc */
-  const navLinks = Array.from(document.querySelectorAll('header nav a[href^="#"], #mobile-menu a[href^="#"]'));
-  const sectionIds = [...new Set(navLinks.map(a => a.getAttribute('href')).filter(h => h && h.length > 1))];
-  const sections = sectionIds.map(id => document.querySelector(id)).filter(Boolean);
-
-  if (sections.length) {
-    const spyObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const activeHref = '#' + entry.target.id;
-        navLinks.forEach((a) => {
-          a.classList.toggle('fx-active', a.getAttribute('href') === activeHref);
-        });
-      });
-    }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
-
-    sections.forEach(sec => spyObserver.observe(sec));
-  }
-
-  /* 6. Hiệu ứng hiện mượt khi cuộn tới từng section */
-  if (!reducedMotion && 'IntersectionObserver' in window) {
-    const revealTargets = document.querySelectorAll('section > .container, section > div');
-    const revObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('in');
-        obs.unobserve(entry.target);
-      });
-    }, { threshold: 0.06 });
-
-    revealTargets.forEach((el) => {
-      if (el.closest('#home')) return;
-      el.classList.add('fx-reveal');
-      revObserver.observe(el);
-    });
-  }
-})();
-</script>
-<style id="hl-clip-sky-style">
-  #hl-clip-sky {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 2;
-    overflow: hidden;
-    opacity: 0;
-    transition: opacity 0.25s ease;
-  }
-  html.night-mode #hl-clip-sky,
-  body.night-mode #hl-clip-sky {
-    opacity: 1;
-  }
-  .hl-clip-star {
-    position: absolute;
-    border-radius: 9999px;
-    pointer-events: none;
-    background: #FFFFFF;
-    box-shadow: 0 0 6px #FFF8DC, 0 0 14px rgba(255, 232, 163, 0.85);
-    animation: hlClipTwinkle var(--td, 2.8s) ease-in-out var(--tdl, 0s) infinite;
-    will-change: opacity, transform;
-  }
-  .hl-clip-star.big {
-    box-shadow: 0 0 9px #FFFFFF, 0 0 20px rgba(255, 224, 130, 0.95), 0 0 32px rgba(186, 230, 253, 0.45);
-  }
-  @keyframes hlClipTwinkle {
-    0%, 100% {
-      opacity: var(--tlo, 0.2);
-      transform: scale(0.75);
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('span');
+      p.className = 'hl-petal';
+      const w = 16 + (i % 6) * 2.2; // ~16px đến 27px
+      const h = Math.round(w * 0.74);
+      p.style.width = w + 'px';
+      p.style.height = h + 'px';
+      p.style.left = (2 + ((i * 4.2) % 95)) + '%';
+      p.style.background = colors[i % colors.length];
+      p.style.setProperty('--dur', (7.2 + (i % 5) * 1.4) + 's');
+      p.style.setProperty('--delay', (-i * 0.65) + 's');
+      p.style.setProperty('--drift', (-55 - (i % 4) * 24) + 'px');
+      p.style.setProperty('--fallH', fallDist + 'px');
+      p.style.setProperty('--op', String(0.62 + (i % 3) * 0.12));
+      layer.appendChild(p);
     }
-    50% {
-      opacity: var(--thi, 1);
-      transform: scale(1.35);
-    }
-  }
-  .hl-clip-streak {
-    position: absolute;
-    width: 190px;
-    height: 2px;
-    border-radius: 9999px;
-    pointer-events: none;
-    background: linear-gradient(90deg, #FFFFFF 0%, rgba(255, 248, 220, 0.88) 30%, rgba(186, 230, 253, 0.35) 68%, transparent 100%);
-    box-shadow: 0 0 12px #FFFFFF, 0 0 26px rgba(224, 242, 254, 0.85);
-    opacity: 0;
-    transform: rotate(-34deg);
-    animation: hlClipStreak var(--sd, 5.2s) ease-out var(--sdl, 0.8s) infinite;
-    will-change: transform, opacity;
-  }
-  .hl-clip-streak::before {
-    content: "";
-    position: absolute;
-    left: -4px;
-    top: 50%;
-    width: 7px;
-    height: 7px;
-    margin-top: -3.5px;
-    border-radius: 9999px;
-    background: #FFFFFF;
-    box-shadow: 0 0 14px #FFFFFF, 0 0 28px rgba(255, 255, 255, 0.95);
-  }
-  .hl-clip-streak::after {
-    content: "";
-    position: absolute;
-    left: -55px;
-    top: -55px;
-    width: 120px;
-    height: 120px;
-    border-radius: 9999px;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(186, 230, 253, 0.08) 45%, transparent 72%);
-  }
-  @keyframes hlClipStreak {
-    0% {
-      opacity: 0;
-      transform: translate3d(0, 0, 0) rotate(-34deg) scale(0.75);
-    }
-    5% {
-      opacity: 1;
-    }
-    18% {
-      opacity: 0;
-      transform: translate3d(-430px, 290px, 0) rotate(-34deg) scale(1.05);
-    }
-    100% {
-      opacity: 0;
-      transform: translate3d(-430px, 290px, 0) rotate(-34deg) scale(1.05);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hl-clip-star, .hl-clip-streak {
-      animation: none !important;
-      opacity: 0.8 !important;
-    }
-  }
-</style>
 
-<script id="hl-clip-sky-script">
-(function () {
-  if (window.__hlClipSkyInit) return;
-  window.__hlClipSkyInit = true;
-
-  [
-    'hl-starfield-final',
-    'hl-starfield-home-only',
-    'hl-starfield-bg-only',
-    'hl-night-stars',
-    'hl-home-hero-stars',
-    'hl-night-sky-layer'
-  ].forEach((id) => {
-    const old = document.getElementById(id);
-    if (old) old.remove();
-  });
-
-  if (localStorage.getItem('huelocal_theme_mode') !== 'day') {
-    document.documentElement.classList.add('night-mode');
+    hero.prepend(layer);
   }
 
-  let sky = document.getElementById('hl-clip-sky');
-  if (!sky) {
-    sky = document.createElement('div');
-    sky.id = 'hl-clip-sky';
-    sky.setAttribute('aria-hidden', 'true');
-    document.body.prepend(sky);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderBigPetals);
+  } else {
+    renderBigPetals();
   }
-  sky.innerHTML = '';
-
-  const isMobile = window.innerWidth < 768;
-  const starCount = isMobile ? 75 : 150;
-  const frag = document.createDocumentFragment();
-
-  for (let i = 0; i < starCount; i++) {
-    const st = document.createElement('span');
-    const isBig = i % 11 === 0;
-    const size = isBig ? (2.8 + Math.random() * 1.8).toFixed(1) : (1.2 + Math.random() * 2.1).toFixed(1);
-    st.className = 'hl-clip-star' + (isBig ? ' big' : '');
-    st.style.width = size + 'px';
-    st.style.height = size + 'px';
-    st.style.left = (Math.random() * 100).toFixed(2) + '%';
-    st.style.top = (Math.random() * 100).toFixed(2) + '%';
-    st.style.setProperty('--td', (1.3 + Math.random() * 3.4).toFixed(2) + 's');
-    st.style.setProperty('--tdl', (-Math.random() * 4.5).toFixed(2) + 's');
-    st.style.setProperty('--tlo', (0.15 + Math.random() * 0.25).toFixed(2));
-    st.style.setProperty('--thi', '1');
-    frag.appendChild(st);
-  }
-
-  const streakCount = isMobile ? 2 : 4;
-  for (let s = 0; s < streakCount; s++) {
-    const met = document.createElement('span');
-    met.className = 'hl-clip-streak';
-    met.style.left = (48 + Math.random() * 48).toFixed(1) + '%';
-    met.style.top = (3 + Math.random() * 36).toFixed(1) + '%';
-    met.style.setProperty('--sd', (4.8 + s * 1.6 + Math.random() * 1.8).toFixed(2) + 's');
-    met.style.setProperty('--sdl', (s * 1.3 + Math.random() * 1.4).toFixed(2) + 's');
-    frag.appendChild(met);
-  }
-
-  sky.appendChild(frag);
-})();
-</script>
-<style id="hl-cms-login-fix-style">
-  /* Đưa lớp sao xuống sau các modal/popup để không phủ mờ form CMS */
-  #hl-cms-night-sky {
-    z-index: 50 !important;
-  }
-
-  /* Mọi modal / popup / overlay mở ra khi bấm CMS hoặc đăng nhập */
-  html.night-mode [id*="cms" i]:not(script):not(style),
-  html.night-mode [id*="admin" i]:not(script):not(style),
-  html.night-mode [id*="modal" i]:not(script):not(style),
-  body.night-mode [id*="cms" i]:not(script):not(style),
-  body.night-mode [id*="admin" i]:not(script):not(style),
-  body.night-mode [id*="modal" i]:not(script):not(style) {
-    z-index: 99990 !important;
-  }
-
-  html.night-mode #adminDashboardModal,
-  body.night-mode #adminDashboardModal,
-  html.night-mode [id*="cms" i][class*="fixed"],
-  body.night-mode [id*="cms" i][class*="fixed"],
-  html.night-mode [id*="admin" i][class*="fixed"],
-  body.night-mode [id*="admin" i][class*="fixed"] {
-    background-color: rgba(4, 10, 22, 0.88) !important;
-    backdrop-filter: blur(6px) !important;
-    opacity: 1 !important;
-  }
-
-  html.night-mode #adminDashboardModal > div,
-  body.night-mode #adminDashboardModal > div,
-  html.night-mode [id*="cms" i][class*="fixed"] > div,
-  body.night-mode [id*="cms" i][class*="fixed"] > div,
-  html.night-mode [id*="admin" i][class*="fixed"] > div,
-  body.night-mode [id*="admin" i][class*="fixed"] > div {
-    position: relative !important;
-    z-index: 2 !important;
-    background-color: #0F233E !important;
-    color: #F8FAFC !important;
-    border: 1px solid rgba(243, 198, 143, 0.45) !important;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8) !important;
-    opacity: 1 !important;
-  }
-
-  html.night-mode #adminDashboardModal *,
-  body.night-mode #adminDashboardModal *,
-  html.night-mode [id*="cms" i][class*="fixed"] *,
-  body.night-mode [id*="cms" i][class*="fixed"] *,
-  html.night-mode [id*="admin" i][class*="fixed"] *,
-  body.night-mode [id*="admin" i][class*="fixed"] * {
-    opacity: 1 !important;
-  }
-
-  html.night-mode #adminDashboardModal h1,
-  html.night-mode #adminDashboardModal h2,
-  html.night-mode #adminDashboardModal h3,
-  html.night-mode [id*="cms" i] h1,
-  html.night-mode [id*="cms" i] h2,
-  html.night-mode [id*="cms" i] h3,
-  html.night-mode [id*="admin" i] h1,
-  html.night-mode [id*="admin" i] h2,
-  html.night-mode [id*="admin" i] h3 {
-    color: #F3C68F !important;
-  }
-
-  html.night-mode #adminDashboardModal label,
-  html.night-mode #adminDashboardModal p,
-  html.night-mode #adminDashboardModal span,
-  html.night-mode #adminDashboardModal th,
-  html.night-mode #adminDashboardModal td,
-  html.night-mode [id*="cms" i] label,
-  html.night-mode [id*="cms" i] p,
-  html.night-mode [id*="cms" i] span,
-  html.night-mode [id*="admin" i] label,
-  html.night-mode [id*="admin" i] p,
-  html.night-mode [id*="admin" i] span {
-    color: #E2E8F0 !important;
-  }
-
-  html.night-mode #adminDashboardModal input,
-  html.night-mode #adminDashboardModal select,
-  html.night-mode #adminDashboardModal textarea,
-  html.night-mode [id*="cms" i] input,
-  html.night-mode [id*="cms" i] select,
-  html.night-mode [id*="admin" i] input,
-  html.night-mode [id*="admin" i] select {
-    background-color: #081526 !important;
-    color: #FFFFFF !important;
-    border: 1px solid rgba(243, 198, 143, 0.5) !important;
-  }
-
-  html.night-mode #adminDashboardModal button,
-  html.night-mode [id*="cms" i] button,
-  html.night-mode [id*="admin" i] button {
-    background-color: #F3C68F !important;
-    color: #071220 !important;
-    font-weight: 600 !important;
-  }
-</style>
-<style id="hl-free-plan-text-fix-style">
-  /* Sửa các nhãn / pill / badge bị khóa hoặc giới hạn ở gói Free trong #explore */
-  html.night-mode #explore [class*="locked" i],
-  html.night-mode #explore [class*="free" i],
-  html.night-mode #explore [data-plan="free"],
-  html.night-mode #explore .fa-lock,
-  body.night-mode #explore [class*="locked" i],
-  body.night-mode #explore [class*="free" i],
-  body.night-mode #explore [data-plan="free"],
-  body.night-mode #explore .fa-lock {
-    opacity: 1 !important;
-  }
-
-  /* Pill / nút nhỏ có nền sáng/kem trong thẻ điểm đến ở #explore */
-  html.night-mode #explore [class*="rounded-full"],
-  html.night-mode #explore [class*="rounded-xl"],
-  body.night-mode #explore [class*="rounded-full"],
-  body.night-mode #explore [class*="rounded-xl"] {
-    opacity: 1 !important;
-  }
-
-  html.night-mode #explore [class*="rounded-full"] *,
-  html.night-mode #explore [class*="rounded-xl"] *,
-  body.night-mode #explore [class*="rounded-full"] *,
-  body.night-mode #explore [class*="rounded-xl"] * {
-    opacity: 1 !important;
-    text-indent: 0 !important;
-    font-size: inherit !important;
-  }
-
-  /* Nếu pill có nền kem nhạt / vàng nhạt thì ép chữ bên trong màu xanh đậm #0D3322 cho dễ đọc */
-  html.night-mode #explore [class*="rounded-full"]:has(.fa-lock),
-  body.night-mode #explore [class*="rounded-full"]:has(.fa-lock),
-  html.night-mode #explore span.bg-\[\#F3C68F\],
-  body.night-mode #explore span.bg-\[\#F3C68F\],
-  html.night-mode #explore div.bg-\[\#F3C68F\],
-  body.night-mode #explore div.bg-\[\#F3C68F\] {
-    background-color: #F3C68F !important;
-    color: #0D3322 !important;
-    font-weight: 600 !important;
-    font-size: 11px !important;
-  }
-
-  html.night-mode #explore [class*="rounded-full"]:has(.fa-lock) *,
-  body.night-mode #explore [class*="rounded-full"]:has(.fa-lock) *,
-  html.night-mode #explore span.bg-\[\#F3C68F\] *,
-  body.night-mode #explore div.bg-\[\#F3C68F\] * {
-    color: #0D3322 !important;
-    font-size: 11px !important;
-  }
-</style>
-    <style id="hl-left-up-btn-style">
-  #hl-single-up-btn,
-  #scrollTopBtn,
-  #backToTop,
-  #back-to-top,
-  .scroll-to-top,
-  .back-to-top,
-  button[aria-label*="top" i],
-  button[title*="lên đầu" i],
-  button[onclick*="scrollTo(0" i],
-  a[href="#top"] {
-    display: none !important;
-  }
-</style>
-
-<script id="hl-left-up-btn-script">
-(function () {
-  if (window.__hlLeftUpBtnInit) return;
-  window.__hlLeftUpBtnInit = true;
-
-  const oldSingle = document.getElementById('hl-single-up-btn');
-  if (oldSingle) oldSingle.remove();
-
-  function keepLeftUpButtonOnly() {
-    const vw = window.innerWidth || document.documentElement.clientWidth || 390;
-    const candidates = Array.from(document.querySelectorAll('button, a, div[role="button"]')).filter((el) => {
-      if (el.id === 'hl-left-up-btn') return false;
-      const txt = (el.textContent || '').trim();
-      const hasUpIcon = !!el.querySelector('.fa-arrow-up, .fa-chevron-up, .fa-angle-up');
-      const isArrowText = txt === '↑' || txt === '▲' || txt === '^';
-      if (!hasUpIcon && !isArrowText) return false;
-      const style = window.getComputedStyle(el);
-      return style.position === 'fixed';
-    });
-
-    if (!candidates.length) return;
-
-    // Chọn nút nằm ở nửa bên trái (hoặc có rect.left nhỏ nhất) để giữ lại
-    let leftBtn = candidates.find((el) => {
-      const r = el.getBoundingClientRect();
-      return r.left < vw * 0.5 && r.width > 0 && r.height > 0;
-    }) || candidates.reduce((best, cur) => {
-      const rb = best.getBoundingClientRect();
-      const rc = cur.getBoundingClientRect();
-      return rc.left < rb.left ? cur : best;
-    }, candidates[0]);
-
-    candidates.forEach((btn) => {
-      if (btn !== leftBtn) {
-        btn.style.setProperty('display', 'none', 'important');
-      } else {
-        btn.id = 'hl-left-up-btn';
-        btn.style.setProperty('display', 'inline-flex', 'important');
-        btn.style.setProperty('opacity', '1', 'important');
-        btn.style.setProperty('visibility', 'visible', 'important');
-      }
-    });
-  }
-
-  window.addEventListener('scroll', keepLeftUpButtonOnly, { passive: true });
-  window.addEventListener('resize', keepLeftUpButtonOnly, { passive: true });
-  setInterval(keepLeftUpButtonOnly, 600);
-  keepLeftUpButtonOnly();
+  window.addEventListener('resize', renderBigPetals, { passive: true });
 })();
 </script>
 </body>

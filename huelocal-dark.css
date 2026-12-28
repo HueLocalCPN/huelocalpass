@@ -1,0 +1,30 @@
+/* HueLocal dark mode: deep forest green, warm yellow, soft white. Used by index-night.html only. */
+:root{color-scheme:dark;--d-bg:#0C1512;--d-s1:#13201B;--d-s2:#1A2B24;--d-green:#1F4D3B;--d-line:rgba(233,240,234,.13);--d-text:#ECF1ED;--d-muted:#B4C2B9;--d-accent:#F2B648;--d-mint:#8FD0AE;--hl-green:#8FD0AE}
+html,html body{background:var(--d-bg)!important;color:var(--d-text)!important}
+body>.fixed.inset-0{opacity:.12}
+html body header{background:rgba(12,21,18,.94)!important;border-color:var(--d-line)!important;box-shadow:none!important}
+html body :is(.bg-cream,.bg-white,[class*="bg-cream/"],[class*="bg-white/9"],[class*="bg-white/8"],[class*="bg-white/6"]){background-color:var(--d-s1)!important}
+html body :is([class*="from-cream"],[class*="from-white"],[class*="bg-gradient"][class*="to-white"]){background-image:linear-gradient(160deg,var(--d-s1),var(--d-bg))!important}
+html body .bg-\[\#003828\],html body [class*="bg-[#003828]/9"]{background-color:var(--d-green)!important;color:var(--d-text)}
+html body :is([class*="bg-[#003828]/5"],[class*="bg-[#003828]/10"],[class*="bg-[#003828]/15"]){background-color:var(--d-s2)!important}
+html body :is(.text-black,[class*="text-black/"],[class*="text-[#003828]"],[class*="text-gray-"],[class*="text-slate-"],[class*="text-stone-"]){color:var(--d-text)!important}
+html body :is([class*="text-black/4"],[class*="text-black/5"],[class*="text-black/6"],[class*="text-black/7"]){color:var(--d-muted)!important}
+html body :is([class*="text-emerald-"],.text-amber-600){color:var(--d-mint)!important}
+html body :is([class*="border-[#003828]"],[class*="border-black/"]){border-color:var(--d-line)!important}
+html body :is(h1,h2,h3,h4){color:var(--d-text)}
+/* Yellow is the single action colour: dark text on it */
+html body .bg-\[\#F8B038\],html body .bg-\[\#F8B038\] *{background-color:var(--d-accent);color:#10201A!important}
+html body input,html body select,html body textarea{background-color:var(--d-s2)!important;color:var(--d-text)!important;border-color:var(--d-line)!important}
+html body ::placeholder{color:var(--d-muted)!important}
+html body :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--d-accent);outline-offset:2px}
+html body :is(.hl-quick,.pg-pn){background:var(--d-s2)!important;border:1px solid var(--d-line);box-shadow:none}
+html body .hl-quick a,html body .pg-pn,html body .pg-pn *{color:var(--d-text)!important}
+html body .hl-quick a:hover{background:var(--d-green)}
+/* contrast fixes */
+html body .hlg :is(h2,h3,dt,.hlg-link,.hlg-link span){color:var(--d-text)!important}
+html body .hlg :is(p,dd,li,figcaption){color:var(--d-muted)!important}
+html body .hlg h2.fx-h2{-webkit-text-fill-color:currentColor}
+html body :is([class*="text-[#0D3322]"]){color:var(--d-text)!important}
+html body .bg-gray-50{background-color:var(--d-s2)!important}
+html body [class*="bg-[#A3E635"]{color:#10201A!important}
+html body [class*="bg-[#F3C68F]"],html body [class*="bg-[#F3C68F]"] *{color:#10201A!important}
