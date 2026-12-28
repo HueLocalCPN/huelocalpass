@@ -55,7 +55,7 @@ html{scroll-behavior:smooth}
   align-items: center;
   gap: 14px;
   color: #F5F0E6;
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Be Vietnam Pro', sans-serif;
 }
 .fx-intro-in img {
   width: 86px;
@@ -69,8 +69,8 @@ html{scroll-behavior:smooth}
 }
 .fx-intro-in b {
   font-size: 30px;
-  letter-spacing: 0.18em;
-  font-weight: 900;
+  letter-spacing: .02em;
+  font-weight: 600;
   text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
   opacity: 0;
   animation: fxTextUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards;
@@ -81,9 +81,9 @@ html{scroll-behavior:smooth}
 .fx-intro-in i {
   font-style: normal;
   font-size: 11px;
-  letter-spacing: 0.4em;
+  letter-spacing: .02em;
   color: #F3C68F;
-  font-weight: 800;
+  font-weight: 600;
   opacity: 0;
   animation: fxTextUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.38s forwards;
 }
@@ -107,11 +107,11 @@ html{scroll-behavior:smooth}
 }
 .fx-skip-btn {
   margin-top: 4px;
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Be Vietnam Pro', sans-serif;
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-transform: none;
   color: #F3C68F;
   background: rgba(245, 240, 230, 0.08);
   border: 1px solid rgba(243, 198, 143, 0.38);
@@ -211,10 +211,10 @@ html.pg:not(.pg-ready) section:not(#home){display:none}
 html.pg-ready .pg-box:not(.pg-on){display:none!important}
 html.pg-ready .pg-enter{animation:pgIn .6s cubic-bezier(.22,1,.36,1) both}
 @keyframes pgIn{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:none}}
-header nav a.fx-active{color:#0D3322;font-weight:800}
-#mobile-menu a.fx-active{color:#0D3322;font-weight:800;border-left:3px solid #F3C68F;padding-left:.6rem}
+header nav a.fx-active{color:#0D3322;font-weight: 600}
+#mobile-menu a.fx-active{color:#0D3322;font-weight: 600;border-left:3px solid #F3C68F;padding-left:.6rem}
 .pg-pager{display:flex;justify-content:space-between;gap:14px;max-width:72rem;margin:0 auto;padding:6px 16px 52px;position:relative;z-index:10}
-.pg-pn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;background:#fff;border:1px solid rgba(13,51,34,.18);color:#0D3322;font-weight:800;font-size:14px;box-shadow:0 8px 22px rgba(13,51,34,.10);transition:transform .3s cubic-bezier(.22,1,.36,1),background .3s,color .3s,box-shadow .3s}
+.pg-pn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;background:#fff;border:1px solid rgba(13,51,34,.18);color:#0D3322;font-weight: 600;font-size:14px;box-shadow:0 8px 22px rgba(13,51,34,.10);transition:transform .3s cubic-bezier(.22,1,.36,1),background .3s,color .3s,box-shadow .3s}
 .pg-pn:hover{transform:translateY(-3px);background:#0D3322;color:#F3C68F;box-shadow:0 14px 30px rgba(13,51,34,.25)}
 .pg-pn i{transition:transform .3s}.pg-next:hover i{transform:translateX(5px)}.pg-prev:hover i{transform:translateX(-5px)}
 @media (max-width:520px){.pg-pn{padding:10px 16px;font-size:12.5px}}
@@ -277,9 +277,9 @@ header nav a.fx-active{color:#0D3322;font-weight:800}
   background: #0D3322;
   color: #F3C68F;
   border: 1.5px solid #F3C68F;
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Be Vietnam Pro', sans-serif;
   font-size: 9px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1;
   padding: 4px 7px;
   border-radius: 999px;

@@ -1,0 +1,20 @@
+/* HueLocal typography: Be Vietnam Pro. Loaded last so it wins over older rules. */
+:root{--hl-font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif}
+html body,html body :where(*):not(i):not([class*="fa-"]),html body .font-serif,html body .font-mono,html body .leaflet-container{font-family:var(--hl-font)!important}
+html body{font-weight:400;line-height:1.65;letter-spacing:normal;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html body p,html body li{font-weight:400}
+
+/* Headings: SemiBold */
+html body :is(h1,h2,h3,h4,h5,h6),html body #home .hl-cover #hero-title,html body .hlg :is(h2,h3){font-weight:600!important;letter-spacing:-.01em!important}
+html body :is(h1,h2){line-height:1.2!important}
+html body :is(h3,h4){line-height:1.35}
+
+/* Nothing heavier than SemiBold */
+html body :is(b,strong,.font-bold,.font-extrabold,.font-black){font-weight:600!important}
+
+/* Navigation: Medium */
+html body :is(header,nav,#mobile-menu) :is(a,button){font-weight:500!important}
+
+/* Restrained spacing, no forced capitals */
+html body .uppercase{text-transform:none!important}
+html body :is([class*="tracking-wide"],[class*="tracking-["]){letter-spacing:.01em!important}

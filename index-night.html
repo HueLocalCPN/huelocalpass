@@ -31,7 +31,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -44,8 +44,8 @@
                         dark: '#000000',
                     },
                     fontFamily: {
-                        sans: ['"Manrope"', 'sans-serif'],
-                        serif: ['Manrope', 'serif'],
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        serif: ['Be Vietnam Pro', 'serif'],
                     }
                 }
             }
@@ -53,24 +53,12 @@
     </script>
     <style>
         body {
-            font-family: 'Manrope', sans-serif !important;
+            font-family: 'Be Vietnam Pro', sans-serif !important;
         }
         h1, h2, h3, .font-serif {
-            font-family: 'Manrope', sans-serif !important;
+            font-family: 'Be Vietnam Pro', sans-serif !important;
         }
-        @keyframes marquee {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(-50%); }
-        }
-        .animate-marquee {
-            display: flex;
-            width: max-content;
-            animation: marquee 20s linear infinite;
-        }
-        .animate-marquee:hover {
-            animation-play-state: paused;
-        }
-        /* Khóa cứng ảnh nền banner đặt tour du lịch xanh */
+/* Khóa cứng ảnh nền banner đặt tour du lịch xanh */
 .green-cta-banner {
   position: relative;
   overflow: hidden;
@@ -212,11 +200,7 @@ header nav button:active,
         }
 
         /* Marquee Strip */
-        .animate-marquee img {
-            filter: brightness(0.85) contrast(1.06);
-        }
-
-        /* Hero Section */
+/* Hero Section */
         section#home,
         section#home h1,
         section#home #hero-title {
@@ -414,7 +398,8 @@ header nav button:active,
     </style>
 
     <script>document.documentElement.classList.add("pg");setTimeout(function(){if(!window.HLPages)document.documentElement.classList.remove("pg")},3500)</script>
-<style>body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,.font-sans,.font-serif,.font-mono,.leaflet-container{font-family:Manrope,system-ui,sans-serif!important}</style>
+<style>body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,.font-sans,.font-serif,.font-mono,.leaflet-container{font-family:"Be Vietnam Pro",system-ui,sans-serif!important}</style>
+<link rel="stylesheet" href="huelocal-type.css">
 </head>
 <body class="bg-cream text-black font-sans antialiased selection:bg-terracotta selection:text-white relative">
 
@@ -493,67 +478,6 @@ header nav button:active,
             </a>
         </div>
     </header>
-
-    <!-- Marquee Strip -->
-    <div class="relative overflow-hidden bg-[#0D3322] border-y border-[#F3C68F]/30 z-40 shadow-md">
-        <div class="absolute left-0 top-0 bottom-0 z-30 bg-[#0D3322]/95 backdrop-blur px-4 flex items-center gap-2 border-r border-[#F3C68F]/30 shadow-2xl">
-            <span class="text-xs font-black text-cream tracking-wider">huelocal <span class="text-[#F3C68F]">pass</span></span>
-        </div>
-        <div class="animate-marquee items-center pl-32">
-            <div class="flex items-center shrink-0">
-                <div class="relative w-40 h-16 border-r border-black/20">
-                    <img src="colau.jpg" alt="Cổ Lầu" class="w-full h-full object-cover">
-                    <span class="absolute bottom-0.5 right-1 bg-black/65 text-white text-[9px] px-1 rounded" data-i18n="photoSource">Nguồn: Internet</span>
-                </div>
-                <div class="relative w-40 h-16 border-r border-black/20">
-                    <img src="khaidinh.jfif" alt="Lăng Khải Định" class="w-full h-full object-cover">
-                    <span class="absolute bottom-0.5 right-1 bg-black/65 text-white text-[9px] px-1 rounded" data-i18n="photoSource">Nguồn: Internet</span>
-                </div>
-                <div class="relative w-40 h-16 border-r border-black/20">
-                    <img src="nonla.jfif" alt="Nón Lá" class="w-full h-full object-cover">
-                    <span class="absolute bottom-0.5 right-1 bg-black/65 text-white text-[9px] px-1 rounded" data-i18n="photoSource">Nguồn: Internet</span>
-                </div>
-                <div class="relative w-40 h-16 border-r border-black/20">
-                    <img src="minhmang.jfif" alt="Lăng Minh Mạng" class="w-full h-full object-cover">
-                    <span class="absolute bottom-0.5 right-1 bg-black/65 text-white text-[9px] px-1 rounded" data-i18n="photoSource">Nguồn: Internet</span>
-                </div>
-                <div class="relative w-40 h-16 border-r border-black/20">
-                    <img src="anhemhuelocal.jpg" alt="HueLocal" class="w-full h-full object-cover">
-                    <span class="absolute bottom-0.5 right-1 bg-black/65 text-white text-[9px] px-1 rounded" data-i18n="photoSource"></span>
-                </div>
-                <div class="relative w-40 h-16 border-r border-black/20">
-                    <img src="hoagiay.jfif" alt="Hoa Giấy Thanh Tiên" class="w-full h-full object-cover">
-                    <span class="absolute bottom-0.5 right-1 bg-black/65 text-white text-[9px] px-1 rounded" data-i18n="photoSource">Nguồn: Internet</span>
-                </div>
-            </div>
-            <div class="flex items-center shrink-0">
-                <div class="relative w-40 h-16 border-r border-black/20">
-                    <img src="colau.jpg" alt="Cổ Lầu" class="w-full h-full object-cover">
-                    <span class="absolute bottom-0.5 right-1 bg-black/65 text-white text-[9px] px-1 rounded" data-i18n="photoSource">Nguồn: Internet</span>
-                </div>
-                <div class="relative w-40 h-16 border-r border-black/20">
-                    <img src="khaidinh.jfif" alt="Lăng Khải Định" class="w-full h-full object-cover">
-                    <span class="absolute bottom-0.5 right-1 bg-black/65 text-white text-[9px] px-1 rounded" data-i18n="photoSource">Nguồn: Internet</span>
-                </div>
-                <div class="relative w-40 h-16 border-r border-black/20">
-                    <img src="nonla.jfif" alt="Nón Lá" class="w-full h-full object-cover">
-                    <span class="absolute bottom-0.5 right-1 bg-black/65 text-white text-[9px] px-1 rounded" data-i18n="photoSource">Nguồn: Internet</span>
-                </div>
-                <div class="relative w-40 h-16 border-r border-black/20">
-                    <img src="minhmang.jfif" alt="Lăng Minh Mạng" class="w-full h-full object-cover">
-                    <span class="absolute bottom-0.5 right-1 bg-black/65 text-white text-[9px] px-1 rounded" data-i18n="photoSource">Nguồn: Internet</span>
-                </div>
-                <div class="relative w-40 h-16 border-r border-black/20">
-                    <img src="anhemhuelocal.jpg" alt="HueLocal" class="w-full h-full object-cover">
-                    <span class="absolute bottom-0.5 right-1 bg-black/65 text-white text-[9px] px-1 rounded" data-i18n="photoSource"></span>
-                </div>
-                <div class="relative w-40 h-16 border-r border-black/20">
-                    <img src="hoagiay.jfif" alt="Hoa Giấy Thanh Tiên" class="w-full h-full object-cover">
-                    <span class="absolute bottom-0.5 right-1 bg-black/65 text-white text-[9px] px-1 rounded" data-i18n="photoSource">Nguồn: Internet</span>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- Hero Section -->
     <section id="home" class="hero relative text-[#0D3322] py-12 px-4 overflow-hidden z-10">
@@ -2458,7 +2382,7 @@ header nav button:active,
             ctx.arc(0, 0, 66, 0, Math.PI * 2);
             ctx.stroke();
 
-            ctx.font = 'bold 18px "Manrope", sans-serif';
+            ctx.font = 'bold 18px "Be Vietnam Pro", sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText('• HUE •', 0, -36);
             ctx.fillText('VIETNAM', 0, 50);
@@ -2641,11 +2565,11 @@ header nav button:active,
 
             ctx.textAlign = 'center';
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = '800 58px "Manrope", sans-serif';
+            ctx.font = '800 58px "Be Vietnam Pro", sans-serif';
             ctx.fillText('HUE LOCAL', centerLeft, pad + 290);
 
             ctx.fillStyle = '#F5F0E6';
-            ctx.font = 'italic 24px "Manrope", sans-serif';
+            ctx.font = 'italic 24px "Be Vietnam Pro", sans-serif';
             ctx.fillText('Come as a traveler.', centerLeft, pad + 338);
             ctx.fillText('Leave as a friend.', centerLeft, pad + 370);
 
@@ -2665,11 +2589,11 @@ header nav button:active,
             ctx.stroke();
 
             ctx.fillStyle = '#E8C589';
-            ctx.font = 'bold 42px "Manrope", sans-serif';
+            ctx.font = 'bold 42px "Be Vietnam Pro", sans-serif';
             ctx.fillText('HUELOCAL PASS', centerLeft, pad + 492);
 
             ctx.fillStyle = '#F5F0E6';
-            ctx.font = 'bold 19px "Manrope", sans-serif';
+            ctx.font = 'bold 19px "Be Vietnam Pro", sans-serif';
             ctx.fillText('DIGITAL TRAVEL PASSPORT', centerLeft, pad + 530);
             ctx.restore();
 
@@ -2703,11 +2627,11 @@ header nav button:active,
 
             ctx.textAlign = 'left';
             ctx.fillStyle = '#0D3322';
-            ctx.font = 'bold 34px "Manrope", sans-serif';
+            ctx.font = 'bold 34px "Be Vietnam Pro", sans-serif';
             ctx.fillText('HUELOCAL PASS', rightX + 235, pad + 115);
 
             ctx.fillStyle = '#3D352A';
-            ctx.font = 'bold 16px "Manrope", sans-serif';
+            ctx.font = 'bold 16px "Be Vietnam Pro", sans-serif';
             ctx.fillText('EXPLORE • CONNECT • EXPERIENCE', rightX + 235, pad + 150);
 
             ctx.strokeStyle = 'rgba(181, 142, 86, 0.55)';
@@ -2735,7 +2659,7 @@ header nav button:active,
             }
 
             ctx.fillStyle = '#0D3322';
-            ctx.font = 'bold 21px "Manrope", sans-serif';
+            ctx.font = 'bold 21px "Be Vietnam Pro", sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText('@HUE.LOCAL', rightX + 201, pad + 565);
 
@@ -2759,11 +2683,11 @@ header nav button:active,
             fields.forEach((f, idx) => {
                 const fy = pad + 275 + idx * 82;
                 ctx.fillStyle = '#6B5E4C';
-                ctx.font = '600 15px "Manrope", sans-serif';
+                ctx.font = '600 15px "Be Vietnam Pro", sans-serif';
                 ctx.fillText(f.label, infoX, fy);
 
                 ctx.fillStyle = f.color;
-                ctx.font = `${f.size} "Manrope", sans-serif`;
+                ctx.font = `${f.size} "Be Vietnam Pro", sans-serif`;
                 ctx.fillText(f.value, infoX, fy + 30);
             });
 
@@ -2773,7 +2697,7 @@ header nav button:active,
 
             ctx.textAlign = 'center';
             ctx.fillStyle = '#0D3322';
-            ctx.font = 'italic bold 24px "Manrope", sans-serif';
+            ctx.font = 'italic bold 24px "Be Vietnam Pro", sans-serif';
             ctx.fillText('Discover Hue,', rightX + pageW / 2, pad + 742);
             ctx.fillText('Connect with Local Culture!', rightX + pageW / 2, pad + 774);
 
@@ -2781,7 +2705,7 @@ header nav button:active,
 
             ctx.textAlign = 'right';
             ctx.fillStyle = 'rgba(61, 53, 42, 0.72)';
-            ctx.font = '14px "Manrope", sans-serif';
+            ctx.font = '14px "Be Vietnam Pro", sans-serif';
             ctx.fillText('Digital travel experience passport.', rightX + pageW - 56, pad + 995);
             ctx.fillText('Not an official government passport.', rightX + pageW - 56, pad + 1016);
             ctx.restore();
@@ -3412,11 +3336,11 @@ header nav button:active,
     top: 0;
     pointer-events: none;
     z-index: 9998;
-    font-family: 'Manrope', sans-serif;
-    font-weight: 800;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 600;
     font-size: 12.5px;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
+    letter-spacing: .02em;
+    text-transform: none;
     background: transparent !important;
     border: none !important;
     padding: 0 !important;
@@ -3774,7 +3698,7 @@ header nav button:active,
   header nav a.fx-active,
   #mobile-menu a.fx-active {
     color: #F3C68F !important;
-    font-weight: 800 !important;
+    font-weight: 600 !important;
     text-decoration: underline;
     text-underline-offset: 6px;
     text-decoration-thickness: 2px;
@@ -4220,7 +4144,7 @@ header nav button:active,
   html.night-mode [id*="admin" i] button {
     background-color: #F3C68F !important;
     color: #071220 !important;
-    font-weight: 700 !important;
+    font-weight: 600 !important;
   }
 </style>
 <style id="hl-free-plan-text-fix-style">
@@ -4262,7 +4186,7 @@ header nav button:active,
   body.night-mode #explore div.bg-\[\#F3C68F\] {
     background-color: #F3C68F !important;
     color: #0D3322 !important;
-    font-weight: 700 !important;
+    font-weight: 600 !important;
     font-size: 11px !important;
   }
 
