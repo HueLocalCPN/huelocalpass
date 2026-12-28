@@ -55,7 +55,7 @@ html{scroll-behavior:smooth}
   align-items: center;
   gap: 14px;
   color: #F5F0E6;
-  font-family: 'Merriweather', serif;
+  font-family: 'Manrope', serif;
 }
 .fx-intro-in img {
   width: 86px;
@@ -107,7 +107,7 @@ html{scroll-behavior:smooth}
 }
 .fx-skip-btn {
   margin-top: 4px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -277,7 +277,7 @@ header nav a.fx-active{color:#0D3322;font-weight:800}
   background: #0D3322;
   color: #F3C68F;
   border: 1.5px solid #F3C68F;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: 9px;
   font-weight: 800;
   line-height: 1;

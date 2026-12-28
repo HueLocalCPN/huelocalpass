@@ -6,7 +6,7 @@ body>.fixed.inset-0.pointer-events-none.z-0,.fx-orb{display:none!important}
 .fx-ready .fx-reveal{opacity:1!important;transform:none!important}
 :focus-visible{outline:3px solid var(--hl-yellow);outline-offset:3px}
 .hl-hero{display:grid;gap:2rem;max-width:76rem;margin:auto;align-items:center}
-.hl-hero h1{font:400 clamp(2.1rem,4.6vw,3.9rem)/1.15 Merriweather,serif;color:var(--hl-green);text-wrap:balance}
+.hl-hero h1{font:400 clamp(2.1rem,4.6vw,3.9rem)/1.15 Manrope,serif;color:var(--hl-green);text-wrap:balance}
 .hl-hero p{max-width:34rem;margin:1.25rem 0 1.75rem;line-height:1.75}
 .hl-actions{display:flex;flex-wrap:wrap;gap:.75rem}
 .hl-actions>*{min-height:48px;padding:.75rem 1.4rem;border:1.5px solid var(--hl-green);border-radius:6px;font-weight:600;color:var(--hl-green)}
@@ -20,7 +20,7 @@ body>.fixed.inset-0.pointer-events-none.z-0,.fx-orb{display:none!important}
 
 /* HueLocal Green */
 .hlg{max-width:68rem;margin:auto;display:grid;gap:1.75rem}
-.hlg h2,.hlg h3{font-family:Merriweather,serif;font-weight:400;color:#003828}
+.hlg h2,.hlg h3{font-family:Manrope,serif;font-weight:400;color:#003828}
 .hlg h2{font-size:clamp(2rem,5vw,3.2rem)}
 .hlg h3{font-size:1.5rem;margin-top:1.5rem}
 .hlg p{line-height:1.7;max-width:36rem}
@@ -43,7 +43,7 @@ body>.fixed.inset-0.pointer-events-none.z-0,.fx-orb{display:none!important}
 .hl-cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hl-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,20,14,.9),rgba(0,20,14,.55) 45%,transparent 75%)}
 .hl-cover-text{position:relative;z-index:1;width:100%;max-width:76rem;margin:auto;padding:8rem 1.25rem 4rem}
-.hl-cover h1{font:700 clamp(2.1rem,5.5vw,4.25rem)/1.15 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;color:#fff;max-width:18ch;text-wrap:balance}
+.hl-cover h1{font:700 clamp(2.1rem,5.5vw,4.25rem)/1.15 "Manrope",sans-serif;letter-spacing:-.02em;color:#fff;max-width:18ch;text-wrap:balance}
 .hl-cover p{color:#fff;max-width:34rem;margin:1rem 0 1.5rem;line-height:1.65}
 .hl-cover .hl-actions>*{border-radius:999px;border-color:#fff;color:#fff;background:transparent}
 .hl-cover .hl-actions>a{background:#F8B038;border-color:#F8B038;color:#003828}
@@ -53,3 +53,10 @@ body>.fixed.inset-0.pointer-events-none.z-0,.fx-orb{display:none!important}
 .hl-film{padding:0 1rem}
 @media(min-width:700px){.hl-quick{grid-template-columns:repeat(4,1fr)}}
 #home .hl-cover #hero-title{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;text-shadow:0 2px 16px rgba(0,0,0,.45)}
+
+/* Typography: Manrope for text and UI, Cormorant Garamond for editorial headings */
+body,button,input,select,textarea{font-family:Manrope,system-ui,sans-serif}
+h1,h2,#home .hl-cover #hero-title,.hlg h2,.hlg h3,.hlg .green-cta-banner h3{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:600!important;letter-spacing:0!important;line-height:1.15}
+h2{font-size:clamp(2rem,4.5vw,3rem)!important}
+#home .hl-cover #hero-title{font-size:clamp(2.75rem,7vw,5.25rem)!important;line-height:1.05}
+.hlg h3{font-size:1.85rem}
