@@ -55,7 +55,7 @@ html{scroll-behavior:smooth}
   align-items: center;
   gap: 14px;
   color: #F5F0E6;
-  font-family: 'Manrope', serif;
+  font-family: 'Manrope', sans-serif;
 }
 .fx-intro-in img {
   width: 86px;

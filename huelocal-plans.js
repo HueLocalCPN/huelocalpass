@@ -294,7 +294,7 @@
       ctx.strokeStyle = g; ctx.lineWidth = 14; ctx.strokeRect(10, 10, w - 20, h - 20);
       ctx.lineWidth = 3; ctx.strokeRect(34, 34, w - 68, h - 68);
     } else { ctx.strokeStyle = '#B8C2CC'; ctx.lineWidth = 8; ctx.strokeRect(12, 12, w - 24, h - 24); }
-    ctx.fillStyle = id === 'premium' ? '#C8963E' : '#8A97A3'; ctx.font = 'bold 30px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = id === 'premium' ? '#C8963E' : '#8A97A3'; ctx.font = 'bold 30px Manrope, sans-serif'; ctx.textAlign = 'center';
     var tw = ctx.measureText(NAMES[id].toUpperCase()).width + 44; ctx.beginPath();
     (ctx.roundRect ? ctx.roundRect(w / 2 - tw / 2, 18, tw, 46, 23) : ctx.rect(w / 2 - tw / 2, 18, tw, 46)); ctx.fill();
     ctx.fillStyle = '#0D3322'; ctx.fillText(NAMES[id].toUpperCase(), w / 2, 51); ctx.restore();
